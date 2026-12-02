@@ -117,7 +117,7 @@ button:active{opacity:0.8}
   <div id="googleSuggestBox" style="display:none; position:fixed; z-index:99999; background:white; border:1px solid #ccc; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); max-height:180px; overflow-y:auto; min-width:220px;"></div>
  <!-- ✅ SACHU BUTTON - AA J MUKO -->
 <!-- ✅ SACHU - type="button" Jaruri Che! Nahi To Form Reload Thase! -->
-<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:20%;font-weight:bold;cursor:pointer">🚪 Logout</button>
+<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:40%;font-weight:bold;cursor:pointer">🚪 Logout</button>
 <!-- ========== DASHBOARD ========== -->
 <div class="dashboard">
 <div class="card green"><small>Today Income</small><b id="dInc">Rs.0</b></div>
@@ -398,14 +398,18 @@ button:active{opacity:0.8}
 <!-- 🔍 GOOGLE JEVU SEARCH + HISTORY -->
 <div id="tabPagar" class="box hidden">
   <h2>👷 4. Staff Pagar + Hajri</h2>
+<!-- ===== STAFF SEARCH - FIXED HTML - FAKTA AA MUKO ===== -->
 <h3 style="margin-top:15px;">🔍 Staff Shodho - Naam Lakho</h3>
 
 <div style="position:relative;">
-  <input id="staffSearch" placeholder="Staff Nu Naam Lakho - Jevu Ke Su... - Niche Naam Avse" oninput="staffSearchSuggest()" onfocus="staffSearchSuggest()" autocomplete="off">
-  <div id="staffSuggestBox" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:8px; z-index:99; max-height:180px; overflow:auto;"></div>
+  <input id="staffSearch" type="text" placeholder="Staff Nu Naam Lakho - Jevu Ke Su... - Niche Naam Avse" oninput="staffSearchSuggest()" onfocus="staffSearchSuggest()" autocomplete="off">
+  <div id="staffSuggestBox" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:8px; z-index:99; max-height:180px; overflow:auto; box-shadow:0 4px 16px rgba(0,0,0,0.15);"></div>
 </div>
-<button onclick="showStaffHistory(document.getElementById('staffSearch').value)" style="background:#7c3aed;">👤 Full History Juo</button>
+
+<button type="button" id="staffSearchBtn" onclick="showStaffHistory(document.getElementById('staffSearch').value)" style="background:#7c3aed;">👤 Full History Juo</button>
+
 <div id="staffHistoryBox" style="margin-top:10px;"></div>
+<!-- ===== STAFF SEARCH END ===== -->
 
     <h2>👷 4. Staff Pagar + Hajri - Aakhu Automatic</h2>
     
@@ -1041,12 +1045,88 @@ function staffSearchSuggest(){
   box.innerHTML = h;
   box.style.display = 'block';
 }
+// ===== STAFF SEARCH - FIXED - 100% RESPONSE AAVSE =====
 function pickStaffName(n){
-  document.getElementById('staffSearch').value = n;
-  document.getElementById('staffSuggestBox').style.display='none';
-  // Badha Input Ma Pan Naam Bhari Do - Time Bachse!
-  ['att_staff','upad_name','pay_name'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=n; });
-  showStaffHistory(n);
+  try{
+    var s = document.getElementById('staffSearch');
+    if(s) s.value = n;
+    var box = document.getElementById('staffSuggestBox');
+    if(box) box.style.display = 'none';
+    ['att_staff','upad_name','pay_name'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.value = n;
+    });
+    showStaffHistory(n);
+  }catch(e){ console.log(e); alert("Search ma problem: "+e.message); }
+}
+
+function staffSearchSuggest(){
+  try{
+    var inp = document.getElementById('staffSearch');
+    var box = document.getElementById('staffSuggestBox');
+    if(!inp || !box) return;
+    var q = inp.value.trim().toLowerCase();
+    if(!q){ box.style.display = 'none'; return; }
+    var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff')) || '[]');
+    var match = staff.filter(function(s){ return s.name && s.name.toLowerCase().includes(q); });
+    if(!match.length){ box.style.display = 'none'; return; }
+    var h = '';
+    match.forEach(function(s){
+      var safe = String(s.name).replace(/'/g,"").replace(/"/g,"");
+      h += '<div onclick="pickStaffName(\''+safe+'\')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">👷 <b>'+s.name+'</b> <small>- Salary Rs.'+s.salary+'</small></div>';
+    });
+    box.innerHTML = h;
+    box.style.display = 'block';
+  }catch(e){ console.log(e); }
+}
+
+// ===== AA FUNCTION J NAHOTO - ETE KAI NAHOTO CHALTO =====
+function showStaffHistory(name){
+  try{
+    var box = document.getElementById('staffHistoryBox');
+    if(!box) return;
+    name = (name || document.getElementById('staffSearch').value || '').trim();
+    if(!name){ box.innerHTML = '<p style="color:red;">Pehla Staff nu Naam Lakho!</p>'; alert('Pehla Staff nu Naam Lakho!'); return; }
+    // Naam pan bhari do
+    ['att_staff','upad_name','pay_name'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && !el.value) el.value = name;
+    });
+    var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff')) || '[]');
+    var s = null;
+    for(var i=0;i<staff.length;i++){ if(staff[i].name.toLowerCase() === name.toLowerCase()){ s = staff[i]; break; } }
+    if(!s){ box.innerHTML = '<p style="color:red;">❌ '+name+' - Staff Malyo Nathi! Pela Staff Add Karo.</p>'; alert(name+' - Staff Malyo Nathi!'); return; }
+    var att = JSON.parse(localStorage.getItem(getUserKey('pagar_att')) || '[]');
+    var upad = JSON.parse(localStorage.getItem(getUserKey('pagar_upad')) || '[]');
+    var myAtt = att.filter(function(x){ return x.name_l === s.name_l; });
+    var present = myAtt.filter(function(x){ return x.status==='Present'; }).length;
+    var absent = myAtt.filter(function(x){ return x.status==='Absent'; }).length;
+    var half = myAtt.filter(function(x){ return x.status==='Half'; }).length;
+    var raja = myAtt.filter(function(x){ return x.status==='Raja'; }).length;
+    var perDay = s.salary / 30;
+    var cut = (absent*perDay) + (raja*perDay) + (half*perDay*0.5);
+    var myUpad = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='upad'; });
+    var myPaid = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='paid'; });
+    var totalUpad = 0, totalPaid = 0;
+    myUpad.forEach(function(x){ totalUpad += Number(x.amt); });
+    myPaid.forEach(function(x){ totalPaid += Number(x.amt); });
+    var baki = s.salary - cut - totalUpad - totalPaid;
+    var attHtml = '';
+    myAtt.slice().sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); }).slice(0,10).forEach(function(x){
+      attHtml += '<div class="item"><span>'+x.status+' - '+x.date+' '+x.time+'</span></div>';
+    });
+    box.innerHTML =
+      '<div class="box" style="background:#f0f9ff;margin:0;">'
+      + '<b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
+      + '<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
+      + '<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
+      + '<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b>'
+      + '<h4 style="margin-top:10px;">📅 Chelli 10 Hajri</h4>' + (attHtml || 'Koi Hajri Nathi')
+      + '</div>';
+    // Suggest box bandh karo
+    var sb = document.getElementById('staffSuggestBox');
+    if(sb) sb.style.display = 'none';
+  }catch(e){ console.log(e); alert("History ma problem: "+e.message); }
 }
 // ============ SUGGESTION - FIX - 100% CHALSE ============
 
