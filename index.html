@@ -72,16 +72,52 @@ button:active{opacity:0.8}
 .tabs button.active{background:#1a5c2a;color:white}
 .footer{text-align:center;color:#999;font-size:12px;padding:16px}
 @media(max-width:600px){.dashboard{grid-template-columns:1fr 1fr}}
-
+.row{display:flex;gap:8px}
+.flex1{flex:1} .flex2{flex:2}
+.flex3{display:flex;gap:8px;margin:10px 0}
+.card{flex:1;padding:12px;border-radius:12px;text-align:center}
+.card.green{background:#dcfce7} .card.red{background:#fee2e2}
+.card.yellow{background:#fef3c7} .card.blue{background:#dbeafe}
+.btn-green{background:#059669} .btn-blue{background:#2563eb}
+/* Rehan - Latest Entry + Remove Button Style */
+.entry-card{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  background:#ffffff; border:1px solid #e5e7eb; border-radius:16px;
+  padding:12px; margin:8px 0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.entry-left{ flex:1; min-width:0; }
+.entry-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:16px; }
+.badge{ font-size:11px; font-weight:bold; padding:3px 8px; border-radius:20px; }
+.entry-cat{ font-size:12px; color:#6b7280; margin-top:4px; }
+.entry-note{ font-size:13px; color:#374151; margin-top:2px; word-break:break-word; }
+.entry-actions{ display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+.edit-btn{
+  background:#eef2ff !important; color:#1e40af !important;
+  border:1px solid #c7d2fe !important; padding:7px 12px !important;
+  border-radius:10px !important; font-size:13px !important; font-weight:bold !important;
+}
+.remove-btn{
+  background:linear-gradient(135deg,#ef4444,#dc2626) !important;
+  color:#fff !important; border:none !important;
+  padding:8px 14px !important; border-radius:10px !important;
+  font-size:13px !important; font-weight:bold !important;
+  box-shadow:0 3px 8px rgba(220,38,38,0.35) !important;
+  cursor:pointer !important; pointer-events:auto !important;
+  position:relative !important; z-index:999 !important;
+}
+.remove-btn:active{ transform:scale(0.95); }
+.empty{ text-align:center; color:#9ca3af; padding:12px; }
 /* ========== DESIGN END ========== */
 </style>
+
 </head>
 <body>
   <!-- // suggetion mate -->
   <div id="googleSuggestBox" style="display:none; position:fixed; z-index:99999; background:white; border:1px solid #ccc; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); max-height:180px; overflow-y:auto; min-width:220px;"></div>
  <!-- ✅ SACHU BUTTON - AA J MUKO -->
 <!-- ✅ SACHU - type="button" Jaruri Che! Nahi To Form Reload Thase! -->
-<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:30%;font-weight:bold;cursor:pointer">🚪 Logout</button>
+<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:10%;font-weight:bold;cursor:pointer">🚪 Logout</button>
 <!-- ========== DASHBOARD ========== -->
 <div class="dashboard">
 <div class="card green"><small>Today Income</small><b id="dInc">Rs.0</b></div>
@@ -187,33 +223,56 @@ button:active{opacity:0.8}
     <input id="histSearch" oninput="searchHistory()" placeholder="Customer Name Lakho - Ex: Ramesh">
     <div id="histList"></div>
   </div>
-<!--<div id="tabHisab" class="box hidden">
-
+<!-- ========== HISAB TAB ========== -->
+<!-- Hisab Tab Ma - Upar - <h2> Ni Niche Mukko -->
+  
+<div id="tabHisab" class="box">
   <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
 
-  <!-- TOP 3 BOX - PROFIT NATHI, BAKI CHHE -->
   <div class="flex3">
     <div class="card green"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop">Rs.0</b></div>
     <div class="card red"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div>
     <div class="card yellow"><small>💰 AAJ NO BAKI</small><br><b id="todayBakiTop">Rs.0</b></div>
   </div>
 
-  <select id="month" onchange="showAvak()">
-    <option value="2026-11">November 2026</option>
-    <option value="2026-12" selected>December 2026</option>
-    <option value="2027-01">January 2027</option>
-    <option value="2027-02">February 2027</option>
-    <option value="2027-03">March 2027</option>
-  </select>
+  <div class="flex3">
+    <div class="card blue"><small>📅 AA ATHVADIYA NO BAKI</small><br><b id="weekTotal">Rs.0</b></div>
+    <div class="card purple"><small>📆 AA MAHINA NO BAKI</small><br><b id="monthTotalTop">Rs.0</b></div>
+  </div>
+
+  <div class="row">
+    <select id="hisab_year" class="flex1">
+      <option value="2025">📅 2025</option>
+      <option value="2026" selected>📅 2026</option>
+      <option value="2027">📅 2027</option>
+      <option value="2028">📅 2028</option>
+      <option value="2029">📅 2029</option>
+      <option value="2030">📅 2030</option>
+    </select>
+    <select id="month" class="flex2">
+      <option value="2026-01">January</option>
+      <option value="2026-02">February</option>
+      <option value="2026-03">March</option>
+      <option value="2026-04">April</option>
+      <option value="2026-05">May</option>
+      <option value="2026-06">June</option>
+      <option value="2026-07">July</option>
+      <option value="2026-08">August</option>
+      <option value="2026-09">September</option>
+      <option value="2026-10">October</option>
+      <option value="2026-11">November</option>
+      <option value="2026-12" selected>December</option>
+    </select>
+  </div>
 
   <select id="type">
     <option value="income">🟢 Income (Avak)</option>
     <option value="expense">🔴 Expense (Javak)</option>
   </select>
 
-  <!-- AMOUNT -->
   <input id="avak_amount" type="number" placeholder="💵 Amount - Ex: 500" inputmode="numeric">
 
+  
   <div class="row">
     <input id="avak_date" type="date">
     <input id="avak_time" type="time">
@@ -237,41 +296,70 @@ button:active{opacity:0.8}
 
   <input id="avak_note" type="text" placeholder="📝 Note - Ex: Dukan ni avak / Kirana">
 
-  <button id="addBtn" onclick="addAvak()">➕ Add Entry</button>
+  <button type="button" id="addBtn">➕ Add Entry</button>
 
-  <!-- SEARCH + FILTER -->
   <div class="row">
-    <input id="hisab_search" type="text" placeholder="🔍 Search Note / Category..." oninput="showAvak()" class="flex2">
-    <select id="hisab_filter" onchange="showAvak()" class="flex1">
+    <input id="hisab_search" type="text" placeholder="🔍 Search Note / Category..." class="flex2">
+    <select id="hisab_filter" class="flex1">
       <option value="all">Badhu</option>
       <option value="income">Fakta Avak</option>
       <option value="expense">Fakta Javak</option>
     </select>
   </div>
 
-  <p><b>👉 Hisab Jova Mate Tarikh Pasand Karo:</b></p>
-  <input id="hisab_date" type="date" onchange="showAvak()">
-
   <div class="row">
-    <button onclick="setTodayHisab()" class="btn-green">📅 Aaj no Hisab Jovo</button>
-    <button onclick="exportHisabCSV()" class="btn-blue">📥 CSV Download</button>
+    <select id="catFilter" class="flex1">
+      <option value="all">Badhi Category</option>
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar</option>
+      <option value="Ghar">🏠 Ghar</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="payFilter" class="flex1">
+      <option value="all">Badhu Payment</option>
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
   </div>
 
-  <!-- 3 BOX - GAI KAL + AAJ + MONTH -->
+  <p><b>👉 Hisab Jova Mate Tarikh:</b></p>
+  <input id="hisab_date" type="date">
+
+  <div class="row">
+    <button type="button" id="todayBtn" class="btn-green">📅 Aaj no Hisab Jovo</button>
+    <button type="button" id="csvBtn" class="btn-blue">📥 CSV Download</button>
+  </div>
+
+  <div class="row">
+    <button type="button" id="backupBtn" class="btn-purple">💾 Backup</button>
+    <button type="button" id="restoreBtn" class="btn-gray">📂 Restore</button>
+    <input type="file" id="restoreFile" accept=".json" class="hidden">
+  </div>
+
   <div class="flex3">
-    <div class="card yellow"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small id="yesterday_date">Carry Forward</small></div>
+    <div class="card yellow"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small>Carry Forward</small></div>
     <div class="card green"><small>📅 AAJ NO TOTAL</small><br><b id="today_total">Rs.0</b><br><small id="today_detail"></small></div>
     <div class="card blue"><small>📆 AAKHA MAHINA NO</small><br><b id="month_total">Rs.0</b><br><small id="month_detail"></small></div>
   </div>
 
+  <h3>🏷️ Category Wise - Aa Mahina</h3>
+  <div id="catWise"></div>
+
+  <h3>💳 Payment Wise - Aa Mahina</h3>
+  <div id="payWise"></div>
+
   <h3>📊 Day By Day Hisab (Carry Forward)</h3>
   <div id="daywise_list"></div>
 
-  <h3>📋 Aa Divas ni Entry</h3>
+  <h3>📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
   <div id="avak_list"></div>
 
+  
 </div>
-    <!-- COPY-1 START
+  <!-- COPY-1 START
 <hr>
 <h2>💳 Udhaar / Khata</h2>
 <h3>🟢 Udhaar Aapyo</h3> -->
@@ -1059,27 +1147,247 @@ setInterval(attachSuggest2, 1000);
 function testSuggest(){
   localStorage.setItem('TEST_NAMES', JSON.stringify([{name:"Rehan Memon"},{name:"Ramesh Bhai"},{name:"Reena Ben"}]));
   alert("Test Naam - Mukai Gaya! Have - Koi Pan - Naam Wala - Box Ma - 'Re' - Lakho!");
-}// ===== HISAB - PERFECT + ADVANCE - 1 VAAR J =====
-let editAvakIndex = -1;
+}// Rehan - tabHisab mate PERFECT JS - Add Button 100% chalse
+// Rehan - Hisab Only JS - Badha Button Chalse
+let hisabData = [];
+try{ hisabData = JSON.parse(localStorage.getItem("hisabData") || "[]"); }catch(e){ hisabData = []; }
+let editId = null;
+
+function el(id){ return document.getElementById(id); }
+function val(id, d){ let e = el(id); return e ? e.value : (d || ""); }
+function setText(id, t){ let e = el(id); if(e) e.innerText = t; }
+function getTodayStr(){ let d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function getNowTime(){ let d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
+function saveData(){ localStorage.setItem("hisabData", JSON.stringify(hisabData)); }
+function setAmount(v){ if(el("avak_amount")) el("avak_amount").value = v; }
+
+function changeHisabYear(){
+  let y = val("hisab_year", "2026");
+  let mEl = el("month"); if(!mEl) return;
+  let names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  mEl.innerHTML = "";
+  names.forEach((n, i) => {
+    let mm = String(i+1).padStart(2,"0");
+    let opt = document.createElement("option");
+    opt.value = y + "-" + mm;
+    opt.text = n + " " + y;
+    mEl.appendChild(opt);
+  });
+  let today = new Date();
+  let cur = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0");
+  mEl.value = (String(today.getFullYear()) === y) ? cur : y + "-01";
+  showAvak();
+}
+
+function setTodayHisab(){
+  let t = getTodayStr();
+  if(el("hisab_date")) el("hisab_date").value = t;
+  if(el("avak_date")) el("avak_date").value = t;
+  if(el("avak_time")) el("avak_time").value = getNowTime();
+  showAvak();
+}
 
 function addAvak(){
-  let d = document.getElementById('avak_desc').value.trim();
-  let a = Number(document.getElementById('avak_amt').value);
-  let note = document.getElementById('avak_note').value;
-  let type = document.getElementById('type').value; // Khali income / expense
-  let month = document.getElementById('month').value;
-  let date = document.getElementById('avak_date').value || new Date().toISOString().split('T')[0];
-  let time = document.getElementById('avak_time').value || new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-  if(!d || !a) return alert('Pela Description ane Amount Lakho!');
-  let all = JSON.parse(localStorage.getItem('avak')||'[]');
-  all.push({m:month, t:type, d:d, a:a, note:note, date:date, time:time, fromStaff:false});
-  localStorage.setItem('avak', JSON.stringify(all));
-  document.getElementById('avak_desc').value=''; document.getElementById('avak_amt').value='';
-  document.getElementById('hisab_date').value = date;
+  let amt = el("avak_amount") ? parseFloat(el("avak_amount").value) : NaN;
+  if(!amt || amt <= 0){ alert("Pehla Amount nakho!"); return; }
+  let entry = {
+    id: editId || Date.now(),
+    date: val("avak_date", getTodayStr()) || getTodayStr(),
+    time: val("avak_time", getNowTime()) || getNowTime(),
+    type: val("type", "income"),
+    amount: amt,
+    category: val("avak_category", "Biju"),
+    payment: val("avak_payment", "Cash"),
+    note: val("avak_note", "") || val("avak_category", "Biju")
+  };
+  if(editId){
+    hisabData = hisabData.map(x => Number(x.id) === Number(editId) ? entry : x);
+    editId = null; setText("addBtn", "➕ Add Entry");
+  } else { hisabData.push(entry); }
+  saveData();
+  if(el("avak_amount")) el("avak_amount").value = "";
+  if(el("avak_note")) el("avak_note").value = "";
   showAvak();
-  alert('Save Thai Gayu! ✅');
+  alert("✅ Entry Add Thai Gai! Rs." + amt);
 }
-// ✅ 11. CUSTOMER FULL HISTORY - PER USER
+
+// ===== AVAK / JAVAK BANNE DELETE - NAVO CODE =====
+// Rehan - Delete - 100% Response Aavse - Test Sathe
+
+function deleteAvak(id){
+  let freshData = [];
+  try{ freshData = JSON.parse(localStorage.getItem("hisabData") || "[]"); }catch(e){ freshData = []; }
+  let targetId = String(id).trim();
+  let foundIndex = -1;
+  for(let i = 0; i < freshData.length; i++){
+    if(String(freshData[i].id).trim() === targetId){ foundIndex = i; break; }
+  }
+  if(foundIndex === -1){ alert("Entry mali nahi!"); return; }
+  let found = freshData[foundIndex];
+  let label = found.type === "income" ? "Avak" : "Javak";
+  if(!confirm(label + " Remove karvi?\nRs." + found.amount + " - " + (found.note || found.category || ""))) return;
+  freshData.splice(foundIndex, 1);
+  hisabData = freshData;
+  localStorage.setItem("hisabData", JSON.stringify(freshData));
+  showAvak();
+  alert("✅ " + label + " Remove Thai Gai!");
+}
+window.deleteAvak = deleteAvak;
+
+  
+
+function editAvak(id){
+  id = Number(id);
+  let e = hisabData.find(x => Number(x.id) === id); if(!e) return;
+  editId = id;
+  if(el("avak_amount")) el("avak_amount").value = e.amount;
+  if(el("avak_date")) el("avak_date").value = e.date;
+  if(el("avak_time")) el("avak_time").value = e.time;
+  if(el("type")) el("type").value = e.type;
+  if(el("avak_category")) el("avak_category").value = e.category;
+  if(el("avak_payment")) el("avak_payment").value = e.payment;
+  if(el("avak_note")) el("avak_note").value = e.note;
+  setText("addBtn", "✅ Update Entry");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function showAvak(){
+  try{
+    let sel = val("hisab_date", getTodayStr()) || getTodayStr();
+    let s = (val("hisab_search", "") || "").toLowerCase();
+    let f = val("hisab_filter", "all");
+    let cf = val("catFilter", "all");
+    let pf = val("payFilter", "all");
+    let m = val("month", getTodayStr().slice(0,7));
+    let today = getTodayStr();
+
+    let ta=0, tj=0;
+    hisabData.filter(x => x.date === today).forEach(x => { if(x.type==="income") ta+=x.amount; else tj+=x.amount; });
+    setText("todayAvakTop", "Rs."+ta); setText("todayJavakTop", "Rs."+tj); setText("todayBakiTop", "Rs."+(ta-tj));
+
+    let weekDate = new Date(); weekDate.setDate(weekDate.getDate()-6);
+    let weekStr = weekDate.getFullYear()+"-"+String(weekDate.getMonth()+1).padStart(2,"0")+"-"+String(weekDate.getDate()).padStart(2,"0");
+    let wA=0, wJ=0;
+    hisabData.filter(x => x.date >= weekStr).forEach(x => { if(x.type==="income") wA+=x.amount; else wJ+=x.amount; });
+    setText("weekTotal", "Rs."+(wA-wJ));
+
+    let md = hisabData.filter(x => (x.date||"").startsWith(m));
+    let ma=0, mj=0; md.forEach(x => { if(x.type==="income") ma+=x.amount; else mj+=x.amount; });
+    setText("monthTotalTop", "Rs."+(ma-mj));
+    setText("month_total", "Rs."+(ma-mj)); setText("month_detail", "Avak "+ma+" | Javak "+mj);
+
+    let dd = hisabData.filter(x => x.date === sel);
+    let da=0, dj=0; dd.forEach(x => { if(x.type==="income") da+=x.amount; else dj+=x.amount; });
+    setText("today_total", "Rs."+(da-dj)); setText("today_detail", "Avak "+da+" | Javak "+dj);
+
+    let pv = hisabData.filter(x => x.date < sel); let pa=0, pj=0; pv.forEach(x => { if(x.type==="income") pa+=x.amount; else pj+=x.amount; });
+    setText("yesterday_total", "Rs."+(pa-pj));
+
+    let ld = [...dd];
+    if(s) ld = ld.filter(x => ((x.note||"")+" "+(x.category||"")).toLowerCase().includes(s));
+    if(f !== "all") ld = ld.filter(x => x.type === f);
+    if(cf !== "all") ld = ld.filter(x => x.category === cf);
+    if(pf !== "all") ld = ld.filter(x => x.payment === pf);
+    ld.sort((a,b) => (a.time||"") > (b.time||"") ? 1 : -1);
+
+    // NAVO let h - Delete Option - Avak / Javak banne mate
+    let h = "";
+ld.forEach(x => {
+  let c = x.type === "income" ? "#16a34a" : "#dc2626";
+  let sg = x.type === "income" ? "+" : "-";
+  let lbl = x.type === "income" ? "Avak" : "Javak";
+  let badgeBg = x.type === "income" ? "#dcfce7" : "#fee2e2";
+
+  h += '<div class="entry-card">'
+    + '<div class="entry-left">'
+    + '<div class="entry-top"><b style="color:' + c + '">' + sg + ' Rs.' + x.amount + '</b><span class="badge" style="background:' + badgeBg + '; color:' + c + '">' + lbl + '</span></div>'
+    + '<div class="entry-cat">' + x.category + ' • ' + x.payment + ' • ' + x.time + '</div>'
+    + '<div class="entry-note">' + (x.note || "") + '</div>'
+    + '</div>'
+    + '<div class="entry-actions">'
+    + '<button type="button" class="edit-btn" onclick="editAvak(\'' + x.id + '\')">✏️ Edit</button>'
+    + '<button type="button" class="remove-btn" onclick="deleteAvak(\'' + x.id + '\')">✕ Remove</button>'
+    + '</div>'
+    + '</div>';
+});
+if(el("avak_list")) el("avak_list").innerHTML = h || '<p class="empty">Koi entry nathi.</p>';
+if(el("avak_list")) el("avak_list").innerHTML = h || "Koi entry nathi.";
+    if(el("avak_list")) el("avak_list").innerHTML = h || "Koi entry nathi.";
+
+    let cat = {};
+    md.forEach(x => { if(!cat[x.category]) cat[x.category] = {a:0, j:0}; if(x.type==="income") cat[x.category].a += x.amount; else cat[x.category].j += x.amount; });
+    let ch = "";
+    Object.keys(cat).forEach(k => { ch += '<div class="wiseRow"><span>🏷️ '+k+'</span><span>Avak '+cat[k].a+' | Javak '+cat[k].j+' | <b>Baki '+(cat[k].a-cat[k].j)+'</b></span></div>'; });
+    if(el("catWise")) el("catWise").innerHTML = ch || "Koi entry nathi.";
+
+    let pay = {};
+    md.forEach(x => { if(!pay[x.payment]) pay[x.payment] = {a:0, j:0}; if(x.type==="income") pay[x.payment].a += x.amount; else pay[x.payment].j += x.amount; });
+    let ph = "";
+    Object.keys(pay).forEach(k => { ph += '<div class="wiseRow"><span>💳 '+k+'</span><span>Avak '+pay[k].a+' | Javak '+pay[k].j+' | <b>Baki '+(pay[k].a-pay[k].j)+'</b></span></div>'; });
+    if(el("payWise")) el("payWise").innerHTML = ph || "Koi entry nathi.";
+
+    let by = {};
+    md.forEach(x => { if(!by[x.date]) by[x.date] = {a:0, j:0}; if(x.type==="income") by[x.date].a += x.amount; else by[x.date].j += x.amount; });
+    let bm = hisabData.filter(x => x.date < m + "-01"); let ba=0, bj=0; bm.forEach(x => { if(x.type==="income") ba+=x.amount; else bj+=x.amount; });
+    let carry = ba - bj; let dh = "";
+    Object.keys(by).sort().forEach(d => { carry += (by[d].a - by[d].j); dh += '<div class="wiseRow"><span>'+d+'</span><span>Avak '+by[d].a+' | Javak '+by[d].j+' | <b>Baki '+carry+'</b></span></div>'; });
+    if(el("daywise_list")) el("daywise_list").innerHTML = dh || "Koi entry nathi.";
+  }catch(e){ console.log(e); }
+}
+
+function exportHisabCSV(){
+  if(!hisabData.length){ alert("Koi data nathi!"); return; }
+  let csv = "Date,Time,Type,Amount,Category,Payment,Note\n";
+  hisabData.forEach(x => { csv += x.date+","+x.time+","+x.type+","+x.amount+","+x.category+","+x.payment+',"'+(x.note||"").replace(/"/g,"")+'"\n'; });
+  let b = new Blob([csv], {type:"text/csv"}); let a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "hisab.csv"; a.click();
+}
+function backupHisab(){
+  if(!hisabData.length){ alert("Backup mate koi data nathi!"); return; }
+  let b = new Blob([JSON.stringify(hisabData)], {type:"application/json"}); let a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "hisab-backup-"+getTodayStr()+".json"; a.click();
+  alert("💾 Backup Download Thai Gayu!");
+}
+function clearMonth(){
+  let m = val("month", getTodayStr().slice(0,7));
+  if(!confirm(m + " no badho hisab delete karvo?")) return;
+  hisabData = hisabData.filter(x => !(x.date||"").startsWith(m));
+  saveData(); showAvak(); alert("✅ Aa mahina no hisab delete thai gayo!");
+}
+
+// Junu document.addEventListener("click"...) ma thi Delete wala bhag kadhi nakho
+// Fakt aa ek j delegation rakho - Delete mate nahi, bija button mate
+document.addEventListener("click", function(e){
+  let qBtn = e.target.closest("[data-amount]");
+  if(qBtn){ setAmount(qBtn.getAttribute("data-amount")); return; }
+  let t = e.target.closest("button");
+  if(!t) return;
+  if(t.id === "addBtn"){ addAvak(); return; }
+  if(t.id === "todayBtn"){ setTodayHisab(); return; }
+  if(t.id === "csvBtn"){ exportHisabCSV(); return; }
+  if(t.id === "backupBtn"){ backupHisab(); return; }
+  if(t.id === "restoreBtn"){ if(el("restoreFile")) el("restoreFile").click(); return; }
+  if(t.id === "clearBtn"){ clearMonth(); return; }
+});
+document.addEventListener("input", function(e){
+  if(["hisab_search","catFilter","payFilter","hisab_filter","hisab_date","month","hisab_year"].includes(e.target.id)){
+    if(e.target.id === "hisab_year") changeHisabYear(); else showAvak();
+  }
+});
+document.addEventListener("change", function(e){
+  if(e.target.id === "hisab_year"){ changeHisabYear(); return; }
+  if(["hisab_search","catFilter","payFilter","hisab_filter","hisab_date","month"].includes(e.target.id)) showAvak();
+  if(e.target.id === "restoreFile"){
+    let file = e.target.files[0]; if(!file) return;
+    let r = new FileReader();
+    r.onload = function(){
+      try{ let d = JSON.parse(r.result); if(Array.isArray(d)){ hisabData = d; saveData(); showAvak(); alert("✅ Restore Thai Gayu!"); } }catch(err){ alert("File kharab chhe!"); }
+    };
+    r.readAsText(file);
+  }
+});
+
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setTodayHisab);
+else setTodayHisab();// ✅ 11. CUSTOMER FULL HISTORY - PER USER
 function searchHistory(){
   let q = document.getElementById('histSearch').value.trim().toLowerCase();
   let box = document.getElementById('histList');
@@ -1141,23 +1449,11 @@ function addBill(){let c=document.getElementById('bill_cust').value;let item=doc
 function newBill(){bill=[];billTotal=0;billSub=0;billDisc=0;document.getElementById('bill_list').innerHTML='';document.getElementById('bill_total').innerText='Total Bill: Rs.0';document.getElementById('bill_cust').value='';}
 function sendBillWhatsApp(){let c=document.getElementById('bill_cust').value;let ph=document.getElementById('bill_phone').value;let msg='Hello '+c+', Your Bill at MY SHOP PRO is Rs.'+billTotal+'. Thank You!';window.open('https://wa.me/91'+ph+'?text='+encodeURIComponent(msg),'_blank');}
 
-// ========== HISAB ==========
-function addAvak(){let m=document.getElementById('month').value;let t=document.getElementById('type').value;let d=document.getElementById('avak_desc').value;let a=Number(document.getElementById('avak_amt').value);let note=document.getElementById('avak_note').value;if(!d||!a)return alert('Fill all');avak.push({m,t,d,a,note,date:new Date().toLocaleDateString('en-IN')});save();document.getElementById('avak_desc').value='';document.getElementById('avak_amt').value='';document.getElementById('avak_note').value='';}
-function deleteAvak(i){avak.splice(i,1);save();}
-function addKhata(){let n=document.getElementById('khata_name').value;let a=Number(document.getElementById('khata_amt').value);let paid=Number(document.getElementById('khata_paid').value||0);if(!n||!a)return alert('Fill');khata.push({n,a,baki:a-paid,phone:document.getElementById('khata_phone').value});save();document.getElementById('khata_name').value='';document.getElementById('khata_amt').value='';document.getElementById('khata_paid').value='';}
-function sendWhatsApp(){let n=document.getElementById('khata_name').value;let a=document.getElementById('khata_amt').value;let ph=document.getElementById('khata_phone').value;if(!n||!a)return alert('Enter Name and Amount');let msg='Hello '+n+', Your Pending Credit at MY SHOP PRO is Rs.'+a+'. Please Pay Soon. Thank You!';let url=ph?'https://wa.me/91'+ph+'?text='+encodeURIComponent(msg):'https://wa.me/?text='+encodeURIComponent(msg);window.open(url,'_blank');}
-function addPagar(){let n=document.getElementById('nokar_name').value;let p=Number(document.getElementById('nokar_pagar').value);let adv=Number(document.getElementById('nokar_adv').value||0);let days=Number(document.getElementById('nokar_days').value||30);let leave=Number(document.getElementById('nokar_leave').value||0);if(!n||!p)return alert('Fill');let perDay=p/30;let total=perDay*days;let baki=total-adv;pagar.push({n,p,adv,days,leave,baki:Math.round(baki)});save();}
-function addStock(){let n=document.getElementById('stock_name').value;let q=Number(document.getElementById('stock_qty').value);let bp=Number(document.getElementById('stock_price').value||0);let sp=Number(document.getElementById('stock_sell').value||0);let min=Number(document.getElementById('stock_min').value||5);if(!n||!q)return alert('Fill');stock.push({n,q,bp,sp,min});save();document.getElementById('stock_name').value='';document.getElementById('stock_qty').value='';}
-function calcProfit(){let b=Number(document.getElementById('buy').value);let s=Number(document.getElementById('sell').value);let q=Number(document.getElementById('qty').value);let tr=Number(document.getElementById('transport').value||0);let n=document.getElementById('sell_name').value;if(!b||!s||!q)return alert('Fill Buy, Sell, Qty');let profit=(s-b)*q-tr;profits.push({n,profit});save();document.getElementById('profit_result').innerText=n+' - 1 Piece Profit Rs.'+(s-b)+' | Total Profit After Expense Rs.'+profit;}
-function clearAll(){if(confirm('Delete All Data?')){localStorage.clear();avak=[];khata=[];pagar=[];stock=[];profits=[];bill=[];billTotal=0;show();}}
-function exportData(){let data=JSON.stringify({avak,khata,pagar,stock,profits});let blob=new Blob([data],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='myshop_backup.txt';a.click();}
-function downloadBackup(){exportData();alert('Backup Downloaded!')}
-function saveSettings(){localStorage.setItem('shopName',document.getElementById('shopName').value);alert('Settings Saved!')}
 
 // ========== SHOW ALL ==========
 function show(){
 let m=document.getElementById('month')?document.getElementById('month').value:'2026-11';
-let inc=0,exp=0;let h='';avak.forEach((x,i)=>{if(x.m==m||!x.m){if(x.t=='income')inc+=x.a;else exp+=x.a;h+='<div class=item><span>'+(x.t=='income'?'🟢 Income':'🔴 Expense')+' - '+x.d+'<small>'+(x.date||'')+' '+(x.note||'')+'</small></span><b>Rs.'+x.a+' <button style="width:auto;padding:4px 8px;background:#e74c3c;font-size:12px" onclick="deleteAvak('+i+')">X</button></b></div>'}});if(document.getElementById('avak_list'))document.getElementById('avak_list').innerHTML=h;
+let inc=0,exp=0;let h='';avak.forEach((x,i)=>{if(x.m==m||!x.m){if(x.t=='income')inc+=x.a;else exp+=x.a;h+='<div class=item><span>'+(x.t=='income'?'🟢 Income':'🔴 Expense')+' - '+x.d+'<small>'+(x.date||'')+' '+(x.note||'')+'</small></span><b>Rs.'+x.a+'</b></div>'}});if(document.getElementById('avak_list'))document.getElementById('avak_list').innerHTML=h;
 if(document.getElementById('month_total'))document.getElementById('month_total').innerText='This Month: Income Rs.'+inc+' | Expense Rs.'+exp+' | Profit Rs.'+(inc-exp);
 if(document.getElementById('dInc'))document.getElementById('dInc').innerText='Rs.'+inc;
 if(document.getElementById('dExp'))document.getElementById('dExp').innerText='Rs.'+exp;
@@ -1171,63 +1467,6 @@ h='';pagar.forEach(x=>{h+='<div class=item><span>👷 '+x.n+'<small>Days: '+(x.d
 h='';let stockCount=0;stock.forEach(x=>{stockCount+=x.q;let alertTxt=x.q<=x.min?'<span class=low> ⚠️ LOW STOCK!</span>':'';h+='<div class=item><span>📦 '+x.n+alertTxt+'<small>Buy Rs.'+x.bp+' Sell Rs.'+x.sp+' Profit Rs.'+(x.sp-x.bp)+'</small></span><b>'+x.q+' Qty</b></div>'});if(document.getElementById('stock_list'))document.getElementById('stock_list').innerHTML=h;
 if(document.getElementById('dStock'))document.getElementById('dStock').innerText=stockCount+' Qty';
 h='';profits.forEach(x=>{h+='<div class=item><span>🧮 '+x.n+'</span><b>Profit Rs.'+x.profit+'</b></div>'});if(document.getElementById('profit_history'))document.getElementById('profit_history').innerHTML=h;
-}// ===== AVAK JAVAK WALA FUNCTION - TE J RITE =====
-function addAvak(){
-  var d = document.getElementById('avak_desc').value;
-  var a = Number(document.getElementById('avak_amt').value);
-  var note = document.getElementById('avak_note').value;
-  var type = document.getElementById('type').value;
-  var month = document.getElementById('month').value;
-  var date = document.getElementById('avak_date').value;
-  var time = document.getElementById('avak_time').value;
-  if(!date){ date = new Date().toISOString().split('T')[0]; }
-  if(!time){ time = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
-  if(!d || !a){ alert('Pela Description ane Amount Lakho!'); return; }
-  var all = JSON.parse(localStorage.getItem(getUserKey('avak')) || '[]');
-  all.push({m:month, t:type, d:d, a:a, note:note, date:date, time:time});
-  localStorage.setItem(getUserKey('avak'), JSON.stringify(all));
-  document.getElementById('avak_desc').value = '';
-  document.getElementById('avak_amt').value = '';
-  document.getElementById('hisab_date').value = date;
-  showAvak();
-}
-
-function showAvak(){
-  var all = JSON.parse(localStorage.getItem(getUserKey('avak')) || '[]');
-  var month = document.getElementById('month').value;
-  var selDate = document.getElementById('hisab_date').value || new Date().toISOString().split('T')[0];
-  if(!document.getElementById('hisab_date').value){ document.getElementById('hisab_date').value = selDate; }
-  var mInc = 0, mExp = 0;
-  all.filter(function(x){ return x.m == month; }).forEach(function(x){ if(x.t == 'income'){ mInc += x.a; } else { mExp += x.a; } });
-  document.getElementById('month_total').innerText = 'Rs.' + (mInc - mExp);
-  var dates = [];
-  all.filter(function(x){ return x.m == month; }).forEach(function(x){ if(dates.indexOf(x.date) === -1){ dates.push(x.date); } });
-  dates.sort();
-  var carry = 0, dayHtml = '', todayNet = 0, todayInc = 0, todayExp = 0, yestNet = 0;
-  dates.forEach(function(dt){
-    var dInc = 0, dExp = 0;
-    all.filter(function(x){ return x.date == dt; }).forEach(function(x){ if(x.t == 'income'){ dInc += x.a; } else { dExp += x.a; } });
-    var opening = carry;
-    var closing = opening + dInc - dExp;
-    carry = closing;
-    if(dt == selDate){ todayNet = closing; todayInc = dInc; todayExp = dExp; }
-    var sel = new Date(selDate); sel.setDate(sel.getDate() - 1);
-    var yestStr = sel.toISOString().split('T')[0];
-    if(dt == yestStr){ yestNet = closing; }
-    dayHtml += '<div class="item"><span><b>' + dt + '</b><br><small>Opening: Rs.' + opening + ' + Avak Rs.' + dInc + ' - Javak Rs.' + dExp + '</small></span><b>Closing: Rs.' + closing + '</b></div>';
-  });
-  document.getElementById('daywise_list').innerHTML = dayHtml || 'Koi Entry Nathi';
-  document.getElementById('today_total').innerText = 'Rs.' + todayNet;
-  document.getElementById('yesterday_total').innerText = 'Rs.' + yestNet;
-  var list = all.filter(function(x){ return x.date == selDate; });
-  var box = document.getElementById('avak_list');
-  if(list.length == 0){ box.innerHTML = 'Aa Divase Koi Entry Nathi'; return; }
-  var h = '';
-  list.forEach(function(x){
-    var idx = all.indexOf(x);
-    h += '<div class="item"><span>' + (x.t == 'income' ? '🟢' : '🔴') + ' ' + x.d + '<br><small>' + x.date + ' ' + x.time + '</small></span><b>Rs.' + x.a + ' <button onclick="delAvak(' + idx + ')" style="width:auto;padding:4px 8px;background:#ef4444;font-size:12px">Delete</button></b></div>';
-  });
-  box.innerHTML = h;
 }
 
 // ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
