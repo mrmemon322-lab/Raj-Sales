@@ -187,45 +187,90 @@ button:active{opacity:0.8}
     <input id="histSearch" oninput="searchHistory()" placeholder="Customer Name Lakho - Ex: Ramesh">
     <div id="histList"></div>
   </div>
-<!-- ========== HISAB TAB ========== -->
-<!-- Hisab Tab Ma - Upar - <h2> Ni Niche Mukko -->
-    <div id="tabHisab" class="box hidden">
-  <div style="display:flex; gap:8px; margin:10px 0;">
-    <div style="flex:1; background:#dcfce7; padding:12px; border-radius:12px; text-align:center;"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop" style="font-size:18px; color:green;">Rs.0</b></div>
-    <div style="flex:1; background:#fee2e2; padding:12px; border-radius:12px; text-align:center;"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop" style="font-size:18px; color:red;">Rs.0</b></div>
-    <div style="flex:1; background:#dbeafe; padding:12px; border-radius:12px; text-align:center;"><small>💰 AAJ NO PROFIT</small><br><b id="todayProfitTop" style="font-size:18px; color:blue;">Rs.0</b></div>
+<!--<div id="tabHisab" class="box hidden">
+
+  <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
+
+  <!-- TOP 3 BOX - PROFIT NATHI, BAKI CHHE -->
+  <div class="flex3">
+    <div class="card green"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop">Rs.0</b></div>
+    <div class="card red"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div>
+    <div class="card yellow"><small>💰 AAJ NO BAKI</small><br><b id="todayBakiTop">Rs.0</b></div>
   </div>
 
-    <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
-    <select id="month"><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option><option value="2026-12">December 2026</option><option value="2027-01">January 2027</option><option value="2027-02">February 2027</option><option value="2027-03">March 2027</option></select>
-    <select id="type">
-      <option value="income">🟢 Income (Avak)</option>
-      <option value="expense">🔴 Expense (Javak)</option>
-    </select>
-    
-    <!-- ✅ DATE + TIME -->
+  <select id="month" onchange="showAvak()">
+    <option value="2026-11">November 2026</option>
+    <option value="2026-12" selected>December 2026</option>
+    <option value="2027-01">January 2027</option>
+    <option value="2027-02">February 2027</option>
+    <option value="2027-03">March 2027</option>
+  </select>
+
+  <select id="type">
+    <option value="income">🟢 Income (Avak)</option>
+    <option value="expense">🔴 Expense (Javak)</option>
+  </select>
+
+  <!-- AMOUNT -->
+  <input id="avak_amount" type="number" placeholder="💵 Amount - Ex: 500" inputmode="numeric">
+
+  <div class="row">
     <input id="avak_date" type="date">
     <input id="avak_time" type="time">
-    <button onclick="addAvak()">Add Entry</button>
-    
-    <!-- ✅ NAVU: DATE SELECT KARO -->
-    <p style="font-weight:bold;margin-top:10px">👉 Hisab Jova Mate Tarikh Pasand Karo:</p>
-    <input id="hisab_date" type="date" onchange="showAvak()">
-    <button onclick="setTodayHisab()" style="background:#059669">📅 Aaj no Hisab Jovo</button>
-    
-    <!-- ✅ NAVU: 3 BOX - GAI KAL + AAJ + MONTH -->
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <div style="flex:1;background:#fef3c7;padding:10px;border-radius:10px;text-align:center"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small id="yesterday_date"></small></div>
-      <div style="flex:1;background:#dcfce7;padding:10px;border-radius:10px;text-align:center"><small>📅 AAJ NO TOTAL</small><br><b id="today_total">Rs.0</b><br><small id="today_detail"></small></div>
-      <div style="flex:1;background:#dbeafe;padding:10px;border-radius:10px;text-align:center"><small>📆 AAKHA MAHINA NO</small><br><b id="month_total">Rs.0</b><br><small id="month_detail"></small></div>
-    </div>
-    
-    <!-- ✅ NAVU: DAY BY DAY LIST -->
-    <h3 style="margin-top:15px">📊 Day By Day Hisab (Carry Forward)</h3>
-    <div id="daywise_list"></div>
-    
-    <h3 style="margin-top:15px">📋 Aa Divas ni Entry</h3>
-    <div id="avak_list"></div>
+  </div>
+
+  <div class="row">
+    <select id="avak_category">
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar / Kam</option>
+      <option value="Ghar">🏠 Ghar Kharch</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol / Travel</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="avak_payment">
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
+  </div>
+
+  <input id="avak_note" type="text" placeholder="📝 Note - Ex: Dukan ni avak / Kirana">
+
+  <button id="addBtn" onclick="addAvak()">➕ Add Entry</button>
+
+  <!-- SEARCH + FILTER -->
+  <div class="row">
+    <input id="hisab_search" type="text" placeholder="🔍 Search Note / Category..." oninput="showAvak()" class="flex2">
+    <select id="hisab_filter" onchange="showAvak()" class="flex1">
+      <option value="all">Badhu</option>
+      <option value="income">Fakta Avak</option>
+      <option value="expense">Fakta Javak</option>
+    </select>
+  </div>
+
+  <p><b>👉 Hisab Jova Mate Tarikh Pasand Karo:</b></p>
+  <input id="hisab_date" type="date" onchange="showAvak()">
+
+  <div class="row">
+    <button onclick="setTodayHisab()" class="btn-green">📅 Aaj no Hisab Jovo</button>
+    <button onclick="exportHisabCSV()" class="btn-blue">📥 CSV Download</button>
+  </div>
+
+  <!-- 3 BOX - GAI KAL + AAJ + MONTH -->
+  <div class="flex3">
+    <div class="card yellow"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small id="yesterday_date">Carry Forward</small></div>
+    <div class="card green"><small>📅 AAJ NO TOTAL</small><br><b id="today_total">Rs.0</b><br><small id="today_detail"></small></div>
+    <div class="card blue"><small>📆 AAKHA MAHINA NO</small><br><b id="month_total">Rs.0</b><br><small id="month_detail"></small></div>
+  </div>
+
+  <h3>📊 Day By Day Hisab (Carry Forward)</h3>
+  <div id="daywise_list"></div>
+
+  <h3>📋 Aa Divas ni Entry</h3>
+  <div id="avak_list"></div>
+
+</div>
     <!-- COPY-1 START
 <hr>
 <h2>💳 Udhaar / Khata</h2>
