@@ -1,45 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>    <!-- ===== MOBILE APP CODE START ===== -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1a5c2a">
-<title>MY SHOP PRO - v7</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a"><style>
+/* Mobile App Jevu Dekhava Mate */
+body{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button{ min-height: 48px; } /* Mobile ma Button Mota */
+input{ font-size: 17px !important; } /* Zoom Nahi Thay */
+.installBtn{ background: #1a5c2a !important; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 999; box-shadow: 0 4px 16px #0005; }
+</style>
+<!-- ===== MOBILE APP CODE END ===== -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY SHOP PRO - 5000 Line Full App</title>
 <style>
+/* ========== 1. DESIGN START ========== */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#eef2f7;font-family:Arial,sans-serif;padding:10px;color:#222;-webkit-tap-highlight-color:transparent}
+.tabs{display:flex;gap:6px;background:#f1f5f9;padding:5px;border-radius:12px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border:none;border-radius:9px;font-weight:700;cursor:pointer;background:transparent;color:#64748b}
+.tabs button.active{background:#2563eb;color:#fff}
+.passBox{display:flex;gap:6px}
+.passBox input{flex:1}
+.eye{width:52px;padding:11px 0;text-align:center;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;cursor:pointer}
+.btn{width:100%;padding:14px;border:none;border-radius:11px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.blue{background:#2563eb}.orange{background:#f59e0b}
+.msg{text-align:center;font-weight:700;min-height:22px;margin:8px 0;font-size:14px}
+.small{font-size:13px;color:#64748b;text-align:center}
+.small b{color:#2563eb;cursor:pointer}
+.hide{display:none !important}
+.bar{height:6px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:4px 0}
+.bar div{height:100%;width:0%;transition:.3s}
+.row{font-size:13px;display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+body{background:#eef2f7;font-family:Arial, sans-serif;padding:10px;color:#222}
 h1{color:#1a5c2a;text-align:center;font-size:28px;margin:10px 0}
-h2{font-size:19px;margin-bottom:10px} h3{font-size:16px;margin:8px 0}
+h2{font-size:19px;margin-bottom:10px}
+h3{font-size:16px;margin:8px 0}
+.subtitle{text-align:center;color:#555;margin-bottom:12px}
+.topbar{background:#1a5c2a;color:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.topbar b{font-size:18px}
+.topbar span{font-size:13px;background:#ffffff22;padding:6px 10px;border-radius:20px}
 .dashboard{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
 .card{background:white;padding:14px;border-radius:14px;text-align:center;box-shadow:0 2px 8px #00000011}
-.card small{color:#777} .card b{font-size:20px;display:block;margin-top:4px}
-.card.green b{color:green} .card.red b{color:red} .card.blue b{color:#2980b9} .card.orange b{color:#e67e22}
-.box{background:white;padding:18px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #00000011}
+.card small{color:#777}
+.card b{font-size:20px;display:block;margin-top:4px}
+.card.green b{color:green}.card.red b{color:red}.card.blue b{color:#2980b9}.card.orange b{color:#e67e22}
+.box{background:white;padding:18px;border-radius:14px;margin:12px 0;text-align:left;box-shadow:0 2px 8px #00000011}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
-button{width:100%;padding:13px;background:green;color:white;border:none;border-radius:9px;font-size:17px;font-weight:bold;margin-top:6px;cursor:pointer;min-height:48px}
-button:active{opacity:.8} .red{background:#e74c3c} .blue{background:#2980b9} .orange{background:#e67e22} .purple{background:#8e44ad} .grey{background:#777}
-.row{display:flex;gap:8px} .row button{flex:1} .flex1{flex:1} .flex2{flex:2} .flex3{display:flex;gap:8px;margin:10px 0} .flex3 .card{flex:1}
-.item{background:#f9f9f9;padding:11px;border-radius:9px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.item small{color:#777;display:block} .total{font-size:19px;font-weight:bold;color:green;text-align:center;margin:8px 0}
-.hidden{display:none} .tabs{display:flex;gap:6px;overflow:auto;padding:4px 0} .tabs button{white-space:nowrap;padding:10px 14px;font-size:14px;background:#ddd;color:#222} .tabs button.active{background:#1a5c2a;color:white}
-.low{color:red;font-weight:bold} .empty{text-align:center;color:#9ca3af;padding:12px} .footer{text-align:center;color:#999;font-size:12px;padding:16px}
-.remove-btn{background:linear-gradient(135deg,#ef4444,#dc2626) !important;color:#fff !important;padding:8px 14px !important;border-radius:10px !important;font-size:13px !important}
+button{width:100%;padding:13px;background:green;color:white;border:none;border-radius:9px;font-size:17px;font-weight:bold;margin-top:6px;cursor:pointer}
+button:active{opacity:0.8}
+.red{background:#e74c3c}.blue{background:#2980b9}.orange{background:#e67e22}.purple{background:#8e44ad}.teal{background:#009688}.wgreen{background:#25D366}.black{background:#222}.grey{background:#777}
+.row{display:flex;gap:8px}.row button{flex:1}
+.item{background:#f9f9f9;padding:11px;border-radius:9px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item small{color:#777;display:block}
+.total{font-size:19px;font-weight:bold;color:green;text-align:center;margin:8px 0}
+.bar{height:24px;border-radius:7px;margin:6px 0;color:white;padding:4px 8px;font-size:13px;font-weight:bold}
+.bill{border:2px dashed #000;padding:14px;background:#fffbe6;border-radius:10px}
+.badge{background:#ffeb3b;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.low{color:red;font-weight:bold}
+.searchbar{position:sticky;top:0;z-index:5;background:#eef2f7;padding:6px 0}
+.hidden{display:none}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0}
+.tabs button{white-space:nowrap;padding:10px 14px;font-size:14px;background:#ddd;color:#222}
+.tabs button.active{background:#1a5c2a;color:white}
+.footer{text-align:center;color:#999;font-size:12px;padding:16px}
 @media(max-width:600px){.dashboard{grid-template-columns:1fr 1fr}}
+.row{display:flex;gap:8px}
+.flex1{flex:1} .flex2{flex:2}
+.flex3{display:flex;gap:8px;margin:10px 0}
+.card{flex:1;padding:12px;border-radius:12px;text-align:center}
+.card.green{background:#dcfce7} .card.red{background:#fee2e2}
+.card.yellow{background:#fef3c7} .card.blue{background:#dbeafe}
+.btn-green{background:#059669} .btn-blue{background:#2563eb}
+/* Rehan - Latest Entry + Remove Button Style */
+.entry-card{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  background:#ffffff; border:1px solid #e5e7eb; border-radius:16px;
+  padding:12px; margin:8px 0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.entry-left{ flex:1; min-width:0; }
+.entry-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:16px; }
+.badge{ font-size:11px; font-weight:bold; padding:3px 8px; border-radius:20px; }
+.entry-cat{ font-size:12px; color:#6b7280; margin-top:4px; }
+.entry-note{ font-size:13px; color:#374151; margin-top:2px; word-break:break-word; }
+.entry-actions{ display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+.edit-btn{
+  background:#eef2ff !important; color:#1e40af !important;
+  border:1px solid #c7d2fe !important; padding:7px 12px !important;
+  border-radius:10px !important; font-size:13px !important; font-weight:bold !important;
+}
+.remove-btn{
+  background:linear-gradient(135deg,#ef4444,#dc2626) !important;
+  color:#fff !important; border:none !important;
+  padding:8px 14px !important; border-radius:10px !important;
+  font-size:13px !important; font-weight:bold !important;
+  box-shadow:0 3px 8px rgba(220,38,38,0.35) !important;
+  cursor:pointer !important; pointer-events:auto !important;
+  position:relative !important; z-index:999 !important;
+}
+.remove-btn:active{ transform:scale(0.95); }
+.empty{ text-align:center; color:#9ca3af; padding:12px; }
+/* ========== DESIGN END ========== */
 </style>
+
 </head>
 <body>
-<button type="button" onclick="doLogout()" style="background:#dc2626;width:30%">🚪 Logout</button>
-<h1>MY SHOP PRO</h1><p style="text-align:center">Version v7 - Stock + Cache Fix</p>
+  <!-- // suggetion mate -->
+  <div id="googleSuggestBox" style="display:none; position:fixed; z-index:99999; background:white; border:1px solid #ccc; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); max-height:180px; overflow-y:auto; min-width:220px;"></div>
+ <!-- ✅ SACHU BUTTON - AA J MUKO -->
+<!-- ✅ SACHU - type="button" Jaruri Che! Nahi To Form Reload Thase! -->
+<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:10%;font-weight:bold;cursor:pointer">🚪 Logout</button>
+<!-- ========== DASHBOARD ========== -->
 <div class="dashboard">
 <div class="card green"><small>Today Income</small><b id="dInc">Rs.0</b></div>
 <div class="card red"><small>Today Expense</small><b id="dExp">Rs.0</b></div>
 <div class="card blue"><small>Total Udhar</small><b id="dUdhar">Rs.0</b></div>
-<div class="card orange"><small>Total Stock</small><b id="dStock">0 Qty</b></div>
+<div class="card orange"><small>Total Stock</small><b id="dStock">0 Items</b></div>
 </div>
+
+<!-- ========== TABS ========== -->
 <div class="tabs">
 <button class="active" onclick="showTab('tabBill',this)">🧾 Bill</button>
 <button onclick="showTab('tabHisab',this)">💰 Hisab</button>
@@ -48,130 +135,2424 @@ button:active{opacity:.8} .red{background:#e74c3c} .blue{background:#2980b9} .or
 <button onclick="showTab('tabStock',this)">📦 Stock</button>
 <button onclick="showTab('tabProfit',this)">🧮 Profit</button>
 <button onclick="showTab('tabReport',this)">📊 Report</button>
-<button onclick="showTab('tabSettings',this)">⚙️ Settings</button>
+<button onclick="showTab('tabSettings',this)">⚙️ Settings
+  <!-- ===== BACKUP - PDF WALA ===== -->
+
 </div>
 
-<div id="tabBill" class="box">
-<h2>🧾 Bill</h2>
-<input id="photoCust" placeholder="Consumer Naam - Ex: Ramesh Bhai">
-<input id="photoCustPhone" placeholder="Consumer Phone" type="tel">
-<input id="billItemName" placeholder="Item Naam - Ex: Chai">
-<div class="row"><input id="billItemQty" type="number" placeholder="Qty" value="1"><input id="billItemPrice" type="number" placeholder="Price"></div>
-<button type="button" onclick="addBillItem()">➕ Item Add Karo</button>
-<ul id="bill_list" style="list-style:none;padding:0"></ul>
-<h3 id="bill_total" style="text-align:right">Rs.0</h3>
-<input id="billAdvance" type="number" placeholder="Advance" value="0" oninput="updateAdvanceShow()">
-<p id="advanceShow" style="font-weight:bold;color:#2e7d32">Advance: Rs.0 | Baki: Rs.0</p>
-<div class="row"><button type="button" onclick="setAdvance(100)">+100</button><button type="button" onclick="setAdvance(500)">+500</button><button type="button" onclick="setAdvance(1000)">+1000</button><button type="button" onclick="setAdvanceFull()">Full Paid</button></div>
-<select id="billPayMode"><option value="Cash">💵 Cash</option><option value="UPI">📱 UPI</option><option value="Udhar">📒 Udhar</option><option value="Card">💳 Card</option></select>
-<input id="shopName" placeholder="Shop Name - Raj Sales"><input id="shopPhone" placeholder="Shop Mobile"><input id="shopAddress" placeholder="Shop Address"><input id="shopUpi" placeholder="UPI ID">
-<button type="button" class="blue" onclick="saveShopSetting()">💾 Shop Setting Save</button>
-<button type="button" class="blue" onclick="takePhotoBill(event)">📸 Photo Bill Banavo</button>
-<button type="button" onclick="shareBillAsJpeg(event)">🟢 WhatsApp - JPEG Moklo</button>
-<div id="photoBillBox" style="display:none;background:#fffbe6;border:2px dashed #000;padding:14px;margin-top:12px">
-<h2 id="photoShopName" style="text-align:center">MY SHOP PRO</h2><p id="photoShopAddr" style="text-align:center"></p><p id="photoShopPhone" style="text-align:center"></p><hr>
-<h3 id="photoCustShow"></h3><p id="photoCustPhoneShow"></p><p id="photoDateShow"></p><hr><div id="photoItems"></div><hr><p id="photoSubTotal"></p><p id="photoDiscount"></p><h3 id="photoTotal" style="text-align:right"></h3><p id="photoAdvanceShow"></p><p id="photoBakiShow"></p><p style="text-align:center">Thank You! 🙏</p></div>
-<div class="box"><h2>📜 Customer History</h2><input id="histSearch" oninput="searchHistory()" placeholder="Customer Name"><div id="histList"></div></div>
-</div>
+<!-- ===== MY SHOP PRO - ADVANCE BILL ===== -->
+<!-- ===== BILL TAB - NAVO - AA J MUKKO ===== --><!-- ===== BILL SETTING - GST / SHOP - 1 VAAR - BHARO - HAVE - BADHA BILL MA - AAVSE! ===== -->
+<div id="tabBill" class="box hidden">
+<!-- ===== PART 1 - HTML - BILL - GST VAGAR ===== -->
+<div id="billTab" style="padding:12px;">
 
-<div id="tabHisab" class="box hidden">
-<h2>💰 Hisab</h2>
-<div class="flex3"><div class="card green"><small>🟢 AVAK</small><br><b id="todayAvakTop">Rs.0</b></div><div class="card red"><small>🔴 JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div><div class="card yellow"><small>💰 BAKI</small><br><b id="todayBakiTop">Rs.0</b></div></div>
-<select id="type"><option value="income">🟢 Income</option><option value="expense">🔴 Expense</option></select>
-<input id="avak_amount" type="number" placeholder="💵 Amount">
-<div class="row"><input id="avak_date" type="date"><input id="avak_time" type="time"></div>
-<div class="row"><select id="avak_category"><option value="Dukan">🏪 Dukan</option><option value="Pagar">💼 Pagar</option><option value="Ghar">🏠 Ghar</option><option value="Khavanu">🍔 Khavanu</option><option value="Petrol">⛽ Petrol</option><option value="Biju">📌 Biju</option></select><select id="avak_payment"><option value="Cash">💵 Cash</option><option value="UPI">📱 UPI</option><option value="Bank">🏦 Bank</option></select></div>
-<input id="avak_note" placeholder="📝 Note">
-<button type="button" id="addBtn">➕ Add Entry</button>
-<div class="row"><input id="hisab_search" placeholder="🔍 Search..." class="flex2"><select id="hisab_filter" class="flex1"><option value="all">Badhu</option><option value="income">Avak</option><option value="expense">Javak</option></select></div>
-<input id="hisab_date" type="date">
-<div id="hisab_list"></div><div id="hisab_total" class="total"></div>
-</div>
+  <input id="photoCust" placeholder="Consumer Naam - Jem - Ramesh Bhai" style="width:100%; padding:11px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box; margin-bottom:8px;">
+  <input id="photoCustPhone" placeholder="Consumer Phone - Jem - 98765 43210" type="tel" style="width:100%; padding:11px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box; margin-bottom:8px;">
+  
+  <input id="billItemName" placeholder="Item Naam - Jem - Chai" style="width:100%; padding:11px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box; margin-bottom:8px;">
+  <div style="display:flex; gap:8px; margin-bottom:8px;">
+    <input id="billItemQty" type="number" placeholder="Qty" value="1" style="flex:1; padding:11px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;">
+    <input id="billItemPrice" type="number" placeholder="Price" style="flex:1; padding:11px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;">
+  </div>
+  <button type="button" onclick="addBillItem()" style="width:100%; background:#2e7d32; color:white; padding:12px; border:none; border-radius:10px; font-weight:bold;">➕ Item Add Karo</button>
+  
+  <ul id="bill_list" style="list-style:none; padding:0; margin:10px 0;"></ul>
+  <h3 id="bill_total" style="text-align:right;">Rs.0</h3>
+  
+  <div style="background:#fff8e1; border:1px solid #ffcc02; border-radius:12px; padding:12px; margin-top:10px; box-sizing:border-box;">
+    <b>💰 Advance / Jama - Feature:</b>
+    <input id="billAdvance" type="number" placeholder="Advance - Ketla Apya? - Jem - 500" value="0" oninput="updateAdvanceShow()" style="width:100%; padding:11px; margin-top:8px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;">
+    <p id="advanceShow" style="margin:8px 0 0 0; font-size:14px; font-weight:bold; color:#2e7d32;">Advance: Rs.0 | Baki: Rs.0</p>
+    <div style="display:flex; gap:6px; margin-top:8px;">
+      <button type="button" onclick="setAdvance(100)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+100</button>
+      <button type="button" onclick="setAdvance(500)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+500</button>
+      <button type="button" onclick="setAdvance(1000)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+1000</button>
+      <button type="button" onclick="setAdvanceFull()" style="flex:1; padding:8px; border:none; border-radius:8px; background:#2e7d32; color:white; font-weight:bold;">Full Paid</button>
+    </div>
+    <select id="billPayMode" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box;">
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Udhar">📒 Udhar / Baki</option>
+      <option value="Card">💳 Card</option>
+    </select>
+  </div>
+  
+  <div style="background:#f8f9ff; border:1px solid #ddd; border-radius:12px; padding:12px; margin-top:14px; box-sizing:border-box;">
+    <b>🏪 Shop Setting:</b>
+    <input id="shopName" placeholder="Shop Name - Jem - Raj Sales" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopPhone" placeholder="Shop Mobile" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopAddress" placeholder="Shop Address - Jem - Palanpur" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopUpi" placeholder="UPI ID" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <label style="display:block; background:white; padding:8px; border-radius:8px; text-align:center; font-size:13px; margin-top:8px;"><input type="checkbox" id="billDiscOn" checked onchange="takePhotoBill()"> Discount ON</label>
+    <input id="billDiscPer" type="number" value="5" placeholder="Discount % - 5" style="width:100%; padding:9px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box;">
+    <button type="button" onclick="saveShopSetting()" style="width:100%; margin-top:8px; background:#2e7d32; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold;">💾 Shop Setting Save Karo</button>
+  </div>
+  
+  <button type="button" onclick="takePhotoBill(event)" style="background:#1565c0; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:10px;">📸 Photo Bill Banavo</button>
+  <button type="button" onclick="shareBillAsJpeg(event)" style="background:#25D366; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">🟢 WhatsApp - JPEG Photo Moklo</button>
+  <button type="button" onclick="downloadBillJpeg(event)" style="background:#ef6c00; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">⬇️ Bill JPEG Download Karo</button>
+  <button type="button" onclick="printOnlyBill(event)" style="background:#333; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">🖨️ Bill Print / PDF Karo</button>
+  
+  <div id="photoBillBox" style="display:none; background:white; border:2px dashed #333; border-radius:12px; padding:14px; margin-top:12px;">
+    <h2 id="photoShopName" style="text-align:center; margin:0;">MY SHOP PRO</h2>
+    <p id="photoShopAddr" style="text-align:center; font-size:12px; color:#555; margin:4px 0;"></p>
+    <p id="photoShopPhone" style="text-align:center; font-size:12px; margin:2px 0;"></p>
+    <hr>
+    <p id="photoBillNo" style="font-size:13px; font-weight:bold;"></p>
+    <h3 id="photoCustShow" style="margin:0;">Consumer: </h3>
+    <p id="photoCustPhoneShow" style="font-size:13px; margin:2px 0;"></p>
+    <p id="photoDateShow" style="font-size:13px; color:#555;"></p>
+    <hr>
+    <div id="photoItems"></div>
+    <hr>
+    <p id="photoSubTotal"></p>
+    <p id="photoDiscount"></p>
+    <h3 id="photoTotal" style="text-align:right;"></h3>
+    <p id="photoAdvanceShow" style="font-weight:bold; color:#2e7d32;"></p>
+    <p id="photoBakiShow" style="font-weight:bold; color:#d32f2f; font-size:17px;"></p>
+    <p id="photoPayModeShow" style="font-size:13px;"></p>
+    <p id="photoUpiShow" style="text-align:center; font-size:13px; background:#f0f7ff; padding:8px; border-radius:8px;"></p>
+    <p style="text-align:center; font-size:12px;">Thank You! Visit Again! 🙏</p>
+  </div>
+  <canvas id="billCanvas" style="display:none;"></canvas>
+  </div></div>
+<!-- Customer History Vala Box Ne Pan - Bill Tab Ni Andar j Rakhvo Hoi To - Upar Vala </div> Ni Pela Mukko -->
+<!-- Nahi To E Pan Badha Tab Ma Dekhase! -->
+<div class="box">
+    <h2>📜 11. Customer Full History</h2>
+    <input id="histSearch" oninput="searchHistory()" placeholder="Customer Name Lakho - Ex: Ramesh">
+    <div id="histList"></div>
+  </div>
+<!-- ========== HISAB TAB ========== -->
+<!-- Hisab Tab Ma - Upar - <h2> Ni Niche Mukko -->
+  
+  <div id="tabHisab" class="box hidden">
+  <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
 
+  <div class="flex3">
+    <div class="card green"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop">Rs.0</b></div>
+    <div class="card red"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div>
+    <div class="card yellow"><small>💰 AAJ NO BAKI</small><br><b id="todayBakiTop">Rs.0</b></div>
+  </div>
+
+  <div class="flex3">
+    <div class="card blue"><small>📅 AA ATHVADIYA NO BAKI</small><br><b id="weekTotal">Rs.0</b></div>
+    <div class="card purple"><small>📆 AA MAHINA NO BAKI</small><br><b id="monthTotalTop">Rs.0</b></div>
+  </div>
+
+  <div class="row">
+    <select id="hisab_year" class="flex1">
+      <option value="2025">📅 2025</option>
+      <option value="2026" selected>📅 2026</option>
+      <option value="2027">📅 2027</option>
+      <option value="2028">📅 2028</option>
+      <option value="2029">📅 2029</option>
+      <option value="2030">📅 2030</option>
+    </select>
+    <select id="month" class="flex2">
+      <option value="2026-01">January</option>
+      <option value="2026-02">February</option>
+      <option value="2026-03">March</option>
+      <option value="2026-04">April</option>
+      <option value="2026-05">May</option>
+      <option value="2026-06">June</option>
+      <option value="2026-07">July</option>
+      <option value="2026-08">August</option>
+      <option value="2026-09">September</option>
+      <option value="2026-10">October</option>
+      <option value="2026-11">November</option>
+      <option value="2026-12" selected>December</option>
+    </select>
+  </div>
+
+  <select id="type">
+    <option value="income">🟢 Income (Avak)</option>
+    <option value="expense">🔴 Expense (Javak)</option>
+  </select>
+
+  <input id="avak_amount" type="number" placeholder="💵 Amount - Ex: 500" inputmode="numeric">
+
+  
+  <div class="row">
+    <input id="avak_date" type="date">
+    <input id="avak_time" type="time">
+  </div>
+
+  <div class="row">
+    <select id="avak_category">
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar / Kam</option>
+      <option value="Ghar">🏠 Ghar Kharch</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol / Travel</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="avak_payment">
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
+  </div>
+
+  <input id="avak_note" type="text" placeholder="📝 Note - Ex: Dukan ni avak / Kirana">
+
+  <button type="button" id="addBtn">➕ Add Entry</button>
+
+  <div class="row">
+    <input id="hisab_search" type="text" placeholder="🔍 Search Note / Category..." class="flex2">
+    <select id="hisab_filter" class="flex1">
+      <option value="all">Badhu</option>
+      <option value="income">Fakta Avak</option>
+      <option value="expense">Fakta Javak</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <select id="catFilter" class="flex1">
+      <option value="all">Badhi Category</option>
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar</option>
+      <option value="Ghar">🏠 Ghar</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="payFilter" class="flex1">
+      <option value="all">Badhu Payment</option>
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
+  </div>
+
+  <p><b>👉 Hisab Jova Mate Tarikh:</b></p>
+  <input id="hisab_date" type="date">
+
+  <div class="row">
+    <button type="button" id="todayBtn" class="btn-green">📅 Aaj no Hisab Jovo</button>
+    <button type="button" id="csvBtn" class="btn-blue">📥 CSV Download</button>
+  </div>
+
+  <div class="row">
+    <button type="button" id="backupBtn" class="btn-purple">💾 Backup</button>
+    <button type="button" id="restoreBtn" class="btn-gray">📂 Restore</button>
+    <input type="file" id="restoreFile" accept=".json" class="hidden">
+  </div>
+
+  <div class="flex3">
+    <div class="card yellow"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small>Carry Forward</small></div>
+    <div class="card green"><small>📅 AAJ NO TOTAL</small><br><b id="today_total">Rs.0</b><br><small id="today_detail"></small></div>
+    <div class="card blue"><small>📆 AAKHA MAHINA NO</small><br><b id="month_total">Rs.0</b><br><small id="month_detail"></small></div>
+  </div>
+
+  <h3>🏷️ Category Wise - Aa Mahina</h3>
+  <div id="catWise"></div>
+
+  <h3>💳 Payment Wise - Aa Mahina</h3>
+  <div id="payWise"></div>
+
+  <h3>📊 Day By Day Hisab (Carry Forward)</h3>
+  <div id="daywise_list"></div>
+
+  <h3>📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
+  <div id="avak_list"></div>
+
+  
+</div>
+  <!-- COPY-1 START
+<hr>
+<h2>💳 Udhaar / Khata</h2>
+<h3>🟢 Udhaar Aapyo</h3> -->
+<div id="all_khata_list"></div>
+<!-- COPY-1 END -->
+    
+<!-- ========== KHATA TAB ========== -->
+<!-- ========== KHATA TAB ========== -->
 <div id="tabKhata" class="box hidden">
-<h2>📒 Khata - Udhar</h2>
-<input id="khata_name" placeholder="Naam"><input id="khata_amt" type="number" placeholder="Amount"><input id="khata_phone" placeholder="Phone"><input id="khata_note" placeholder="Note">
-<button type="button" onclick="addKhata()">➕ Khata Add</button>
-<div id="khata_list"></div><div id="khata_total" class="total"></div>
-</div>
+    <h2>💳 Udhaar / Khata - Darek Customer nu Alag Khata</h2>
+    
+    <h3>🟢 Udhaar Aapyo - Vastu Aapi</h3>
+    <input id="u_name" placeholder="Customer nu Naam - Ex: Ramesh">
+    <input id="u_item" placeholder="Shu Aapyu? - Ex: 5kg Chokha">
+    <input id="u_amt" type="number" placeholder="Ketla Rupiya? - Ex: 500">
+    <input id="u_date" type="date">
+    <input id="u_time" type="time">
+    <button onclick="addUdhaar()" style="background:#dc2626">Add Udhaar</button>
+    
+    <h3 style="margin-top:15px">🔵 Paisa Aavya - Jama Karo</h3>
+    <input id="p_name" placeholder="Customer nu Naam - Ex: Ramesh">
+    <input id="p_amt" type="number" placeholder="Ketla Paisa Aavya? - Ex: 200">
+    <input id="p_date" type="date">
+    <input id="p_time" type="time">
+    <button onclick="addPayment()" style="background:#059669">Paisa Jama Karo</button>
+    
+    <h3 style="margin-top:15px">🔍 Khata Jovo</h3>
+    <input id="khata_search" oninput="showKhata()" placeholder="Customer nu Naam Lakho">
+    <div id="khata_list"><p>Naam Lakho Etle Khata Dekhase!</p></div>
+    
+    <h3 style="margin-top:15px">📋 Badha Customer na Khata</h3>
+    <div id="all_khata_list">Koi Khata Nathi</div>
+    </div>
 
+<!-- ========== PAGAR TAB ========== -->
+<!-- 🔍 GOOGLE JEVU SEARCH + HISTORY -->
 <div id="tabPagar" class="box hidden">
-<h2>👷 Pagar</h2>
-<input id="pagar_name" placeholder="Kamdar Naam"><input id="pagar_amt" type="number" placeholder="Pagar Amount"><input id="pagar_note" placeholder="Note">
-<button type="button" onclick="addPagar()">➕ Pagar Add</button>
-<div id="pagar_list"></div>
+  <h2>👷 4. Staff Pagar + Hajri</h2>
+<!-- ===== STAFF SEARCH - FIXED HTML - FAKTA AA MUKO ===== -->
+<h3 style="margin-top:15px;">🔍 Staff Shodho - Naam Lakho</h3>
+
+<div style="position:relative;">
+  <input id="staffSearch" type="text" placeholder="Staff Nu Naam Lakho - Jevu Ke Su... - Niche Naam Avse" oninput="staffSearchSuggest()" onfocus="staffSearchSuggest()" autocomplete="off">
+  <div id="staffSuggestBox" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:8px; z-index:99; max-height:180px; overflow:auto; box-shadow:0 4px 16px rgba(0,0,0,0.15);"></div>
 </div>
 
-<div id="tabStock" class="box hidden">
-<h2>📦 Stock - Dukan & Godaun Alag</h2>
-<div class="row"><input id="stock_search" placeholder="🔍 Search..." oninput="showStock()"><select id="stock_filter" onchange="showStock()"><option value="all">Badhu</option><option value="dukan">🏪 Dukan</option><option value="godaun">🏭 Godaun</option><option value="low">⚠️ Low</option></select></div>
-<div class="flex3"><div class="card blue"><small>🏪 DUKAN</small><br><b id="dukanTotalQty">0 Qty</b></div><div class="card yellow"><small>🏭 GODAUN</small><br><b id="godaunTotalQty">0 Qty</b></div><div class="card green"><small>📦 TOTAL</small><br><b id="stockTotalQty">0 Qty</b></div></div>
-<input id="stock_name" placeholder="Product Name">
-<div class="row"><input id="stock_qty" type="number" placeholder="Qty"><input id="stock_price" type="number" placeholder="Buy Price"><input id="stock_sell" type="number" placeholder="Sell Price"></div>
-<div class="row"><input id="stock_min" type="number" placeholder="Min Alert"><select id="stock_location"><option value="godaun">🏭 Godaun ma</option><option value="dukan">🏪 Dukan ma</option></select></div>
-<button type="button" class="orange" onclick="addStock()">➕ Add To Stock</button>
-<div id="stock_list"></div>
-<h3>📜 History</h3><div id="stock_history"></div>
+<button type="button" id="staffSearchBtn" onclick="showStaffHistory(document.getElementById('staffSearch').value)" style="background:#7c3aed;">👤 Full History Juo</button>    <!-- 👇 AA BUTTON HTML MA MUKO - HAMESHA DEKHASE -->
+
+
+<div id="staffHistoryBox" style="margin-top:10px;"></div>
+<!-- ===== STAFF SEARCH END ===== -->
+
+    <h2>👷 4. Staff Pagar + Hajri - Aakhu Automatic</h2>
+    
+    <!-- 1. STAFF ADD -->
+    <h3>👤 Navo Staff Add Karo</h3>
+    <input id="nokar_name" placeholder="Staff Name - Ex: Suresh">
+    <input id="nokar_pagar" type="number" placeholder="Monthly Salary - Ex: 12000">
+    <button class="blue" onclick="addStaff()">Staff Add Karo</button>
+    <div class="row">
+        <select id="staff_month" onchange="showStaff()">
+        <option value="all">📅 Badha Mahina</option>
+        <option value="2026-12">Dec 2026</option>
+        <option value="2027-01">Jan 2027</option>
+        <option value="2027-02">Feb 2027</option>
+        </select>
+        </div>
+    <!-- 2. DARROJ HAJRI -->
+    <h3 style="margin-top:15px">✅ Darroj ni Hajri - Aaj ni</h3>
+    <input id="att_staff" placeholder="Staff Naam - Ex: Suresh">
+    <select id="att_status">
+    <option value="Present">✅ Present - Aavyo</option>
+    <option value="Absent">❌ Absent - Nathi Aavyo - Paisa Katase</option>
+    <option value="Half">🌓 Half Day - Adha Paisa Katase</option>
+    <option value="Raja">🏖️ Raja / Leave - Paisa Katase</option>
+ 
+    </select>
+    <input id="att_date" type="date">
+    <input id="att_time" type="time">
+    <button onclick="addAttendance()" style="background:#059669">Hajri Add Karo</button>
+    
+    <!-- 3. UPAD / ADVANCE -->
+    <h3 style="margin-top:15px">💰 Upad / Advance Aapyo</h3>
+    <input id="upad_name" placeholder="Staff nu Naam - Ex: Suresh">
+    <input id="upad_amt" type="number" placeholder="Ketla Upad Aapya? - Ex: 2000">
+    <input id="upad_date" type="date">
+    <input id="upad_time" type="time">
+    <button onclick="addUpad()" style="background:#e67e22">Upad Aapyo - Pagar mathi Katase</button>
+    
+    <!-- 4. PAGAR AAPYO -->
+    <h3 style="margin-top:15px">💸 Pagar Aapyo - Final</h3>
+    <input id="pay_name" placeholder="Staff nu Naam - Ex: Suresh">
+    <input id="pay_amt" type="number" placeholder="Ketla Pagar Aapya? - Ex: 10000">
+    <input id="pay_date" type="date">
+    <input id="pay_time" type="time">
+    <button onclick="addPagarPaid()" style="background:#2563eb">Pagar Aapyo</button>
+
+  
+    <!-- 👇 NAVU BOX - NAAM LAKHI NE ACTION KARO -->
+<!-- 👇 NAVU BOX - GOOGLE JEVU SUGGESTION -->
+<div style="background:#fff3cd;border:2px solid #ffc107;padding:12px;border-radius:10px;margin-top:12px;position:relative">
+    <b>👇 Niche Naam Lakho Ane Button Dabavo</b><br>
+    <input id="staff_action_name" type="text" placeholder="Ex: mujib bhai" autocomplete="off"
+      oninput="showStaffSuggestions()" onfocus="showStaffSuggestions()"
+      style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:16px">
+      <div id="staffRemoveSuggestBox" style="display:none;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:999;max-height:180px;overflow-y:auto"></div>
+    <!-- 👇 SUGGESTION LIST - GOOGLE JEVI -->
+    <div id="staff_suggestions" style="display:none;position:absolute;left:12px;right:12px;top:78px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:999;max-height:180px;overflow-y:auto"></div>
+  
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" onclick="removeStaffByName()" style="flex:1;background:#ff4444;color:#fff;padding:10px;border:none;border-radius:6px;font-weight:bold">✕ Remove Karo</button>
+      <button type="button" onclick="startNewMonthByName()" style="flex:1;background:#2196F3;color:#fff;padding:10px;border:none;border-radius:6px;font-weight:bold">🔄 Nave Sar Thi Chalu Karo</button>
+    </div>
+    <div id="staff_action_msg" style="font-size:13px;color:green;margin-top:6px"></div>
+  </div>
+    <h3 style="margin-top:15px">📋 Badha Staff no Hisab - Automatic</h3>
+    <div id="pagar_list"></div>
+    
+    <h3 style="margin-top:15px">📅 Hajri List</h3>
+    <div id="att_list"></div>
+    
+    <p style="font-size:13px;color:#555">Formula: Monthly / 30 = 1 Divas no Pagar. Absent/Raja = 1 Divas Kat, Half = 0.5 Divas Kat, Upad = Pagar mathi Kat.</p>
+    </div>
+    <!-- ========== STOCK TAB ========== -->
+<!-- ========== STOCK TAB ========== -->
+
+  <div id="tabStock" class="box hidden">
+  <h2>📦 5. Stock - Dukan & Godaun</h2>
+  
+  <div class="row">
+  <input id="stock_search" placeholder="🔍 Search Product..." oninput="showStock()">
+  <select id="stock_filter" onchange="showStock()">
+  <option value="all">Badhu</option>
+  <option value="dukan">🏪 Fakta Dukan</option>
+  <option value="godaun">🏭 Fakta Godaun</option>
+  <option value="low">⚠️ Low Stock</option>
+  </select>
+  </div>
+  
+  <div class="flex3">
+  <div class="card blue"><small>🏪 DUKAN</small><br><b id="dukanTotalQty">0</b></div>
+  <div class="card yellow"><small>🏭 GODAUN</small><br><b id="godaunTotalQty">0</b></div>
+  <div class="card green"><small>📦 TOTAL</small><br><b id="dStock">0</b></div>
+  </div>
+  
+  <!-- GOOGLE JEVU SUGGESTION -->
+  <div style="position:relative">
+  <input id="stock_name" placeholder="Product Name - Ex: Rice" oninput="showStockSuggest()" autocomplete="off">
+  <div id="stock_suggest" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;z-index:99;display:none;max-height:150px;overflow:auto"></div>
+  </div>
+  
+  <div class="row">
+    <input id="stock_qty" type="number" placeholder="Qty - Ex: 50" oninput="calcAmount()">
+  <select id="stock_unit">
+  <option value="Bori">Bori</option>
+  <option value="Katta">Katta</option>
+  <option value="Kg">Kg</option>
+  <option value="Piece">Piece / Nag</option>
+  </select>
+  <input id="stock_price" type="number" placeholder="Buy Price - 1 Bori / Katta na Rs." oninput="calcAmount()">
+  </div>
+  
+  <div class="row">
+  <input id="stock_min" type="number" placeholder="Min Alert - Ex: 5">
+  <select id="stock_location">
+  <option value="godaun">🏭 Godaun ma Umervo</option>
+  <option value="dukan">🏪 Dukan ma Umervo</option>
+  </select>
+  </div>
+  
+  <div class="row">
+  <input id="stock_amount" placeholder="Total Amount - Auto" readonly>
+  </div>
+  
+  <button type="button" class="orange" onclick="addStock()">➕ Add To Stock</button>
+  <div id="stock_list"></div>
+  </div>
+<!-- ========== PROFIT TAB ========== -->
+<div id="tabProfit" class="box hidden">
+<h2>🧮 6. Sell Calculation - Nafa Hisab</h2>
+<input id="sell_name" placeholder="Product Name - Ex: Rice">
+<input id="buy" type="number" placeholder="Buy Price - Ex: 40">
+<input id="sell" type="number" placeholder="Sell Price - Ex: 55">
+<input id="qty" type="number" placeholder="Quantity - Ex: 100">
+<input id="transport" type="number" placeholder="Transport / Other Expense - Ex: 200">
+<button class="teal" onclick="calcProfit()">Calculate Profit</button>
+<p class="total" id="profit_result">Profit Will Show Here</p>
+<div id="profit_history"></div>
 </div>
 
-<div id="tabProfit" class="box hidden"><h2>🧮 Profit</h2><div id="profit_history"></div><div id="profit_total" class="total"></div></div>
-<div id="tabReport" class="box hidden"><h2>📊 Report</h2><button type="button" class="blue" onclick="shareStock()">🟢 Stock WhatsApp</button><button type="button" onclick="exportStockCSV()">📥 Stock CSV</button><div id="reportBox"></div></div>
-<div id="tabSettings" class="box hidden"><h2>⚙️ Settings</h2><p>Version: <b>v7</b></p><button type="button" class="blue" onclick="backupData()">💾 Backup</button><button type="button" onclick="forceUpdate()">🔄 Navo Code Lavvo</button><button type="button" class="red" onclick="clearAllData()">🗑️ Badhu Delete</button></div>
-<div class="footer">MY SHOP PRO © 2026 - v7</div>
-<!-- SCRIPT AHI MUKSO - BHAG 2 -->
+<!-- ========== REPORT TAB ========== -->
+<div id="tabReport" class="box hidden">
+<h2>📊 7. Monthly Report + Graph</h2>
+<div id="graph"></div>
+<p class="total" id="report_total">Report</p>
+<div class="row"><button onclick="exportData()">⬇️ Export Data</button><button class="blue" onclick="downloadBackup()">💾 Backup Download</button></div>
+<h3>Daily Report List</h3>
+<div id="report_list"></div>
+</div>
+
+
+<!-- ========== SETTINGS TAB ========== -->
+<div id="tabSettings" class="box hidden">
+<h2>⚙️ 8. Settings - Dukan Details</h2>
+<input id="shopName" placeholder="Shop Name - Ex: MY SHOP PRO">
+<input id="ownerName" placeholder="Owner Name">
+<input id="ownerPhone" placeholder="Owner Phone">
+<textarea id="shopAddress" placeholder="Shop Address"></textarea>
+<button onclick="saveSettings()">Save Settings</button>
+<button class="purple" onclick="clearAll()">DELETE ALL DATA (New Month)</button>
+<button class="black" onclick="logout()">Logout</button>
+<p style="font-size:12px;color:#999;margin-top:10px">All Data Saved In Your Phone - Monthly Storage ON</p>
+<!-- ============ PART 1 - HTML - SETTING TAB ============ -->
+<div id="settingTab" style="padding:10px;">
+
+  <!-- 1. COMPANY PROFILE -->
+  <div style="background:#fff; border:2px solid #1565c0; border-radius:12px; padding:12px; margin-bottom:12px;">
+    <h3 style="margin:0 0 10px 0; text-align:center;">🏢 Company Profile</h3>
+    <label>Company Nu Naam:</label>
+    <input id="companyName" value="MY SHOP" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0; font-size:16px;">
+    <label>Malik Nu Naam:</label>
+    <input id="ownerName" placeholder="Jem - Rehan Memon" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0;">
+    <label>Mobile Number:</label>
+    <input id="ownerMobile" placeholder="98765 43210" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0;">
+    <label>Financial Year:</label>
+    <select id="finYear" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      <option>2026-27</option>
+      <option>2025-26</option>
+      <option>2024-25</option>
+    </select>
+    <button onclick="saveCompanyProfile()" style="background:#1565c0; color:white; border:none; padding:11px; border-radius:10px; width:100%; margin-top:10px; font-weight:bold;">💾 Company Save Karo</button>
+  </div>
+
+  <!-- 2. BACKUP / RESTORE -->
+  <div style="background:#e8f5e9; border:2px solid #2e7d32; border-radius:12px; padding:12px; margin-bottom:12px;">
+    <h3 style="margin:0 0 10px 0; text-align:center;">💾 Backup / Restore - Tally Ni Jem</h3>
+    <div style="display:flex; gap:8px;">
+      <button onclick="tallyBackup()" style="flex:1; background:#2e7d32; color:white; border:none; padding:12px; border-radius:10px; font-weight:bold;">💾 BACKUP</button>
+      <button onclick="showTallyRestore()" style="flex:1; background:#1565c0; color:white; border:none; padding:12px; border-radius:10px; font-weight:bold;">📂 RESTORE</button>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <button onclick="exportExcelBackup()" style="flex:1; background:#f9a825; color:#000; border:none; padding:10px; border-radius:10px; font-weight:bold;">📊 Excel</button>
+      <button onclick="exportPDFBackup()" style="flex:1; background:#ef6c00; color:white; border:none; padding:10px; border-radius:10px; font-weight:bold;">📄 PDF</button>
+      <button onclick="shareBackupFile()" style="flex:1; background:#6a1b9a; color:white; border:none; padding:10px; border-radius:10px; font-weight:bold;">📤 Share</button>
+    </div>
+    <label style="display:block; margin-top:10px;"><input type="checkbox" id="autoBackupOn" checked> ✅ Auto-Backup ON</label>
+    <label style="display:block; margin-top:5px;"><input type="checkbox" id="encryptOn" checked> 🔒 Backup - Password Thi - Lock</label>
+    <div id="tallyRestoreList" style="display:none; margin-top:10px; background:white; border-radius:8px; padding:8px;"></div>
+    <p id="tallyStatus" style="font-size:13px; text-align:center; color:#555; margin:8px 0 0 0;">Auto-Backup: ON ✅</p>
+    <p id="storageInfo" style="font-size:13px; text-align:center; color:#555; margin:4px 0 0 0;"></p>
+  </div>
+  <p id="storageInfo" style="font-size:13px; text-align:center; color:#555; margin:4px 0 0 0;"></p>
+
+  <!-- 👉 NAVA FEATURE - AYA THI CHALU - Restore Mode 👈 -->
+  <div style="background:#fff; border:1px dashed #1565c0; border-radius:10px; padding:10px; margin-top:10px;">
+    <b>Restore Kya Rite Karvu Che?</b><br>
+    <label style="display:block; margin-top:6px;">
+      <input type="radio" name="restoreMode" value="merge" checked> ✅ MERGE - Juno + Navo - Banne Rakhvu
+    </label>
+    <label style="display:block; margin-top:4px;">
+      <input type="radio" name="restoreMode" value="replace"> ❌ REPLACE - Khali Juno - Navo Delete
+    </label>
+  </div>
+  <div id="printOnlyArea" style="display:none;"></div>
+  <!-- 👉 NAVA FEATURE - AYA PURI 👈 -->
+
+</div>
+<!-- 3. ADVANCED - Aya Thi -->
+  <!-- 3. ADVANCED -->
+  <div style="background:#fff3e0; border:2px solid #ef6c00; border-radius:12px; padding:12px; margin-bottom:12px;">
+    <h3 style="margin:0 0 10px 0; text-align:center;">🚀 Advanced Technology</h3>
+    <button onclick="checkDataHealth()" style="background:#ef6c00; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold; margin-bottom:8px;">🩺 Data Health Check</button>
+    <button onclick="cleanDuplicateData()" style="background:#ff8f00; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold; margin-bottom:8px;">🧹 Duplicate Saaf Karo</button>
+    <button onclick="repairData()" style="background:#e65100; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold;">🛠️ Data Repair</button>
+    <div id="healthResult" style="font-size:13px; margin-top:8px; background:white; padding:8px; border-radius:8px; display:none;"></div>
+  </div>
+
+  <!-- 4. DANGER ZONE -->
+  <div style="background:#ffebee; border:2px solid #c62828; border-radius:12px; padding:12px;">
+    <h3 style="margin:0 0 10px 0; text-align:center; color:#c62828;">⚠️ Danger Zone</h3>
+    <button onclick="resetAllData()" style="background:#c62828; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold;">🗑️ Badho Data Delete Karo</button>
+    <p style="font-size:12px; text-align:center; color:#888; margin:6px 0 0 0;">Pela - Backup Lai Lejo!</p>
+  </div>
+
+</div>
+<!-- ============ HTML - PURU ============ -->
+</div>
+
 <script>
-// ===== NAVO CODE v7 =====
-(function(){ let VER="v7"; try{ if(localStorage.getItem("app_version")!==VER){ localStorage.setItem("app_version",VER); if('caches' in window){ caches.keys().then(n=>n.forEach(k=>caches.delete(k))); } if(!location.search.includes("v=7")){ location.href=location.pathname+"?v=7"; } } }catch(e){} })();
-function forceUpdate(){ if('caches' in window){ caches.keys().then(n=>n.forEach(k=>caches.delete(k))); } localStorage.setItem("app_version","v7"); location.href=location.pathname+"?v=7&t="+Date.now(); }
-function showTab(id,btn){ document.querySelectorAll('.box').forEach(b=>b.classList.add('hidden')); let el=document.getElementById(id); if(el) el.classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); if(id=='tabStock'||id=='tabProfit') showStock(); window.scrollTo({top:0,behavior:'smooth'}); }
-function doLogout(){ if(confirm("Logout karvu?")){ localStorage.removeItem("login"); location.reload(); } }
-function getLS(k,d){ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)) }catch(e){ return d } }
-function setLS(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+  
+// ========== 2. DATA STORAGE ==========
+var staff = JSON.parse(localStorage.getItem("staff") || "[]");
+let avak=JSON.parse(localStorage.getItem('avak')||'[]');
+let khata=JSON.parse(localStorage.getItem('khata')||'[]');
+let pagar=JSON.parse(localStorage.getItem('pagar')||'[]');
+let stock=JSON.parse(localStorage.getItem('stock')||'[]');
+let profits=JSON.parse(localStorage.getItem('profits')||'[]');
+let bill=[]; let billTotal=0; let billSub=0; let billDisc=0;
+var td = document.getElementById('todayDate');
+if(td) td.innerText = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+// ============ PART 2 - SCRIPT - TALLY + ADVANCED ============
 
-// HISAB
-let hisab=getLS("hisab",[]);
-document.getElementById("addBtn").onclick=function(){ let amt=parseFloat(document.getElementById("avak_amount").value||0); if(!amt) return alert("Amount nakho!"); hisab.unshift({amt,type:document.getElementById("type").value,cat:document.getElementById("avak_category").value,pay:document.getElementById("avak_payment").value,note:document.getElementById("avak_note").value,date:document.getElementById("avak_date").value||new Date().toISOString().slice(0,10)}); setLS("hisab",hisab); document.getElementById("avak_amount").value=""; document.getElementById("avak_note").value=""; showHisab(); };
-function showHisab(){ let s=(document.getElementById("hisab_search")?.value||"").toLowerCase(); let f=document.getElementById("hisab_filter")?.value||"all"; let h=''; let inc=0,exp=0; hisab.forEach((x,i)=>{ if(f!="all"&&x.type!=f) return; if(s&&!(x.note||"").toLowerCase().includes(s)) return; if(x.type=="income") inc+=x.amt; else exp+=x.amt; h+='<div class=item><span>'+(x.type=="income"?"🟢":"🔴")+' '+x.note+' <small>'+x.cat+' | '+x.pay+' | '+x.date+'</small></span><b>Rs.'+x.amt+'</b> <button type="button" class="remove-btn" style="width:auto" onclick="delHisab('+i+')">✕</button></div>'; }); document.getElementById("hisab_list").innerHTML=h||'<p class=empty>Koi hisab nathi.</p>'; document.getElementById("hisab_total").innerText="Avak: Rs."+inc+" | Javak: Rs."+exp+" | Baki: Rs."+(inc-exp); document.getElementById("dInc").innerText="Rs."+inc; document.getElementById("dExp").innerText="Rs."+exp; document.getElementById("todayAvakTop").innerText="Rs."+inc; document.getElementById("todayJavakTop").innerText="Rs."+exp; document.getElementById("todayBakiTop").innerText="Rs."+(inc-exp); }
-function delHisab(i){ hisab.splice(i,1); setLS("hisab",hisab); showHisab(); }
+// --- COMPANY PROFILE ---
+function saveCompanyProfile(){
+  var p = { company: document.getElementById('companyName').value, owner: document.getElementById('ownerName').value, mobile: document.getElementById('ownerMobile').value, year: document.getElementById('finYear').value };
+  localStorage.setItem('COMPANY_PROFILE', JSON.stringify(p));
+  alert("✅ Company Profile Save Thai Gayu!\n" + p.company);
+}
+function loadCompanyProfile(){
+  try{
+    var p = JSON.parse(localStorage.getItem('COMPANY_PROFILE') || '{}');
+    if(p.company) document.getElementById('companyName').value = p.company;
+    if(p.owner) document.getElementById('ownerName').value = p.owner;
+    if(p.mobile) document.getElementById('ownerMobile').value = p.mobile;
+    if(p.year) document.getElementById('finYear').value = p.year;
+  }catch(e){}
+}
+setTimeout(loadCompanyProfile, 300);
 
-// KHATA / PAGAR
-let khata=getLS("khata",[]); let pagar=getLS("pagar",[]);
-function addKhata(){ let n=document.getElementById("khata_name").value.trim(); let a=parseFloat(document.getElementById("khata_amt").value||0); if(!n||!a) return alert("Naam ane Amount nakho!"); khata.unshift({n,a,phone:document.getElementById("khata_phone").value||"",note:document.getElementById("khata_note").value||""}); setLS("khata",khata); showKhata(); }
-function showKhata(){ let t=0,h=''; khata.forEach((x,i)=>{ t+=x.a; h+='<div class=item><span>📒 '+x.n+' <small>'+(x.note||"")+'</small></span><b>Rs.'+x.a+'</b> <button type="button" class="remove-btn" style="width:auto" onclick="khata.splice('+i+',1);setLS(\'khata\',khata);showKhata()">✕</button></div>'; }); document.getElementById("khata_list").innerHTML=h||'<p class=empty>Koi udhar nathi.</p>'; document.getElementById("dUdhar").innerText="Rs."+t; document.getElementById("khata_total").innerText="Total: Rs."+t; }
-function addPagar(){ let n=document.getElementById("pagar_name").value.trim(); let a=parseFloat(document.getElementById("pagar_amt").value||0); if(!n||!a) return alert("Naam ane Amount nakho!"); pagar.unshift({n,a,note:document.getElementById("pagar_note").value||""}); setLS("pagar",pagar); showPagar(); }
-function showPagar(){ let h=''; pagar.forEach((x,i)=>{ h+='<div class=item><span>👷 '+x.n+'</span><b>Rs.'+x.a+'</b> <button type="button" class="remove-btn" style="width:auto" onclick="pagar.splice('+i+',1);setLS(\'pagar\',pagar);showPagar()">✕</button></div>'; }); document.getElementById("pagar_list").innerHTML=h||'<p class=empty>Koi pagar nathi.</p>'; }
+// --- DATA LEVO ---
+function getAllCompanyData(){
+  var all = {};
+  for(var i=0; i<localStorage.length; i++){
+    var k = localStorage.key(i);
+    if(k.startsWith("TALLY_BACKUP_")) continue;
+    try{ all[k] = JSON.parse(localStorage.getItem(k)); }catch(e){ all[k] = localStorage.getItem(k); }
+  }
+  if(typeof udhaarList !== 'undefined') all.udhaar = udhaarList;
+  if(typeof avakList !== 'undefined') all.avak = avakList;
+  if(typeof khataList !== 'undefined') all.khata = khataList;
+  if(typeof pagarList !== 'undefined') all.pagar = pagarList;
+  if(typeof stockList !== 'undefined') all.stock = stockList;
+  return all;
+}
+function countTotal(data){
+  var t=0; for(var k in data){ if(Array.isArray(data[k])) t+=data[k].length; } return t;
+}
 
-// BILL
-let billItems=[];
-function addBillItem(){ let n=document.getElementById("billItemName").value.trim(); let q=parseFloat(document.getElementById("billItemQty").value||1); let p=parseFloat(document.getElementById("billItemPrice").value||0); if(!n||!p) return alert("Item ane Price nakho!"); billItems.push({n,q,p}); document.getElementById("billItemName").value=""; document.getElementById("billItemPrice").value=""; showBill(); }
-function showBill(){ let t=0,h=''; billItems.forEach((x,i)=>{ let tot=x.q*x.p; t+=tot; h+='<li style="display:flex;justify-content:space-between;padding:8px;background:#f9f9f9;margin:4px 0;border-radius:8px"><span>'+x.n+' x '+x.q+'</span><b>Rs.'+tot+'</b> <button type="button" style="width:auto" onclick="billItems.splice('+i+',1);showBill()">✕</button></li>'; }); document.getElementById("bill_list").innerHTML=h; document.getElementById("bill_total").innerText="Rs."+t; updateAdvanceShow(); }
-function billTotal(){ return billItems.reduce((s,x)=>s+x.q*x.p,0); }
-function setAdvance(v){ let e=document.getElementById("billAdvance"); e.value=(parseFloat(e.value||0)+v); updateAdvanceShow(); }
-function setAdvanceFull(){ document.getElementById("billAdvance").value=billTotal(); updateAdvanceShow(); }
-function updateAdvanceShow(){ let adv=parseFloat(document.getElementById("billAdvance").value||0); let tot=billTotal(); document.getElementById("advanceShow").innerText="Advance: Rs."+adv+" | Baki: Rs."+(tot-adv); }
-function saveShopSetting(){ localStorage.setItem("shopName",document.getElementById("shopName").value); localStorage.setItem("shopPhone",document.getElementById("shopPhone").value); localStorage.setItem("shopAddress",document.getElementById("shopAddress").value); alert("✅ Save!"); }
-function takePhotoBill(e){ if(e) e.preventDefault(); if(!billItems.length) return alert("Pehla Item Add Karo!"); let tot=billTotal(); let adv=parseFloat(document.getElementById("billAdvance").value||0); document.getElementById("photoShopName").innerText=document.getElementById("shopName").value||"MY SHOP PRO"; document.getElementById("photoShopAddr").innerText=document.getElementById("shopAddress").value||""; document.getElementById("photoShopPhone").innerText=document.getElementById("shopPhone").value||""; document.getElementById("photoCustShow").innerText="Consumer: "+document.getElementById("photoCust").value; document.getElementById("photoCustPhoneShow").innerText=document.getElementById("photoCustPhone").value||""; document.getElementById("photoDateShow").innerText=new Date().toLocaleString(); let h=''; billItems.forEach(x=>{ h+='<p>'+x.n+' x '+x.q+' = Rs.'+(x.q*x.p)+'</p>'; }); document.getElementById("photoItems").innerHTML=h; document.getElementById("photoSubTotal").innerText="Sub Total: Rs."+tot; document.getElementById("photoTotal").innerText="Total: Rs."+tot; document.getElementById("photoAdvanceShow").innerText="Advance: Rs."+adv; document.getElementById("photoBakiShow").innerText="Baki: Rs."+(tot-adv); document.getElementById("photoBillBox").style.display="block"; }
-function shareBillAsJpeg(e){ takePhotoBill(e); alert("Screenshot lai ne WhatsApp par moklo!"); }
-function searchHistory(){ document.getElementById("histList").innerHTML='<p class=empty>History ahi dekhase.</p>'; }
+// --- BACKUP ---
+function tallyBackup(isAuto){
+  var comp = document.getElementById('companyName') ? document.getElementById('companyName').value : "MY SHOP";
+  var data = getAllCompanyData();
+  var backup = { company: comp, date: new Date().toLocaleString('en-IN'), total: countTotal(data), data: data, version: "TALLY-ADV-1.0" };
+  var key = "TALLY_BACKUP_" + comp + "_" + new Date().toISOString().slice(0,10) + "_" + Date.now();
+  if(isAuto){
+    for(var i=localStorage.length-1; i>=0; i--){
+      var kk=localStorage.key(i);
+      if(kk && kk.startsWith("TALLY_BACKUP_"+comp+"_") && kk.includes(new Date().toISOString().slice(0,10))) localStorage.removeItem(kk);
+    }
+  }
+  localStorage.setItem(key, JSON.stringify(backup));
+  updateStorageInfo();
+  if(!isAuto){
+    var blob = new Blob([JSON.stringify(backup, null, 2)], {type:'text/plain'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = comp + '-TALLY-BACKUP-' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
+    alert("✅ BACKUP THAI GAYU!\nCompany: "+comp+"\nTotal Entry: "+backup.total+"\nDate: "+backup.date);
+  } else {
+    var s = document.getElementById('tallyStatus');
+    if(s) s.innerText = "✅ Auto-Backup: "+backup.date+" - Total: "+backup.total;
+  }
+}
 
-// STOCK - DUKAN & GODAUN
-let stock=getLS("stock",[]); let profits=getLS("profits",[]); let stockHistory=getLS("stockHistory",[]); let editStockId=null;
-function saveStock(){ setLS("stock",stock); setLS("profits",profits); setLS("stockHistory",stockHistory); }
-function addHistory(n,msg){ stockHistory.unshift({n,msg,time:new Date().toLocaleString()}); if(stockHistory.length>50) stockHistory=stockHistory.slice(0,50); saveStock(); }
-function addStock(){ let n=document.getElementById("stock_name").value.trim(); let q=parseFloat(document.getElementById("stock_qty").value||0); let bp=parseFloat(document.getElementById("stock_price").value||0); let sp=parseFloat(document.getElementById("stock_sell").value||0); let min=parseFloat(document.getElementById("stock_min").value||5); let loc=document.getElementById("stock_location")?document.getElementById("stock_location").value:"godaun"; if(!n||q<=0) return alert("Name ane Qty nakho!"); if(editStockId!==null){ stock=stock.map(x=>x.id==editStockId?{...x,n,bp,sp,min}:x); editStockId=null; } else{ let old=stock.find(x=>x.n.toLowerCase()==n.toLowerCase()); if(old){ old.bp=bp; old.sp=sp; old.min=min; if(loc=="dukan") old.dq=(old.dq||0)+q; else old.gq=(old.gq||0)+q; old.q=(old.dq||0)+(old.gq||0); } else stock.push({id:Date.now(),n,q,dq:loc=="dukan"?q:0,gq:loc=="godaun"?q:0,bp,sp,min}); addHistory(n,"➕ "+loc+" ma +"+q); } ["stock_name","stock_qty","stock_price","stock_sell","stock_min"].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=""; }); saveStock(); showStock(); alert("✅ Stock Add Thai Gayu!"); }
-function godownIn(id){ let x=stock.find(s=>s.id==id); let q=parseFloat(prompt("Godaun ma ketlo aavyo?")); if(!q||q<=0) return; x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; addHistory(x.n,"🏭 Godaun +"+q); saveStock(); showStock(); }
-function dukanIn(id){ let x=stock.find(s=>s.id==id); let q=parseFloat(prompt("Dukan ma ketlo aavyo?")); if(!q||q<=0) return; x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); addHistory(x.n,"🏪 Dukan +"+q); saveStock(); showStock(); }
-function transferToDukan(id){ let x=stock.find(s=>s.id==id); let q=parseFloat(prompt("Godaun thi Dukan ma ketlo? Godaun ma chhe: "+(x.gq||0))); if(!q||q<=0||q>(x.gq||0)) return alert("Godaun ma etlo nathi!"); x.gq-=q; x.dq=(x.dq||0)+q; x.q=x.dq+x.gq; addHistory(x.n,"🔄 Godaun → Dukan "+q); saveStock(); showStock(); }
-function transferToGodaun(id){ let x=stock.find(s=>s.id==id); let q=parseFloat(prompt("Dukan thi Godaun ma ketlo paacho? Dukan ma chhe: "+(x.dq||0))); if(!q||q<=0||q>(x.dq||0)) return alert("Dukan ma etlo nathi!"); x.dq-=q; x.gq=(x.gq||0)+q; x.q=x.dq+x.gq; addHistory(x.n,"↩️ Dukan → Godaun "+q); saveStock(); showStock(); }
-function stockOut(id,loc){ let x=stock.find(s=>s.id==id); let have=loc=="dukan"?(x.dq||0):(x.gq||0); let q=parseFloat(prompt("Ketlu ochu karvu? "+loc+" ma chhe: "+have)); if(!q||q<=0||q>have) return alert("Quantity khoti!"); if(loc=="dukan") x.dq-=q; else x.gq-=q; x.q=(x.dq||0)+(x.gq||0); profits.unshift({n:x.n,profit:q*(x.sp-x.bp),qty:q,date:new Date().toLocaleDateString()}); saveStock(); showStock(); }
-function editStock(id){ let x=stock.find(s=>s.id==id); document.getElementById("stock_name").value=x.n; document.getElementById("stock_price").value=x.bp; document.getElementById("stock_sell").value=x.sp; document.getElementById("stock_min").value=x.min; document.getElementById("stock_qty").value=""; editStockId=id; alert("Have edit kari ne Add dabavo"); }
-function deleteStock(id){ if(!confirm("Delete karvo?")) return; stock=stock.filter(s=>s.id!=id); saveStock(); showStock(); }
-function showStock(){ stock.forEach(x=>{ if(x.dq===undefined&&x.gq===undefined){ x.gq=x.q||0; x.dq=0; } x.q=(x.dq||0)+(x.gq||0); }); let search=(document.getElementById("stock_search")?.value||"").toLowerCase(); let filter=document.getElementById("stock_filter")?.value||"all"; let h=''; let stockCount=0,dQty=0,gQty=0; stock.forEach(x=>{ stockCount+=x.q; dQty+=(x.dq||0); gQty+=(x.gq||0); if(search&&!x.n.toLowerCase().includes(search)) return; if(filter=="dukan"&&!(x.dq||0)) return; if(filter=="godaun"&&!(x.gq||0)) return; if(filter=="low"&&!(x.q<=x.min)) return; let alertTxt=x.q<=x.min?'<span class=low> ⚠️ LOW STOCK!</span>':''; h+='<div class=item><span>📦 '+x.n+alertTxt+'<small>🏪 Dukan: '+(x.dq||0)+' | 🏭 Godaun: '+(x.gq||0)+' | Buy Rs.'+x.bp+' Sell Rs.'+x.sp+' Profit Rs.'+(x.sp-x.bp)+'</small></span><b>'+x.q+' Qty</b></div>'; h+='<div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" onclick="godownIn('+x.id+')">🏭 Godaun +</button><button type="button" onclick="dukanIn('+x.id+')">🏪 Dukan +</button><button type="button" onclick="transferToDukan('+x.id+')">🔄 Godaun → Dukan</button><button type="button" onclick="transferToGodaun('+x.id+')">↩️ Dukan → Godaun</button><button type="button" onclick="stockOut('+x.id+',\'dukan\')">📉 Dukan -</button><button type="button" onclick="stockOut('+x.id+',\'godaun\')">📉 Godaun -</button><button type="button" onclick="editStock('+x.id+')">✏️ Edit</button><button type="button" onclick="deleteStock('+x.id+')">✕ Delete</button></div>'; }); if(document.getElementById('stock_list')) document.getElementById('stock_list').innerHTML=h||'<p class=empty>Koi stock nathi.</p>'; if(document.getElementById('dStock')) document.getElementById('dStock').innerText=stockCount+' Qty'; if(document.getElementById('dukanTotalQty')) document.getElementById('dukanTotalQty').innerText=dQty+' Qty'; if(document.getElementById('godaunTotalQty')) document.getElementById('godaunTotalQty').innerText=gQty+' Qty'; if(document.getElementById('stockTotalQty')) document.getElementById('stockTotalQty').innerText=stockCount+' Qty'; h=''; let pt=0; profits.forEach(x=>{ pt+=x.profit; h+='<div class=item><span>🧮 '+x.n+'</span><b>Profit Rs.'+x.profit+'</b></div>'; }); if(document.getElementById('profit_history')) document.getElementById('profit_history').innerHTML=h||'<p class=empty>Koi profit nathi.</p>'; if(document.getElementById('profit_total')) document.getElementById('profit_total').innerText="Total Profit: Rs."+pt; let hist=document.getElementById("stock_history"); if(hist){ hist.innerHTML=stockHistory.length?stockHistory.slice(0,15).map(x=>'<div class=item><span><b>'+x.n+'</b> - '+x.msg+'</span><span>'+x.time+'</span></div>').join(""):'<p class=empty>Koi history nathi.</p>'; } }
-function shareStock(){ let txt="📦 Stock Report\n\n"; stock.forEach(s=>{ txt+=s.n+" - Dukan: "+(s.dq||0)+" | Godaun: "+(s.gq||0)+" | Total: "+s.q+"\n"; }); window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank"); }
-function exportStockCSV(){ let csv="Name,Dukan,Godaun,Total,Buy,Sell\n"; stock.forEach(s=>{ csv+=s.n+","+(s.dq||0)+","+(s.gq||0)+","+s.q+","+s.bp+","+s.sp+"\n"; }); let a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="stock.csv"; a.click(); }
-function backupData(){ alert("Backup: "+JSON.stringify({hisab,khata,pagar,stock}).length+" bytes"); }
-function clearAllData(){ if(confirm("Badhu delete karvu?")){ localStorage.clear(); location.reload(); } }
-showHisab(); showKhata(); showPagar(); showStock();
+// --- RESTORE ---
+function showTallyRestore(){
+  var div = document.getElementById('tallyRestoreList');
+  div.style.display = div.style.display==='none' ? 'block' : 'none';
+  var html = "<h4>📂 Backup List:</h4>"; var found=false;
+  var keys=[];
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k.startsWith("TALLY_BACKUP_")) keys.push(k); }
+  keys.reverse();
+  keys.forEach(function(k){
+    found=true; var b=JSON.parse(localStorage.getItem(k));
+    html += `<div style="border:1px solid #ccc; padding:8px; margin:5px 0; border-radius:8px; display:flex; justify-content:space-between; align-items:center;"><div><b>${b.company}</b><br><small>${b.date} - Total: ${b.total}</small></div><div><button onclick="tallyRestore('${k}')" style="background:#2e7d32; color:white; border:none; padding:8px 12px; border-radius:6px; margin-right:4px;">Restore</button><button onclick="deleteBackup('${k}')" style="background:#c62828; color:white; border:none; padding:8px; border-radius:6px;">X</button></div></div>`;
+  });
+  if(!found) html += "<p>Koi Backup Nathi! Pela Backup Levo!</p>";
+  html += `<hr><p>File Thi Restore:</p><input type="file" accept=".txt" onchange="tallyRestoreFile(event)" style="width:100%;">`;
+  div.innerHTML = html;
+}
+
+// --- FIX 1 - RESTORE MODE - MERGE / REPLACE ---
+function getRestoreMode(){
+  var r = document.querySelector('input[name="restoreMode"]:checked');
+  return r ? r.value : "merge";
+}
+
+// --- FIX 2 - MERGE - NAVO DATA DELETE NAI THAY! ---
+function mergeData(oldData, newData){
+  var result = {};
+  var allKeys = new Set([...Object.keys(oldData), ...Object.keys(newData)]);
+  allKeys.forEach(function(k){
+    var oldVal = oldData[k];
+    var newVal = newData[k];
+    if(Array.isArray(oldVal) && Array.isArray(newVal)){
+      var seen = new Set();
+      var merged = [];
+      [...newVal, ...oldVal].forEach(function(item){
+        var key = JSON.stringify(item);
+        if(!seen.has(key)){ seen.add(key); merged.push(item); }
+      });
+      result[k] = merged;
+    } else if(Array.isArray(oldVal) && !newVal){
+      result[k] = oldVal;
+    } else if(!oldVal && Array.isArray(newVal)){
+      result[k] = newVal;
+    } else {
+      result[k] = newVal !== undefined ? newVal : oldVal;
+    }
+  });
+  return result;
+}
+
+function tallyRestore(key){
+  var mode = getRestoreMode();
+  if(mode === "replace"){
+    if(!confirm("REPLACE Karso? Navo Data - DELETE Thai Jase! Pakku?")) return;
+  } else {
+    if(!confirm("MERGE Karso? Juno + Navo - Banne Rahese! ✅")) return;
+  }
+  // PELA - HAVE NO DATA NO - AUTO BACKUP - LAI LO!
+  tallyBackup(true);
+  var b = JSON.parse(localStorage.getItem(key));
+  var currentData = getAllCompanyData();
+  if(mode === "merge"){
+    var merged = mergeData(b.data, currentData);
+    for(var k in merged){ localStorage.setItem(k, JSON.stringify(merged[k])); }
+    alert("✅ MERGE RESTORE THAI GAYU!\nCompany: "+b.company+"\nJuno + Navo - Banne Rahese! Navo Delete Thayo Nathi!");
+  } else {
+    for(var k in b.data){ localStorage.setItem(k, JSON.stringify(b.data[k])); }
+    alert("✅ REPLACE RESTORE THAI GAYU!\nKhali Juno Data Rahese!");
+  }
+  location.reload();
+}
+function deleteBackup(key){ if(confirm("Aa Backup Delete Karvu Che?")){ localStorage.removeItem(key); showTallyRestore(); } }
+function tallyRestoreFile(event){
+  var f = event.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(e){
+    try{
+      var b=JSON.parse(e.target.result);
+      var mode = getRestoreMode();
+      if(mode === "replace" && !confirm("REPLACE? Navo Delete Thase!")) return;
+      tallyBackup(true);
+      var currentData = getAllCompanyData();
+      if(mode === "merge"){
+        var merged = mergeData(b.data, currentData);
+        for(var k in merged) localStorage.setItem(k, JSON.stringify(merged[k]));
+        alert("✅ FILE THI MERGE RESTORE THAI GAYU! Navo Rahese!");
+      } else {
+        for(var k in b.data) localStorage.setItem(k, JSON.stringify(b.data[k]));
+        alert("✅ FILE THI REPLACE RESTORE THAI GAYU!");
+      }
+      location.reload();
+    }catch(err){ alert("❌ Aa File - Backup File Nathi!"); }
+  };
+  r.readAsText(f);
+}
+
+// --- EXCEL / PDF / SHARE ---
+function exportExcelBackup(){
+  var data = getAllCompanyData(); var csv = "Type,Name,Amount,Date\n";
+  for(var k in data){ if(Array.isArray(data[k])){ data[k].forEach(function(it){ csv += k+","+(it.name||it.customer||"") +","+(it.amount||it.udhaar||it.total||"")+","+(it.date||"")+"\n"; }); } }
+  var blob = new Blob([csv], {type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='BACKUP.csv'; a.click(); alert("✅ Excel Backup Thai Gayu!");
+}
+
+// --- FIX 3 - PDF - KHALI DATA - SETTING NAI! ---
+function exportPDFBackup(){
+  var data = getAllCompanyData();
+  var comp = document.getElementById('companyName') ? document.getElementById('companyName').value : "MY SHOP";
+  var date = new Date().toLocaleString('en-IN');
+  var html = `<html><head><title>Backup - ${comp}</title>
+  <style>body{font-family:sans-serif; padding:20px;} h2{text-align:center;} table{width:100%; border-collapse:collapse; margin-top:10px;} th,td{border:1px solid #333; padding:8px; text-align:left; font-size:13px;} th{background:#eee;}</style>
+  </head><body>
+  <h2>🏢 ${comp} - BACKUP REPORT</h2>
+  <p style="text-align:center;">Date: ${date} | Data - Phone Ma j Che</p>`;
+  for(var key in data){
+    if(Array.isArray(data[key]) && data[key].length > 0){
+      html += `<h3>${key.toUpperCase()} - Total: ${data[key].length}</h3><table><tr><th>#</th><th>Naam / Detail</th><th>Amount</th><th>Date</th></tr>`;
+      data[key].forEach(function(it, idx){
+        var naam = it.name || it.customer || it.title || it.item || JSON.stringify(it).slice(0,40);
+        var amt = it.amount || it.udhaar || it.total || it.pagar || it.price || "-";
+        var dt = it.date || it.tarik || "-";
+        html += `<tr><td>${idx+1}</td><td>${naam}</td><td>${amt}</td><td>${dt}</td></tr>`;
+      });
+      html += `</table>`;
+    }
+  }
+  html += `<p style="text-align:center; margin-top:20px; font-size:12px; color:#888;">--- SHALA App - Offline Backup ---</p></body></html>`;
+  var w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+  setTimeout(function(){ w.print(); }, 500);
+  alert("✅ PDF Window Khuli Gai!\nEma - Khali - Data Che - Setting Nathi!\nEma - Save as PDF - Pasand Karo!");
+}
+function shareBackupFile(){
+  var data = getAllCompanyData(); var txt = JSON.stringify({company: document.getElementById('companyName').value, date: new Date().toLocaleString('en-IN'), data: data});
+  var blob = new Blob([txt], {type:'text/plain'}); var f = new File([blob], 'BACKUP.txt', {type:'text/plain'});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f], title:'Backup'}); } else { alert("Share - Aa Phone Ma - Support Nathi! Backup Button Thi - File Lai Lo!"); }
+}
+
+// --- ADVANCED ---
+function checkDataHealth(){
+  var data = getAllCompanyData(); var total = countTotal(data); var size = (JSON.stringify(data).length/1024).toFixed(1);
+  var div = document.getElementById('healthResult'); div.style.display='block';
+  div.innerHTML = `✅ <b>Data Health - GOOD!</b><br>Total Entry: ${total}<br>Size: ${size} KB<br>Company: ${document.getElementById('companyName').value}<br>Last Backup: ${new Date().toLocaleString('en-IN')}`;
+  updateStorageInfo();
+}
+function cleanDuplicateData(){
+  if(typeof udhaarList !== 'undefined'){
+    var seen={}; udhaarList = udhaarList.filter(function(x){ var kk=(x.name||"")+"|"+(x.amount||""); if(seen[kk]) return false; seen[kk]=true; return true; });
+    localStorage.setItem('udhaar', JSON.stringify(udhaarList));
+  }
+  alert("✅ Duplicate Saaf Thai Gaya!");
+}
+function repairData(){
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); try{ JSON.parse(localStorage.getItem(k)); }catch(e){ if(k!=='COMPANY_PROFILE') localStorage.setItem(k, '[]'); } }
+  alert("✅ Data Repair Thai Gayu! Have - App Fari Kholo!");
+}
+function resetAllData(){
+  if(!confirm("BADHO DATA DELETE KARVU CHE? PELA BACKUP LAI LEJO!")) return;
+  if(!confirm("PAKKU NE? DATA PACHU NAHI AAVE!")) return;
+  localStorage.clear(); location.reload();
+}
+function updateStorageInfo(){
+  try{
+    var total=0; for(var i=0;i<localStorage.length;i++){ total += localStorage.getItem(localStorage.key(i)).length; }
+    var el=document.getElementById('storageInfo'); if(el) el.innerText = "📦 Storage: " + (total/1024).toFixed(1) + " KB - Data - Phone Ma j Che!";
+  }catch(e){}
+}
+
+// --- AUTO BACKUP ---
+window.addEventListener('beforeunload', function(){ if(document.getElementById('autoBackupOn') && document.getElementById('autoBackupOn').checked) tallyBackup(true); });
+setInterval(function(){ if(document.getElementById('autoBackupOn') && document.getElementById('autoBackupOn').checked) tallyBackup(true); }, 60000);
+setTimeout(updateStorageInfo, 500);
+// ============ SCRIPT - PURU ============// COPY-2 START
+function getUserKey(key){ var u = localStorage.getItem('currentUser') || 'guest'; return key + '_' + u; }
+function addUdhaar(){
+  var name=document.getElementById('u_name').value.trim();
+  var item=document.getElementById('u_item').value.trim();
+  var amt=Number(document.getElementById('u_amt').value);
+  var date=document.getElementById('u_date').value;
+  var time=document.getElementById('u_time').value;
+  if(!date){ date=new Date().toISOString().split('T')[0]; }
+  if(!time){ time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Customer nu Naam Lakho!'); return; }
+  if(!item){ alert('Shu Aapyu E Lakho!'); return; }
+  if(!amt){ alert('Ketla Rupiya Lakho!'); return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('udhaar'))||'[]');
+  all.push({name:name,name_l:name.toLowerCase(),type:'udhaar',item:item,amt:amt,date:date,time:time});
+  localStorage.setItem(getUserKey('udhaar'),JSON.stringify(all));
+  document.getElementById('u_item').value='';
+  document.getElementById('u_amt').value='';
+  document.getElementById('khata_search').value=name;
+  showKhata();
+  alert(name+' na Khata ma Add Thai Gayu! Rs.'+amt);
+}
+function addPayment(){
+  var name=document.getElementById('p_name').value.trim();
+  var amt=Number(document.getElementById('p_amt').value);
+  var date=document.getElementById('p_date').value;
+  var time=document.getElementById('p_time').value;
+  if(!date){ date=new Date().toISOString().split('T')[0]; }
+  if(!time){ time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Customer nu Naam Lakho!'); return; }
+  if(!amt){ alert('Ketla Paisa Aavya E Lakho!'); return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('udhaar'))||'[]');
+  all.push({name:name,name_l:name.toLowerCase(),type:'payment',item:'Paisa Jama - Paid',amt:amt,date:date,time:time});
+  localStorage.setItem(getUserKey('udhaar'),JSON.stringify(all));
+  document.getElementById('p_amt').value='';
+  document.getElementById('khata_search').value=name;
+  showKhata();
+  alert(name+' na Khata mathi Rs.'+amt+' Baad Thai Gaya!');
+}
+function openKhata(name){ document.getElementById('khata_search').value=name; showKhata(); }
+function showKhata(){
+  var q=document.getElementById('khata_search').value.trim().toLowerCase();
+  var all=JSON.parse(localStorage.getItem(getUserKey('udhaar'))||'[]');
+  var box=document.getElementById('khata_list');
+  var allBox=document.getElementById('all_khata_list');
+  var customers=[];
+  all.forEach(function(x){ if(customers.indexOf(x.name_l)===-1){ customers.push(x.name_l); } });
+  var allHtml='';
+  customers.forEach(function(cname){
+    var list=all.filter(function(x){ return x.name_l===cname; });
+    var tU=0,tP=0;
+    list.forEach(function(x){ if(x.type==='udhaar'){ tU+=Number(x.amt); } else { tP+=Number(x.amt); } });
+    var baki=tU-tP;
+    var dName=list[0].name;
+    var col=baki>0?'red':'green';
+    allHtml+='<div class="item" onclick="openKhata(\''+dName+'\')"><span><b>'+dName+'</b><br><small>Udhaar Rs.'+tU+' - Jama Rs.'+tP+'</small></span><b style="color:'+col+'">Baki: Rs.'+baki+'</b></div>';
+  });
+  allBox.innerHTML=allHtml||'Koi Khata Nathi';
+  if(!q){ box.innerHTML='<p>Upar Naam Lakho Etle Khata Dekhase!</p>'; return; }
+  var list2=all.filter(function(x){ return x.name_l===q; });
+  if(list2.length===0){ box.innerHTML='<p style="color:red">Khata Nathi!</p>'; return; }
+  list2.sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); });
+  var tU2=0,tP2=0;
+  list2.forEach(function(x){ if(x.type==='udhaar'){ tU2+=Number(x.amt); } else { tP2+=Number(x.amt); } });
+  var baki2=tU2-tP2;
+  var h='<div style="display:flex;gap:8px;margin:10px 0">'
+    +'<div style="flex:1;background:#fee2e2;padding:10px;border-radius:10px;text-align:center"><small>KUL UDHAAR</small><br><b>Rs.'+tU2+'</b></div>'
+    +'<div style="flex:1;background:#dcfce7;padding:10px;border-radius:10px;text-align:center"><small>KUL JAMA</small><br><b>Rs.'+tP2+'</b></div>'
+    +'<div style="flex:1;background:#fef3c7;padding:10px;border-radius:10px;text-align:center"><small>BAKI</small><br><b>Rs.'+baki2+'</b></div></div>';
+  list2.forEach(function(x){
+    var realIdx=all.indexOf(x);
+    var label=x.type==='udhaar'?'Udhaar':'Jama';
+    var amtText=x.type==='udhaar'?'+ Rs.'+x.amt:'- Rs.'+x.amt;
+    var amtColor=x.type==='udhaar'?'red':'green';
+    h+='<div class="item"><span>'+label+' - '+x.item+'<br><small>'+x.date+' '+x.time+'</small></span><span style="text-align:right"><b style="color:'+amtColor+'">'+amtText+'</b><br><button onclick="delUdhaar('+realIdx+')" style="width:auto;padding:3px 8px;background:#ef4444;font-size:11px;margin-top:4px">Delete</button></span></div>';
+  });
+  box.innerHTML=h;
+}
+function delUdhaar(i){
+  if(!confirm('Delete Karvi Che?')){ return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('udhaar'))||'[]');
+  all.splice(i,1);
+  localStorage.setItem(getUserKey('udhaar'),JSON.stringify(all));
+  showKhata();
+}
+// COPY-2 END
+// ===== PAGAR + HAJRI - AUTOMATIC =====
+function addStaff(){
+  var name=document.getElementById('nokar_name').value.trim();
+  var sal=Number(document.getElementById('nokar_pagar').value);
+  if(!name){ alert('Staff nu Naam Lakho!'); return; }
+  if(!sal){ alert('Monthly Salary Lakho!'); return; }
+  var curMonth = getCurrentMonth();
+  var curDate = new Date().toLocaleDateString();
+  var all=JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  var ex=all.find(function(x){ return x.name_l===name.toLowerCase(); });
+  if(ex){ ex.salary=sal; } else { all.push({name:name,name_l:name.toLowerCase(),salary:sal}); }
+  
+  localStorage.setItem(getUserKey('pagar_staff'),JSON.stringify(all));
+  document.getElementById('nokar_name').value=''; document.getElementById('nokar_pagar').value='';
+  showPagar(); alert(name+' Add Thai Gayo! Salary Rs.'+sal);
+  staff.push({id:Date.now(), n:n, pagar:p, paid:0, baki:p, month:curMonth, date:curDate});
+  localStorage.setItem("staff", JSON.stringify(staff));
+  showStaff();
+
+}
+function addAttendance(){
+  var name=document.getElementById('att_staff').value.trim();
+  var st=document.getElementById('att_status').value;
+  var date=document.getElementById('att_date').value;
+  var time=document.getElementById('att_time').value;
+  if(!date){ date=new Date().toISOString().split('T')[0]; }
+  if(!time){ time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Staff nu Naam Lakho!'); return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('pagar_att'))||'[]');
+  all=all.filter(function(x){ return !(x.name_l===name.toLowerCase() && x.date===date); });
+  all.push({name:name,name_l:name.toLowerCase(),status:st,date:date,time:time});
+  localStorage.setItem(getUserKey('pagar_att'),JSON.stringify(all));
+  document.getElementById('att_staff').value='';
+  showPagar(); alert(name+' - '+st+' - '+date+' '+time);
+}
+function addUpad(){
+  var name=document.getElementById('upad_name').value.trim();
+  var amt=Number(document.getElementById('upad_amt').value);
+  var date=document.getElementById('upad_date').value;
+  var time=document.getElementById('upad_time').value;
+  if(!date){ date=new Date().toISOString().split('T')[0]; }
+  if(!time){ time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Staff nu Naam Lakho!'); return; }
+  if(!amt){ alert('Ketla Upad Aapya Lakho!'); return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  all.push({name:name,name_l:name.toLowerCase(),amt:amt,date:date,time:time,type:'upad'});
+  localStorage.setItem(getUserKey('pagar_upad'),JSON.stringify(all));
+  pushHisabJavak('👷 Upad - ' + name, amt, date, time);
+  document.getElementById('upad_amt').value='';
+  // ===== AUTO JAVAK - UPAD =====
+function pushHisabJavak(desc, amt, date, time){
+  try{
+    var key = (typeof getUserKey==='function') ? getUserKey('avak') : 'avak';
+    var all = JSON.parse(localStorage.getItem(key)||'[]');
+    // Duplicate Rokva
+    var dup = all.some(function(x){ return x.fromStaff && x.d===desc && x.a===amt && x.date===date; });
+    if(!dup){
+      all.push({m: date.slice(0,7), t:'expense', d:desc, a:amt, note:'Staff Pagar Thi Auto', date:date, time:time, fromStaff:true});
+      localStorage.setItem(key, JSON.stringify(all));
+      // Juno key pan hoy to - tya pan update karo - Hisab tab juna key thi chalse to
+      try{ localStorage.setItem('avak', JSON.stringify(all)); }catch(e){}
+      if(typeof showAvak==='function') showAvak();
+    }
+  }catch(e){ console.log(e); }
+}
+  showPagar(); alert(name+' ne Rs.'+amt+' Upad Aapyo! Pagar mathi Katase!');
+}
+function addPagarPaid(){
+  var name=document.getElementById('pay_name').value.trim();
+  var amt=Number(document.getElementById('pay_amt').value);
+  var date=document.getElementById('pay_date').value;
+  var time=document.getElementById('pay_time').value;
+  if(!date){ date=new Date().toISOString().split('T')[0]; }
+  if(!time){ time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Staff nu Naam Lakho!'); return; }
+  if(!amt){ alert('Ketla Pagar Aapya Lakho!'); return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  all.push({name:name,name_l:name.toLowerCase(),amt:amt,date:date,time:time,type:'paid'});
+  localStorage.setItem(getUserKey('pagar_upad'),JSON.stringify(all));
+  document.getElementById('pay_amt').value='';
+  showPagar(); alert(name+' ne Rs.'+amt+' Pagar Aapyo! '+date+' '+time);
+}
+function showPagar(){
+  var staff=JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  var att=JSON.parse(localStorage.getItem(getUserKey('pagar_att'))||'[]');
+  var upad=JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  var box=document.getElementById('pagar_list');
+  var attBox=document.getElementById('att_list');
+  if(!box) return;
+  if(staff.length===0){ box.innerHTML='Have Sudhi Koi Staff Nathi'; attBox.innerHTML=''; return; }
+  var h='';
+  staff.forEach(function(s){
+    var perDay=s.salary/30;
+    var myAtt=att.filter(function(x){ return x.name_l===s.name_l; });
+    var present=myAtt.filter(function(x){ return x.status==='Present'; }).length;
+    var absent=myAtt.filter(function(x){ return x.status==='Absent'; }).length;
+    var half=myAtt.filter(function(x){ return x.status==='Half'; }).length;
+    var raja=myAtt.filter(function(x){ return x.status==='Raja'; }).length;
+    var cut=(absent*perDay)+(raja*perDay)+(half*perDay*0.5);
+    var myUpad=upad.filter(function(x){ return x.name_l===s.name_l && x.type==='upad'; });
+    var myPaid=upad.filter(function(x){ return x.name_l===s.name_l && x.type==='paid'; });
+    var totalUpad=0,totalPaid=0;
+    myUpad.forEach(function(x){ totalUpad+=Number(x.amt); });
+    myPaid.forEach(function(x){ totalPaid+=Number(x.amt); });
+    var baki=s.salary - cut - totalUpad - totalPaid;
+    h+='<div class="item" style="display:block"><b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
+    +'<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
+    +'<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
+    +'<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b><br>'
+    
+    +'<small>Upad List: '+myUpad.map(function(x){ return 'Rs.'+x.amt+' ('+x.date+' '+x.time+')'; }).join(', ')+'</small></div>' ;
+  });
+  box.innerHTML=h;
+  var ah='';
+  var sorted=[...att].sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); });
+  sorted.slice(0,20).forEach(function(x){
+    var label=x.status==='Present'?'✅ Present':x.status==='Absent'?'❌ Absent':x.status==='Half'?'🌓 Half':'🏖️ Raja';
+    ah+='<div class="item"><span>'+label+' - '+x.name+'<br><small>'+x.date+' '+x.time+'</small></span></div>';
+  });
+  attBox.innerHTML=ah||'Koi Hajri Nathi';
+}
+function delPagarStaff(name_l){
+  if(!confirm('Staff Delete Karvo Che?')) return;
+  var staff=JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  staff=staff.filter(function(x){ return x.name_l!==name_l; });
+  localStorage.setItem(getUserKey('pagar_staff'),JSON.stringify(staff));
+  showPagar();
+  
+}
+// ===== GOOGLE JEVU SUGGESTION + FULL HISTORY =====
+function staffSearchSuggest(){
+  var q = document.getElementById('staffSearch').value.trim().toLowerCase();
+  var box = document.getElementById('staffSuggestBox');
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  if(!q){ box.style.display='none'; return; }
+  var match = staff.filter(function(s){ return s.name.toLowerCase().includes(q); });
+  if(match.length==0){ box.style.display='none'; return; }
+  var h='';
+  match.forEach(function(s){
+    h += '<div onclick="pickStaffName(\''+s.name.replace(/'/g,"")+'\')" style="padding:10px; border-bottom:1px solid #eee; cursor:pointer;">👷 <b>'+s.name+'</b> <small>- Salary Rs.'+s.salary+'</small></div>';
+  });
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+// ===== STAFF SEARCH - FIXED - 100% RESPONSE AAVSE =====
+function pickStaffName(n){
+  try{
+    var s = document.getElementById('staffSearch');
+    if(s) s.value = n;
+    var box = document.getElementById('staffSuggestBox');
+    if(box) box.style.display = 'none';
+    ['att_staff','upad_name','pay_name'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.value = n;
+    });
+    showStaffHistory(n);
+  }catch(e){ console.log(e); alert("Search ma problem: "+e.message); }
+}
+
+function staffSearchSuggest(){
+  var q = document.getElementById('staffSearch').value.trim().toLowerCase();
+  var box = document.getElementById('staffSuggestBox');
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  if(!q){ box.style.display='none'; return; }
+  var match = staff.filter(function(s){ return s.name.toLowerCase().includes(q); });
+  if(match.length==0){ box.style.display='none'; return; }
+  var h='';
+  match.forEach(function(s){
+    h += '<div onclick="pickStaffName(\''+s.name.replace(/'/g,"")+'\')" style="padding:10px; border-bottom:1px solid #eee; cursor:pointer;">👷 <b>'+s.name+'</b> <small>- Salary Rs.'+s.salary+'</small></div>';
+  });
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+
+// 👇 👇 FAKTA AA NAVU UMERYU - REMOVE MATE SUGGESTION 👇 👇
+function staffRemoveSuggest(){
+  var q = document.getElementById('staff_action_name').value.trim().toLowerCase();
+  var box = document.getElementById('staffRemoveSuggestBox');
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  if(!q){ box.style.display='none'; return; }
+  var match = staff.filter(function(s){ return s.name.toLowerCase().includes(q); });
+  if(match.length==0){ box.style.display='none'; return; }
+  var h='';
+  match.forEach(function(s){
+    h += '<div onclick="pickRemoveName(\''+s.name.replace(/'/g,"")+'\')" style="padding:10px; border-bottom:1px solid #eee; cursor:pointer;">👷 <b>'+s.name+'</b> <small>- Salary Rs.'+s.salary+'</small></div>';
+  });
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+function pickRemoveName(nm){
+  document.getElementById('staff_action_name').value = nm;
+  document.getElementById('staffRemoveSuggestBox').style.display = 'none';
+}
+function getStaffByName(){
+  var name = document.getElementById("staff_action_name").value.trim().toLowerCase();
+  if(!name){ alert("Pehla naam lakho! Ex: mujib bhai"); return null; }
+  var list = JSON.parse(localStorage.getItem("staff") || "[]");
+  var found = [];
+  for(var i=0;i<list.length;i++){
+    if(list[i].n && list[i].n.toLowerCase().indexOf(name) !== -1) found.push(list[i]);
+  }
+  if(found.length==0){ alert("❌ '" + name + "' naam no koi staff malyo nahi!"); return null; }
+  return {name:name, list:list, found:found};
+}
+
+// 👇 STAFF KYAY PAN HOY TO SHODHI LESE - KEY NI CHINTA NAI
+function getRealStaff(){
+  var keys = ['pagar_staff'];
+  try{ keys.unshift(getUserKey('pagar_staff')); }catch(e){}
+  keys.push('staff', getUserKey ? getUserKey('staff') : 'staff');
+  for(var k=0;k<keys.length;k++){
+    try{
+      var arr = JSON.parse(localStorage.getItem(keys[k])||'[]');
+      if(arr && arr.length>0) return {list:arr, key:keys[k]};
+    }catch(e){}
+  }
+  // 👇 Koi key ma na male to localStorage ma badha key tapaso
+  for(var i=0;i<localStorage.length;i++){
+    var kk = localStorage.key(i);
+    try{
+      var a2 = JSON.parse(localStorage.getItem(kk)||'[]');
+      if(a2 && a2.length>0 && a2[0] && (a2[0].name || a2[0].n)) return {list:a2, key:kk};
+    }catch(e){}
+  }
+  return {list:[], key:keys[0]};
+}
+function getStaffName(s){ return s.name || s.n || s.staffName || ""; }
+
+function removeStaffByName(){
+  try{
+    var name = document.getElementById('staff_action_name').value.trim().toLowerCase();
+    if(!name){ alert("Pehla naam lakho!"); return; }
+    var d = getRealStaff();
+    alert("Check: Total staff malya = " + d.list.length + " | Key = " + d.key + " | Pehlu naam = " + (d.list[0] ? getStaffName(d.list[0]) : "khali"));
+    var found = d.list.filter(function(s){ return getStaffName(s).toLowerCase().includes(name); });
+    if(found.length==0){ alert("❌ '" + name + "' malyo nahi! List ma chhe: " + d.list.map(function(s){return getStaffName(s)}).join(", ")); return; }
+    if(!confirm(found[0].name + " ne Remove karvo?")) return;
+    var newList = d.list.filter(function(s){ return !getStaffName(s).toLowerCase().includes(name); });
+    localStorage.setItem(d.key, JSON.stringify(newList));
+    if(typeof showStaff === "function") showStaff();
+    if(typeof showStaffHistory === "function") showStaffHistory();
+    document.getElementById('staff_action_msg').innerHTML = "✅ " + getStaffName(found[0]) + " Remove Thai Gayo!";
+    document.getElementById('staff_action_name').value = "";
+    document.getElementById('staffRemoveSuggestBox').style.display = 'none';
+  }catch(e){ alert("Remove ma Error: " + e.message); }
+}
+
+function startNewMonthByName(){
+  try{
+    var name = document.getElementById('staff_action_name').value.trim().toLowerCase();
+    if(!name){ alert("Pehla naam lakho!"); return; }
+    var d = getRealStaff();
+    var found = d.list.filter(function(s){ return getStaffName(s).toLowerCase().includes(name); });
+    if(found.length==0){ alert("❌ '" + name + "' malyo nahi!"); return; }
+    var last = found[found.length-1];
+    if(!confirm(getStaffName(last) + " no NAVO MAHINO sar thi chalu karvo?")) return;
+    // 👇 getCurrentMonth() na vaprta - sidhu ahi j banavyu
+    var dt = new Date(); var mm = dt.getMonth()+1; if(mm<10) mm="0"+mm; var curMonth = dt.getFullYear()+"-"+mm;
+    var sal = last.salary || last.pagar || 0;
+    var newOne = {id:Date.now(), name:getStaffName(last), salary:sal, pagar:sal, paid:0, baki:sal, present:0, absent:0, raja:0, half:0, hajriKat:0, upad:0, month:curMonth, date:new Date().toLocaleDateString()};
+    d.list.push(newOne);
+    localStorage.setItem(d.key, JSON.stringify(d.list));
+    if(typeof showStaff === "function") showStaff();
+    if(typeof showStaffHistory === "function") showStaffHistory();
+    document.getElementById('staff_action_msg').innerHTML = "✅ " + getStaffName(last) + " no Navo Mahino ("+curMonth+") Chalu Thai Gayo!";
+    document.getElementById('staff_action_name').value = "";
+  }catch(e){ alert("Nave Sar Thi ma Error: " + e.message); }
+}function startNewMonthByName(){
+  try{
+    var name = document.getElementById('staff_action_name').value.trim().toLowerCase();
+    if(!name){ alert("Pehla naam lakho!"); return; }
+    var d = getRealStaff();
+    var found = d.list.filter(function(s){ return getStaffName(s).toLowerCase().includes(name); });
+    if(found.length==0){ alert("❌ '" + name + "' malyo nahi!"); return; }
+    var last = found[found.length-1];
+    if(!confirm(getStaffName(last) + " no NAVO MAHINO sar thi chalu karvo?\nJuno: Upad Rs." + (last.upad||0) + " | Pagar Aapyo Rs." + (last.paid||last.pagarAapyo||0) + " | Baki Rs." + (last.baki||0) + "\nNavo: Badhu 0 thai jashe!")) return;
+
+    var dt = new Date(); var mm = dt.getMonth()+1; if(mm<10) mm="0"+mm; var curMonth = dt.getFullYear()+"-"+mm;
+    var sal = last.salary || last.pagar || 6000;
+
+    // 👇 1. HISTORY MA JUNO MUKO - 1 VAKHAT
+    try{
+      var histKey = getUserKey('pagar_staff_history');
+      var hist = JSON.parse(localStorage.getItem(histKey)||'[]');
+      hist.push(JSON.parse(JSON.stringify(last)));
+      localStorage.setItem(histKey, JSON.stringify(hist));
+    }catch(e){}
+
+    // 👇 2. BADHA DUPLICATE NE J RESET KARO - 1 NE NAI, 3E 3 NE
+    // Etle kai pan batave to navu j batave
+    for(var i=0;i<d.list.length;i++){
+      if(getStaffName(d.list[i]).toLowerCase().includes(name)){
+        var s = d.list[i];
+        s.salary = sal; s.pagar = sal;
+        s.upad = 0; s.advance = 0;
+        s.paid = 0; s.pagarAapyo = 0; s.payment = 0; s.aapyo = 0; s.totalPaid = 0; s.pagarPaid = 0;
+        s.baki = sal; s.remaining = sal; s.balance = sal;
+        s.present = 0; s.absent = 0; s.raja = 0; s.half = 0;
+        s.hajriKat = 0; s.kat = 0; s.divas = 0; s.totalDays = 0;
+        s.hajri = []; s.chelliHajri = []; s.attendance = [];
+        s.month = curMonth; s.date = new Date().toLocaleDateString();
+        // 👇 History array ne kadhi nakho - e j juno data pacho batave chhe
+        // s.history ne rakho cho to e ma juno raheshe, pan card ma nai aave
+      }
+    }
+    localStorage.setItem(d.key, JSON.stringify(d.list));
+
+    // 👇 3. BIJI KEY MA PAN HOY TO TYAN PAN RESET KARO
+    for(var k=0;k<localStorage.length;k++){
+      var kk = localStorage.key(k);
+      if(kk===d.key) continue;
+      try{
+        var arr2 = JSON.parse(localStorage.getItem(kk)||'[]');
+        if(arr2 && arr2.length>0 && arr2[0] && (arr2[0].name||arr2[0].n)){
+          var changed=false;
+          for(var j=0;j<arr2.length;j++){
+            if(getStaffName(arr2[j]).toLowerCase().includes(name)){
+              arr2[j].upad=0; arr2[j].advance=0; arr2[j].paid=0; arr2[j].pagarAapyo=0; arr2[j].payment=0;
+              arr2[j].baki=sal; arr2[j].present=0; arr2[j].absent=0; arr2[j].raja=0; arr2[j].half=0; arr2[j].hajriKat=0; arr2[j].hajri=[];
+              changed=true;
+            }
+          }
+          if(changed) localStorage.setItem(kk, JSON.stringify(arr2));
+        }
+      }catch(e){}
+    }
+
+    // 👇 4. SEARCH CLEAR + RELOAD - ETLE PAKKU NAVU DEKHASE
+    document.getElementById('staff_action_name').value = "";
+    var ss = document.getElementById('staffSearch');
+    if(ss) ss.value = "";
+    document.getElementById('staff_action_msg').innerHTML = "✅ Navo Mahino Chalu! Reload thay chhe...";
+    alert("✅ Navo Mahino Chalu Thai Gayo!\nUpad 0 | Pagar Aapyo 0 | Baki Rs." + sal + "\nHave page reload thase - navu dekhase.");
+    location.reload();
+  }catch(e){ alert("Error: " + e.message); }
+}
+
+// ===== AA FUNCTION J NAHOTO - ETE KAI NAHOTO CHALTO =====
+function showStaffHistory(name){
+  try{
+    var box = document.getElementById('staffHistoryBox');
+    if(!box) return;
+    name = (name || document.getElementById('staffSearch').value || '').trim();
+    if(!name){ box.innerHTML = '<p style="color:red;">Pehla Staff nu Naam Lakho!</p>'; alert('Pehla Staff nu Naam Lakho!'); return; }
+    // Naam pan bhari do
+    ['att_staff','upad_name','pay_name'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && !el.value) el.value = name;
+    });
+    var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff')) || '[]');
+    var s = null;
+    for(var i=0;i<staff.length;i++){ if(staff[i].name.toLowerCase() === name.toLowerCase()){ s = staff[i]; break; } }
+    if(!s){ box.innerHTML = '<p style="color:red;">❌ '+name+' - Staff Malyo Nathi! Pela Staff Add Karo.</p>'; alert(name+' - Staff Malyo Nathi!'); return; }
+    var att = JSON.parse(localStorage.getItem(getUserKey('pagar_att')) || '[]');
+    var upad = JSON.parse(localStorage.getItem(getUserKey('pagar_upad')) || '[]');
+    var myAtt = att.filter(function(x){ return x.name_l === s.name_l; });
+    var present = myAtt.filter(function(x){ return x.status==='Present'; }).length;
+    var absent = myAtt.filter(function(x){ return x.status==='Absent'; }).length;
+    var half = myAtt.filter(function(x){ return x.status==='Half'; }).length;
+    var raja = myAtt.filter(function(x){ return x.status==='Raja'; }).length;
+    var perDay = s.salary / 30;
+    var cut = (absent*perDay) + (raja*perDay) + (half*perDay*0.5);
+    var myUpad = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='upad'; });
+    var myPaid = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='paid'; });
+    var totalUpad = 0, totalPaid = 0;
+    myUpad.forEach(function(x){ totalUpad += Number(x.amt); });
+    myPaid.forEach(function(x){ totalPaid += Number(x.amt); });
+    var baki = s.salary - cut - totalUpad - totalPaid;
+    var attHtml = '';
+    myAtt.slice().sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); }).slice(0,10).forEach(function(x){
+      attHtml += '<div class="item"><span>'+x.status+' - '+x.date+' '+x.time+'</span></div>';
+    });
+    box.innerHTML =
+      '<div class="box" style="background:#f0f9ff;margin:0;">'
+      + '<b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
+      + '<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
+      + '<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
+      + '<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b>'
+      + '<h4 style="margin-top:10px;">📅 Chelli 10 Hajri</h4>' + (attHtml || 'Koi Hajri Nathi')
+      + '</div>';
+    // Suggest box bandh karo
+    var sb = document.getElementById('staffSuggestBox');
+    if(sb) sb.style.display = 'none';
+  }catch(e){ console.log(e); alert("History ma problem: "+e.message); }
+}
+// ============ SUGGESTION - FIX - 100% CHALSE ============
+
+function getAllNamesSimple(type){
+  var names = new Set();
+  // 1. BADHA localStorage - Mathi - Naam - Shodho - Koi Key - Chukase Nahi!
+  for(var i=0; i<localStorage.length; i++){
+    var k = localStorage.key(i);
+    if(!k) continue;
+    if(k.startsWith("TALLY_BACKUP_")) continue;
+    if(k === "COMPANY_PROFILE") continue;
+    // STAFF - Ne - Aya - Pan - Skip - Tame - Pela - Thi - Mukelu Che!
+    if(k.toLowerCase().includes("staff") || k.toLowerCase().includes("pagar")) {
+      if(type !== "all") continue;
+    }
+    try{
+      var val = JSON.parse(localStorage.getItem(k));
+      if(Array.isArray(val)){
+        val.forEach(function(it){
+          if(!it || typeof it !== 'object') { if(typeof it === 'string') names.add(it); return; }
+          if(it.name) names.add(it.name);
+          if(it.customer) names.add(it.customer);
+          if(it.party) names.add(it.party);
+          if(it.hisabName) names.add(it.hisabName);
+        });
+      } else if(val && typeof val === 'object' && val.name){
+        names.add(val.name);
+      }
+    }catch(e){}
+  }
+  // 2. Jo - Koi - Naam - J - Na Male - To - Test - Mate - Aa - Dekhadvo - Ke - Script - Chale Che!
+  // console.log("Names Malya:", [...names]);
+  return [...names];
+}
+
+var currentInput2 = null;
+function showSuggest2(input, value){
+  var box = document.getElementById('googleSuggestBox');
+  if(!box){ alert("HTML - googleSuggestBox - Nathi Malyu! Part 1 - Mukko!"); return; }
+  if(!value || value.length < 1){ box.style.display='none'; return; }
+
+  // STAFF / PAGAR - Ne - Skip
+  var id = (input.id || "").toLowerCase();
+  var ph = (input.placeholder || "").toLowerCase();
+  if(id.includes("staff") || id.includes("pagar") || ph.includes("staff") || ph.includes("pagar")){ box.style.display='none'; return; }
+
+  var all = getAllNamesSimple("all");
+  var matched = all.filter(function(n){ return n && n.toLowerCase().includes(value.toLowerCase()); });
+  if(matched.length === 0){ box.style.display='none'; return; }
+
+  currentInput2 = input;
+  var rect = input.getBoundingClientRect();
+  box.style.left = rect.left + 'px';
+  box.style.top = (rect.bottom + 2) + 'px';
+  box.style.width = rect.width + 'px';
+  box.style.display = 'block';
+
+  var html = "";
+  matched.slice(0,5).forEach(function(name){
+    var safe = name.replace(/'/g,"").replace(/"/g,"");
+    html += `<div onclick="pickName2('${safe}')" style="padding:12px; border-bottom:1px solid #eee; cursor:pointer; font-size:16px;">🔍 <b>${name}</b></div>`;
+  });
+  box.innerHTML = html;
+}
+
+function pickName2(name){
+  if(currentInput2) currentInput2.value = name;
+  document.getElementById('googleSuggestBox').style.display='none';
+}
+
+// --- BADHA - INPUT - NE - PAKDO - Koi - Id - Ni - Jarur - Nathi! ---
+function attachSuggest2(){
+  var inputs = document.querySelectorAll('input[type="text"], input:not([type]), input[placeholder]');
+  inputs.forEach(function(inp){
+    if(inp.dataset.suggestDone) return;
+    // Password / Number / Date / Checkbox - Ne - Chhodo!
+    if(inp.type === "password" || inp.type === "number" || inp.type === "date" || inp.type === "checkbox" || inp.type === "file" || inp.type === "radio") return;
+    // Company / Mobile / Amount - Ne - Chhodo!
+    var id2 = (inp.id || "").toLowerCase();
+    if(id2.includes("company") || id2.includes("mobile") || id2.includes("amount") || id2.includes("price") || id2.includes("phone")) return;
+    // Staff / Pagar - Ne - Chhodo - Tamaro Juno Chalse!
+    if(id2.includes("staff") || id2.includes("pagar")) { inp.dataset.suggestDone="1"; return; }
+
+    inp.dataset.suggestDone = "1";
+    inp.setAttribute("autocomplete","off");
+    inp.addEventListener('input', function(){ showSuggest2(this, this.value); });
+  });
+}
+
+document.addEventListener('click', function(e){
+  var box = document.getElementById('googleSuggestBox');
+  if(box && !box.contains(e.target) && e.target !== currentInput2) box.style.display='none';
+});
+setTimeout(attachSuggest2, 500);
+setInterval(attachSuggest2, 1000);
+
+// --- TEST - KARVA - MATE - AA - CONSOLE MA - LAKHO: testSuggest() ---
+function testSuggest(){
+  localStorage.setItem('TEST_NAMES', JSON.stringify([{name:"Rehan Memon"},{name:"Ramesh Bhai"},{name:"Reena Ben"}]));
+  alert("Test Naam - Mukai Gaya! Have - Koi Pan - Naam Wala - Box Ma - 'Re' - Lakho!");
+}// Rehan - tabHisab mate PERFECT JS - Add Button 100% chalse
+// Rehan - Hisab Only JS - Badha Button Chalse
+let hisabData = [];
+try{ hisabData = JSON.parse(localStorage.getItem("hisabData") || "[]"); }catch(e){ hisabData = []; }
+let editId = null;
+
+function el(id){ return document.getElementById(id); }
+function val(id, d){ let e = el(id); return e ? e.value : (d || ""); }
+function setText(id, t){ let e = el(id); if(e) e.innerText = t; }
+function getTodayStr(){ let d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function getNowTime(){ let d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
+function saveData(){ localStorage.setItem("hisabData", JSON.stringify(hisabData)); }
+function setAmount(v){ if(el("avak_amount")) el("avak_amount").value = v; }
+
+function changeHisabYear(){
+  let y = val("hisab_year", "2026");
+  let mEl = el("month"); if(!mEl) return;
+  let names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  mEl.innerHTML = "";
+  names.forEach((n, i) => {
+    let mm = String(i+1).padStart(2,"0");
+    let opt = document.createElement("option");
+    opt.value = y + "-" + mm;
+    opt.text = n + " " + y;
+    mEl.appendChild(opt);
+  });
+  let today = new Date();
+  let cur = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0");
+  mEl.value = (String(today.getFullYear()) === y) ? cur : y + "-01";
+  showAvak();
+}
+
+function setTodayHisab(){
+  let t = getTodayStr();
+  if(el("hisab_date")) el("hisab_date").value = t;
+  if(el("avak_date")) el("avak_date").value = t;
+  if(el("avak_time")) el("avak_time").value = getNowTime();
+  showAvak();
+}
+
+function addAvak(){
+  let amt = el("avak_amount") ? parseFloat(el("avak_amount").value) : NaN;
+  if(!amt || amt <= 0){ alert("Pehla Amount nakho!"); return; }
+  let entry = {
+    id: editId || Date.now(),
+    date: val("avak_date", getTodayStr()) || getTodayStr(),
+    time: val("avak_time", getNowTime()) || getNowTime(),
+    type: val("type", "income"),
+    amount: amt,
+    category: val("avak_category", "Biju"),
+    payment: val("avak_payment", "Cash"),
+    note: val("avak_note", "") || val("avak_category", "Biju")
+  };
+  if(editId){
+    hisabData = hisabData.map(x => Number(x.id) === Number(editId) ? entry : x);
+    editId = null; setText("addBtn", "➕ Add Entry");
+  } else { hisabData.push(entry); }
+  saveData();
+  if(el("avak_amount")) el("avak_amount").value = "";
+  if(el("avak_note")) el("avak_note").value = "";
+  showAvak();
+  alert("✅ Entry Add Thai Gai! Rs." + amt);
+}
+
+// ===== AVAK / JAVAK BANNE DELETE - NAVO CODE =====
+// Rehan - Delete - 100% Response Aavse - Test Sathe
+
+function deleteAvak(id){
+  let freshData = [];
+  try{ freshData = JSON.parse(localStorage.getItem("hisabData") || "[]"); }catch(e){ freshData = []; }
+  let targetId = String(id).trim();
+  let foundIndex = -1;
+  for(let i = 0; i < freshData.length; i++){
+    if(String(freshData[i].id).trim() === targetId){ foundIndex = i; break; }
+  }
+  if(foundIndex === -1){ alert("Entry mali nahi!"); return; }
+  let found = freshData[foundIndex];
+  let label = found.type === "income" ? "Avak" : "Javak";
+  if(!confirm(label + " Remove karvi?\nRs." + found.amount + " - " + (found.note || found.category || ""))) return;
+  freshData.splice(foundIndex, 1);
+  hisabData = freshData;
+  localStorage.setItem("hisabData", JSON.stringify(freshData));
+  showAvak();
+  alert("✅ " + label + " Remove Thai Gai!");
+}
+window.deleteAvak = deleteAvak;
+
+  
+
+function editAvak(id){
+  id = Number(id);
+  let e = hisabData.find(x => Number(x.id) === id); if(!e) return;
+  editId = id;
+  if(el("avak_amount")) el("avak_amount").value = e.amount;
+  if(el("avak_date")) el("avak_date").value = e.date;
+  if(el("avak_time")) el("avak_time").value = e.time;
+  if(el("type")) el("type").value = e.type;
+  if(el("avak_category")) el("avak_category").value = e.category;
+  if(el("avak_payment")) el("avak_payment").value = e.payment;
+  if(el("avak_note")) el("avak_note").value = e.note;
+  setText("addBtn", "✅ Update Entry");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function showAvak(){
+  try{
+    let sel = val("hisab_date", getTodayStr()) || getTodayStr();
+    let s = (val("hisab_search", "") || "").toLowerCase();
+    let f = val("hisab_filter", "all");
+    let cf = val("catFilter", "all");
+    let pf = val("payFilter", "all");
+    let m = val("month", getTodayStr().slice(0,7));
+    let today = getTodayStr();
+
+    let ta=0, tj=0;
+    hisabData.filter(x => x.date === today).forEach(x => { if(x.type==="income") ta+=x.amount; else tj+=x.amount; });
+    setText("todayAvakTop", "Rs."+ta); setText("todayJavakTop", "Rs."+tj); setText("todayBakiTop", "Rs."+(ta-tj));
+
+    let weekDate = new Date(); weekDate.setDate(weekDate.getDate()-6);
+    let weekStr = weekDate.getFullYear()+"-"+String(weekDate.getMonth()+1).padStart(2,"0")+"-"+String(weekDate.getDate()).padStart(2,"0");
+    let wA=0, wJ=0;
+    hisabData.filter(x => x.date >= weekStr).forEach(x => { if(x.type==="income") wA+=x.amount; else wJ+=x.amount; });
+    setText("weekTotal", "Rs."+(wA-wJ));
+
+    let md = hisabData.filter(x => (x.date||"").startsWith(m));
+    let ma=0, mj=0; md.forEach(x => { if(x.type==="income") ma+=x.amount; else mj+=x.amount; });
+    setText("monthTotalTop", "Rs."+(ma-mj));
+    setText("month_total", "Rs."+(ma-mj)); setText("month_detail", "Avak "+ma+" | Javak "+mj);
+
+    let dd = hisabData.filter(x => x.date === sel);
+    let da=0, dj=0; dd.forEach(x => { if(x.type==="income") da+=x.amount; else dj+=x.amount; });
+    setText("today_total", "Rs."+(da-dj)); setText("today_detail", "Avak "+da+" | Javak "+dj);
+
+    let pv = hisabData.filter(x => x.date < sel); let pa=0, pj=0; pv.forEach(x => { if(x.type==="income") pa+=x.amount; else pj+=x.amount; });
+    setText("yesterday_total", "Rs."+(pa-pj));
+
+    let ld = [...dd];
+    if(s) ld = ld.filter(x => ((x.note||"")+" "+(x.category||"")).toLowerCase().includes(s));
+    if(f !== "all") ld = ld.filter(x => x.type === f);
+    if(cf !== "all") ld = ld.filter(x => x.category === cf);
+    if(pf !== "all") ld = ld.filter(x => x.payment === pf);
+    ld.sort((a,b) => (a.time||"") > (b.time||"") ? 1 : -1);
+
+    // NAVO let h - Delete Option - Avak / Javak banne mate
+    let h = "";
+ld.forEach(x => {
+  let c = x.type === "income" ? "#16a34a" : "#dc2626";
+  let sg = x.type === "income" ? "+" : "-";
+  let lbl = x.type === "income" ? "Avak" : "Javak";
+  let badgeBg = x.type === "income" ? "#dcfce7" : "#fee2e2";
+
+  h += '<div class="entry-card">'
+    + '<div class="entry-left">'
+    + '<div class="entry-top"><b style="color:' + c + '">' + sg + ' Rs.' + x.amount + '</b><span class="badge" style="background:' + badgeBg + '; color:' + c + '">' + lbl + '</span></div>'
+    + '<div class="entry-cat">' + x.category + ' • ' + x.payment + ' • ' + x.time + '</div>'
+    + '<div class="entry-note">' + (x.note || "") + '</div>'
+    + '</div>'
+    + '<div class="entry-actions">'
+    + '<button type="button" class="edit-btn" onclick="editAvak(\'' + x.id + '\')">✏️ Edit</button>'
+    + '<button type="button" class="remove-btn" onclick="deleteAvak(\'' + x.id + '\')">✕ Remove</button>'
+    + '</div>'
+    + '</div>';
+});
+if(el("avak_list")) el("avak_list").innerHTML = h || '<p class="empty">Koi entry nathi.</p>';
+if(el("avak_list")) el("avak_list").innerHTML = h || "Koi entry nathi.";
+    if(el("avak_list")) el("avak_list").innerHTML = h || "Koi entry nathi.";
+
+    let cat = {};
+    md.forEach(x => { if(!cat[x.category]) cat[x.category] = {a:0, j:0}; if(x.type==="income") cat[x.category].a += x.amount; else cat[x.category].j += x.amount; });
+    let ch = "";
+    Object.keys(cat).forEach(k => { ch += '<div class="wiseRow"><span>🏷️ '+k+'</span><span>Avak '+cat[k].a+' | Javak '+cat[k].j+' | <b>Baki '+(cat[k].a-cat[k].j)+'</b></span></div>'; });
+    if(el("catWise")) el("catWise").innerHTML = ch || "Koi entry nathi.";
+
+    let pay = {};
+    md.forEach(x => { if(!pay[x.payment]) pay[x.payment] = {a:0, j:0}; if(x.type==="income") pay[x.payment].a += x.amount; else pay[x.payment].j += x.amount; });
+    let ph = "";
+    Object.keys(pay).forEach(k => { ph += '<div class="wiseRow"><span>💳 '+k+'</span><span>Avak '+pay[k].a+' | Javak '+pay[k].j+' | <b>Baki '+(pay[k].a-pay[k].j)+'</b></span></div>'; });
+    if(el("payWise")) el("payWise").innerHTML = ph || "Koi entry nathi.";
+
+    let by = {};
+    md.forEach(x => { if(!by[x.date]) by[x.date] = {a:0, j:0}; if(x.type==="income") by[x.date].a += x.amount; else by[x.date].j += x.amount; });
+    let bm = hisabData.filter(x => x.date < m + "-01"); let ba=0, bj=0; bm.forEach(x => { if(x.type==="income") ba+=x.amount; else bj+=x.amount; });
+    let carry = ba - bj; let dh = "";
+    Object.keys(by).sort().forEach(d => { carry += (by[d].a - by[d].j); dh += '<div class="wiseRow"><span>'+d+'</span><span>Avak '+by[d].a+' | Javak '+by[d].j+' | <b>Baki '+carry+'</b></span></div>'; });
+    if(el("daywise_list")) el("daywise_list").innerHTML = dh || "Koi entry nathi.";
+  }catch(e){ console.log(e); }
+}
+
+function exportHisabCSV(){
+  if(!hisabData.length){ alert("Koi data nathi!"); return; }
+  let csv = "Date,Time,Type,Amount,Category,Payment,Note\n";
+  hisabData.forEach(x => { csv += x.date+","+x.time+","+x.type+","+x.amount+","+x.category+","+x.payment+',"'+(x.note||"").replace(/"/g,"")+'"\n'; });
+  let b = new Blob([csv], {type:"text/csv"}); let a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "hisab.csv"; a.click();
+}
+function backupHisab(){
+  if(!hisabData.length){ alert("Backup mate koi data nathi!"); return; }
+  let b = new Blob([JSON.stringify(hisabData)], {type:"application/json"}); let a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "hisab-backup-"+getTodayStr()+".json"; a.click();
+  alert("💾 Backup Download Thai Gayu!");
+}
+function clearMonth(){
+  let m = val("month", getTodayStr().slice(0,7));
+  if(!confirm(m + " no badho hisab delete karvo?")) return;
+  hisabData = hisabData.filter(x => !(x.date||"").startsWith(m));
+  saveData(); showAvak(); alert("✅ Aa mahina no hisab delete thai gayo!");
+}
+
+// Junu document.addEventListener("click"...) ma thi Delete wala bhag kadhi nakho
+// Fakt aa ek j delegation rakho - Delete mate nahi, bija button mate
+document.addEventListener("click", function(e){
+  let qBtn = e.target.closest("[data-amount]");
+  if(qBtn){ setAmount(qBtn.getAttribute("data-amount")); return; }
+  let t = e.target.closest("button");
+  if(!t) return;
+  if(t.id === "addBtn"){ addAvak(); return; }
+  if(t.id === "todayBtn"){ setTodayHisab(); return; }
+  if(t.id === "csvBtn"){ exportHisabCSV(); return; }
+  if(t.id === "backupBtn"){ backupHisab(); return; }
+  if(t.id === "restoreBtn"){ if(el("restoreFile")) el("restoreFile").click(); return; }
+  if(t.id === "clearBtn"){ clearMonth(); return; }
+});
+document.addEventListener("input", function(e){
+  if(["hisab_search","catFilter","payFilter","hisab_filter","hisab_date","month","hisab_year"].includes(e.target.id)){
+    if(e.target.id === "hisab_year") changeHisabYear(); else showAvak();
+  }
+});
+document.addEventListener("change", function(e){
+  if(e.target.id === "hisab_year"){ changeHisabYear(); return; }
+  if(["hisab_search","catFilter","payFilter","hisab_filter","hisab_date","month"].includes(e.target.id)) showAvak();
+  if(e.target.id === "restoreFile"){
+    let file = e.target.files[0]; if(!file) return;
+    let r = new FileReader();
+    r.onload = function(){
+      try{ let d = JSON.parse(r.result); if(Array.isArray(d)){ hisabData = d; saveData(); showAvak(); alert("✅ Restore Thai Gayu!"); } }catch(err){ alert("File kharab chhe!"); }
+    };
+    r.readAsText(file);
+  }
+});
+
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setTodayHisab);
+else setTodayHisab();// ✅ 11. CUSTOMER FULL HISTORY - PER USER
+function searchHistory(){
+  let q = document.getElementById('histSearch').value.trim().toLowerCase();
+  let box = document.getElementById('histList');
+  if(!q){ box.innerHTML = '<p style="color:#64748b">👆 Upar Customer nu Naam Lakho Etle Aakhu History Dekhase!</p>'; return; }
+
+  // Badha Data - Per User
+  let udhaar = JSON.parse(localStorage.getItem(getUserKey('udhaar'))||'[]');
+  let avak = JSON.parse(localStorage.getItem(getUserKey('avak'))||'[]');
+  let pagar = JSON.parse(localStorage.getItem(getUserKey('pagar'))||'[]');
+
+
+  let html = '';
+  let totalUdhaar = 0, totalAvak = 0, totalPagar = 0;
+
+  // 1. UDHAAR / KHATA ma Shodho
+  
+
+  // 2. AVAK / JAVAK ma Shodho
+  let aList = avak.filter(x => (x.d||'').toLowerCase().includes(q) || (x.note||'').toLowerCase().includes(q));
+  if(aList.length){
+    html += '<h3 style="margin-top:10px">💰 Avak / Javak - '+aList.length+' Entry</h3>';
+    aList.forEach(x=>{
+      if(x.t=='income') totalAvak += Number(x.a||0);
+      html += '<div class="item"><span>'+(x.t=='income'?'🟢':'🔴')+' '+x.d+'<br><small>📅 '+x.date+' ⏰ '+x.time+'</small><br><small>'+(x.note||'')+'</small></span><b>Rs.'+x.a+'</b></div>';
+    });
+  }
+
+  // 3. PAGAR ma Shodho
+  let pList = pagar.filter(x => (x.name||x.worker||x.d||'').toLowerCase().includes(q));
+  if(pList.length){
+    html += '<h3 style="margin-top:10px">👷 Pagar - '+pList.length+' Entry</h3>';
+    pList.forEach(x=>{
+      let amt = Number(x.a||x.amount||x.pagar||0);
+      totalPagar += amt;
+      html += '<div class="item"><span>👷 '+(x.name||x.worker||x.d||'')+'<br><small>📅 '+(x.date||'')+'</small></span><b>Rs.'+amt+'</b></div>';
+    });
+  }
+
+  if(!html){
+    box.innerHTML = '<p style="color:red">❌ "'+q+'" Naam thi Koi History Nathi!</p>';
+    return;
+  }
+
+  // Upar Total Box
+  let totalHtml = '<div style="display:flex;gap:8px;margin-top:10px">'
+    + '<div style="flex:1;background:#fef3c7;padding:10px;border-radius:10px;text-align:center"><small>💳 UDHAAR TOTAL</small><br><b>Rs.'+totalUdhaar+'</b></div>'
+    + '<div style="flex:1;background:#dcfce7;padding:10px;border-radius:10px;text-align:center"><small>💰 AVAK TOTAL</small><br><b>Rs.'+totalAvak+'</b></div>'
+    + '<div style="flex:1;background:#dbeafe;padding:10px;border-radius:10px;text-align:center"><small>👷 PAGAR TOTAL</small><br><b>Rs.'+totalPagar+'</b></div>'
+    + '</div>';
+
+  box.innerHTML = totalHtml + html;
+}
+function save(){localStorage.setItem('avak',JSON.stringify(avak));localStorage.setItem('khata',JSON.stringify(khata));localStorage.setItem('pagar',JSON.stringify(pagar));localStorage.setItem('profits',JSON.stringify(profits));show();}
+function showTab(id,btn){document.querySelectorAll('.box').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('active'));if(btn)btn.classList.add('active');}
+function globalSearch(){let q=document.getElementById('globalSearch').value.toLowerCase();if(!q){show();return}let all=[...avak.map(x=>x.d),...khata.map(x=>x.n),];let found=all.filter(x=>x.toLowerCase().includes(q));alert('Found: '+found.join(', '))}
+
+// ========== BILL ==========
+function addBill(){let c=document.getElementById('bill_cust').value;let item=document.getElementById('bill_item').value;let p=Number(document.getElementById('bill_price').value);let q=Number(document.getElementById('bill_qty').value);let disc=Number(document.getElementById('bill_discount').value||0);if(!c||!item||!p||!q)return alert('Fill Bill Details');document.getElementById('bill_cust_show').innerText='Customer: '+c;document.getElementById('bill_date_show').innerText='Date: '+new Date().toLocaleDateString('en-IN');let tot=p*q;bill.push({item,p,q,tot});billSub+=tot;billDisc=disc;billTotal=billSub-billDisc;let h='';bill.forEach(x=>{h+='<div class=item><span>'+x.item+' x '+x.q+' @ Rs.'+x.p+'</span><b>Rs.'+x.tot+'</b></div>'});document.getElementById('bill_list').innerHTML=h;document.getElementById('bill_sub').innerText='Rs.'+billSub;document.getElementById('bill_disc_show').innerText='Rs.'+billDisc;document.getElementById('bill_total').innerText='Total Bill: Rs.'+billTotal;document.getElementById('bill_item').value='';document.getElementById('bill_price').value='';document.getElementById('bill_qty').value='';}
+function newBill(){bill=[];billTotal=0;billSub=0;billDisc=0;document.getElementById('bill_list').innerHTML='';document.getElementById('bill_total').innerText='Total Bill: Rs.0';document.getElementById('bill_cust').value='';}
+function sendBillWhatsApp(){let c=document.getElementById('bill_cust').value;let ph=document.getElementById('bill_phone').value;let msg='Hello '+c+', Your Bill at MY SHOP PRO is Rs.'+billTotal+'. Thank You!';window.open('https://wa.me/91'+ph+'?text='+encodeURIComponent(msg),'_blank');}
+
+
+// ========== SHOW ALL ==========
+function show(){
+let m=document.getElementById('month')?document.getElementById('month').value:'2026-11';
+let inc=0,exp=0;let h='';avak.forEach((x,i)=>{if(x.m==m||!x.m){if(x.t=='income')inc+=x.a;else exp+=x.a;h+='<div class=item><span>'+(x.t=='income'?'🟢 Income':'🔴 Expense')+' - '+x.d+'<small>'+(x.date||'')+' '+(x.note||'')+'</small></span><b>Rs.'+x.a+'</b></div>'}});if(document.getElementById('avak_list'))document.getElementById('avak_list').innerHTML=h;
+if(document.getElementById('month_total'))document.getElementById('month_total').innerText='This Month: Income Rs.'+inc+' | Expense Rs.'+exp+' | Profit Rs.'+(inc-exp);
+if(document.getElementById('dInc'))document.getElementById('dInc').innerText='Rs.'+inc;
+if(document.getElementById('dExp'))document.getElementById('dExp').innerText='Rs.'+exp;
+let max=Math.max(inc,exp,1);if(document.getElementById('graph'))document.getElementById('graph').innerHTML='<div class=bar style="width:'+(inc/max*100)+'%;background:green">Income Rs.'+inc+'</div><div class=bar style="width:'+(exp/max*100)+'%;background:red">Expense Rs.'+exp+'</div><div class=bar style="width:100%;background:#1a5c2a">Profit Rs.'+(inc-exp)+'</div>';
+if(document.getElementById('report_total'))document.getElementById('report_total').innerText='Income Rs.'+inc+' | Expense Rs.'+exp+' | Profit Rs.'+(inc-exp);
+if(document.getElementById('report_list'))document.getElementById('report_list').innerHTML=h;
+let kTotal=0;h='';khata.forEach(x=>{kTotal+=x.baki||x.a;h+='<div class=item><span>👤 '+x.n+'<small>Phone: '+(x.phone||'-')+'</small></span><b style=color:red>Rs.'+(x.baki||x.a)+'</b></div>'});if(document.getElementById('khata_list'))document.getElementById('khata_list').innerHTML=h;
+if(document.getElementById('khata_total'))document.getElementById('khata_total').innerText='Total Credit: Rs.'+kTotal;
+if(document.getElementById('dUdhar'))document.getElementById('dUdhar').innerText='Rs.'+kTotal;
+h='';pagar.forEach(x=>{h+='<div class=item><span>👷 '+x.n+'<small>Days: '+(x.days||30)+' Leave: '+(x.leave||0)+'</small></span><b>Salary Rs.'+x.p+' - Adv Rs.'+x.adv+' = Balance Rs.'+x.baki+'</b></div>'});if(document.getElementById('pagar_list'))document.getElementById('pagar_list').innerHTML=h;
+h='';
+
+}
+//        stock    //
+// ===== STOCK - FINAL - FAKTA 1 VAR =====
+// ===== STOCK - NAVO - FINAL =====
+var editStockId = null;
+
+function saveStock(){ localStorage.setItem("stock", JSON.stringify(stock)); }
+function getStockEl(id){ return document.getElementById(id); }
+
+function showStockSuggest(){
+  var input = getStockEl("stock_name");
+  var box = getStockEl("stock_suggest");
+  if(!input || !box) return;
+  var val = input.value.toLowerCase().trim();
+  if(!val){ box.style.display="none"; return; }
+  var names = [];
+  for(var i=0;i<stock.length;i++){
+    if(stock[i].n.toLowerCase().indexOf(val) !== -1 && names.indexOf(stock[i].n) === -1){
+      names.push(stock[i].n);
+    }
+  }
+  if(names.length===0){ box.style.display="none"; return; }
+  var h = "";
+  for(var j=0;j<names.length;j++){
+    h += '<div onclick="pickSuggest(\''+names[j].replace(/'/g,"")+'\')" style="padding:8px;border-bottom:1px solid #eee;cursor:pointer">🔍 '+names[j]+'</div>';
+  }
+  box.innerHTML = h;
+  box.style.display = "block";
+}
+function pickSuggest(name){
+  getStockEl("stock_name").value = name;
+  getStockEl("stock_suggest").style.display = "none";
+  var old = null;
+  for(var i=0;i<stock.length;i++){ if(stock[i].n === name) old = stock[i]; }
+  if(old){
+    getStockEl("stock_price").value = old.bp;
+    getStockEl("stock_unit").value = old.unit || "Bori";
+  }
+  showStock();
+}
+document.addEventListener("click", function(e){
+  var box = getStockEl("stock_suggest");
+  var inp = getStockEl("stock_name");
+  if(box && inp && e.target !== inp && e.target !== box){ box.style.display="none"; }
+});
+
+function calcAmount(){
+  var q = parseFloat(getStockEl("stock_qty").value || 0);
+  var p = parseFloat(getStockEl("stock_price").value || 0);
+  var amt = getStockEl("stock_amount");
+  if(amt) amt.value = "Total Amount: Rs. " + (q * p);
+  
+}
+
+function addStock(){
+  var n = getStockEl("stock_name").value.trim();
+  var q = parseFloat(getStockEl("stock_qty").value || 0);
+  var bp = parseFloat(getStockEl("stock_price").value || 0);
+  var unit = getStockEl("stock_unit").value;
+  var min = parseFloat(getStockEl("stock_min").value || 5);
+  var loc = getStockEl("stock_location").value;
+  if(!n || q<=0){ alert("Pehla Name ane Quantity nakho!"); return; }
+  var amount = q * bp;
+  if(editStockId !== null){
+    for(var i=0;i<stock.length;i++){
+      if(stock[i].id==editStockId){ stock[i].n=n; stock[i].bp=bp; stock[i].unit=unit; stock[i].min=min; stock[i].amount=amount; }
+    }
+    editStockId = null;
+  } else {
+    var old = null;
+    for(var k=0;k<stock.length;k++){ if(stock[k].n.toLowerCase()==n.toLowerCase()) old=stock[k]; }
+    if(old){
+      old.bp=bp; old.unit=unit; old.min=min;
+      if(loc=="dukan") old.dq=(old.dq||0)+q; else old.gq=(old.gq||0)+q;
+      old.q=(old.dq||0)+(old.gq||0); old.amount=old.q*old.bp;
+    } else {
+      stock.push({id:Date.now(), n:n, q:q, dq: loc=="dukan"?q:0, gq: loc=="godaun"?q:0, bp:bp, unit:unit, min:min, amount:amount});
+    }
+  }
+  var ids=["stock_name","stock_qty","stock_price","stock_min","stock_amount"];
+  for(var x=0;x<ids.length;x++){ var e=getStockEl(ids[x]); if(e) e.value=""; }
+  if(getStockEl("stock_suggest")) getStockEl("stock_suggest").style.display="none";
+  saveStock(); showStock(); alert("✅ Stock Add Thai Gayu!");
+}
+
+function godownPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Godaun ma ketlo + karvo?")); if(!q||q<=0) return; x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
+function godownMinus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Godaun mathi ketlo - karvo? Godaun ma chhe: "+(x.gq||0))); if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; } x.gq-=q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
+function dukanPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Dukan ma ketlo + karvo?")); if(!q||q<=0) return; x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); x.amount=x.q*x.bp; saveStock(); showStock(); }
+function dukanMinus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Dukan mathi ketlo - karvo? Dukan ma chhe: "+(x.dq||0))); if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; } x.dq-=q; x.q=x.dq+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
+
+function transferToDukan(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Godaun thi Dukan ma ketlo lavvo? Godaun ma chhe: "+(x.gq||0)+" "+(x.unit||"")));
+  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; }
+  x.gq-=q; x.dq=(x.dq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
+  saveStock(); showStock(); alert("✅ Godaun thi Dukan ma aavi gayu! Dukan Stock ma entry padi gai.");
+}
+function transferToGodaun(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Dukan thi Godaun ma ketlo paacho? Dukan ma chhe: "+(x.dq||0)));
+  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; }
+  x.dq-=q; x.gq=(x.gq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
+  saveStock(); showStock();
+}
+
+function editStock(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } getStockEl("stock_name").value=x.n; getStockEl("stock_price").value=x.bp; getStockEl("stock_unit").value=x.unit||"Bori"; getStockEl("stock_min").value=x.min; getStockEl("stock_qty").value=""; editStockId=id; alert("Have edit kari ne Add dabavo. Qty change karvi hoy to + / - vapro."); }
+function deleteStock(id){ if(!confirm("Delete karvo?")) return; var newStock=[]; for(var i=0;i<stock.length;i++){ if(stock[i].id!=id) newStock.push(stock[i]); } stock=newStock; saveStock(); showStock(); }
+
+function showStock(){
+  for(var i=0;i<stock.length;i++){ var x=stock[i]; if(x.dq===undefined && x.gq===undefined){ x.gq=x.q||0; x.dq=0; } x.q=(x.dq||0)+(x.gq||0); if(!x.unit) x.unit="Bori"; if(!x.amount) x.amount=x.q*x.bp; }
+  var sEl=getStockEl("stock_search"); var search=sEl ? sEl.value.toLowerCase() : "";
+  var fEl=getStockEl("stock_filter"); var stockFilter=fEl ? fEl.value : "all";
+  var h=''; var stockCount=0; var dQty=0, gQty=0; var totalAmt=0;
+  for(var j=0;j<stock.length;j++){
+    var item=stock[j];
+    stockCount+=item.q; dQty+=(item.dq||0); gQty+=(item.gq||0); totalAmt+=item.amount||0;
+    if(search && item.n.toLowerCase().indexOf(search)===-1) continue;
+    if(stockFilter=="dukan" && !(item.dq||0)) continue;
+    if(stockFilter=="godaun" && !(item.gq||0)) continue;
+    if(stockFilter=="low" && !(item.q<=item.min)) continue;
+    var alertTxt=item.q<=item.min?'<span class=low> ⚠️ LOW STOCK!</span>':'';
+    h+='<div class=item><span>📦 '+item.n+alertTxt+'<small>🏪 Dukan: '+(item.dq||0)+' '+(item.unit||"")+' | 🏭 Godaun: '+(item.gq||0)+' '+(item.unit||"")+' | Buy Rs.'+item.bp+' / '+(item.unit||"")+' | Amount Rs.'+(item.amount||0)+'</small></span><b>'+item.q+' '+(item.unit||"")+'</b></div>';
+    h+='<div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" onclick="godownPlus('+item.id+')">🏭 Godaun +</button><button type="button" onclick="godownMinus('+item.id+')">🏭 Godaun -</button><button type="button" onclick="dukanPlus('+item.id+')">🏪 Dukan +</button><button type="button" onclick="dukanMinus('+item.id+')">🏪 Dukan -</button><button type="button" onclick="transferToDukan('+item.id+')">🔄 Godaun → Dukan</button><button type="button" onclick="transferToGodaun('+item.id+')">↩️ Dukan → Godaun</button><button type="button" onclick="editStock('+item.id+')">✏️ Edit</button><button type="button" onclick="deleteStock('+item.id+')">✕ Remove</button></div>';
+  }
+  if(getStockEl('stock_list')) getStockEl('stock_list').innerHTML=h||'<p>Koi stock nathi.</p>';
+  if(getStockEl('dStock')) getStockEl('dStock').innerText=stockCount;
+  if(getStockEl('dukanTotalQty')) getStockEl('dukanTotalQty').innerText=dQty;
+  if(getStockEl('godaunTotalQty')) getStockEl('godaunTotalQty').innerText=gQty;
+}// ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
+function addUdhaar(){
+  var name = document.getElementById('u_name').value.trim();
+  var item = document.getElementById('u_item').value.trim();
+  var amt = Number(document.getElementById('u_amt').value);
+  var date = document.getElementById('u_date').value;
+  var time = document.getElementById('u_time').value;
+  if(!date){ date = new Date().toISOString().split('T')[0]; }
+  if(!time){ time = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Pela Customer nu Naam Lakho!'); return; }
+  if(!item){ alert('Shu Aapyu E Lakho!'); return; }
+  if(!amt){ alert('Ketla Rupiya Lakho!'); return; }
+  var all = JSON.parse(localStorage.getItem(getUserKey('udhaar')) || '[]');
+  all.push({name:name, name_l:name.toLowerCase(), type:'udhaar', item:item, amt:amt, date:date, time:time});
+  localStorage.setItem(getUserKey('udhaar'), JSON.stringify(all));
+  document.getElementById('u_item').value = '';
+  document.getElementById('u_amt').value = '';
+  document.getElementById('khata_search').value = name;
+  showKhata();
+  alert(name + ' na Khata ma Add Thai Gayu! Rs.' + amt);
+}
+
+function addPayment(){
+  var name = document.getElementById('p_name').value.trim();
+  var amt = Number(document.getElementById('p_amt').value);
+  var date = document.getElementById('p_date').value;
+  var time = document.getElementById('p_time').value;
+  if(!date){ date = new Date().toISOString().split('T')[0]; }
+  if(!time){ time = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  if(!name){ alert('Pela Customer nu Naam Lakho!'); return; }
+  if(!amt){ alert('Ketla Paisa Aavya E Lakho!'); return; }
+  var all = JSON.parse(localStorage.getItem(getUserKey('udhaar')) || '[]');
+  all.push({name:name, name_l:name.toLowerCase(), type:'payment', item:'Paisa Jama - Paid', amt:amt, date:date, time:time});
+  localStorage.setItem(getUserKey('udhaar'), JSON.stringify(all));
+  document.getElementById('p_amt').value = '';
+  document.getElementById('khata_search').value = name;
+  showKhata();
+  alert(name + ' na Khata mathi Rs.' + amt + ' Baad Thai Gaya!');
+}
+
+
+show();
+</script><!-- ===== PART 2 START - NEW FEATURES ===== -->
+<div class="box">
+<h2>💳 9. UPI Payment - Customer Paisa Mokalse</h2>
+<input id="upiId" placeholder="Tari UPI ID - Ex: 9876543210@okhdfc">
+<input id="upiAmt" type="number" placeholder="Amount - Ex: 1000">
+<input id="upiName" placeholder="Customer Name - Ex: Ramesh Bhai">
+<button class="wgreen" onclick="makeUPI()">Generate UPI Payment Link</button>
+<p class="total" id="upiLinkShow">UPI Link Aya Dekhase</p>
+<button class="blue" onclick="copyUPI()">Copy UPI Link</button>
+</div>
+
+<div class="box">
+<h2>⏰ 10. Due Date Reminder - Udhar Vasul Karva</h2>
+<input id="dueName" placeholder="Customer Name">
+<input id="dueAmt" type="number" placeholder="Baki Amount">
+<input id="dueDate" type="date">
+<button class="red" onclick="addDue()">Add Reminder</button>
+<div id="dueList"></div>
+</div>
+
+<div class="box">
+<h2>📜 11. Customer Full History</h2>
+<input id="histSearch" oninput="searchHistory()" placeholder="Customer Name Lakho - Ex: Ramesh">
+<div id="histList"></div>
+</div>
+
+<div class="box">
+<h2>🌙 12. Dark Mode / Light Mode</h2>
+<button class="black" onclick="toggleDark()">Dark Mode ON / OFF</button>
+</div>
+
+<div class="box">
+<h2>🗑️ 13. Delete / Edit - Koi Pan Entry Delete Karo</h2>
+<p style="font-size:14px">Have darek Entry ni baju ma <b>X</b> Button avi gayu che. X dabavo etle Entry Delete thai jase.</p>
+<button class="red" onclick="deleteKhataLast()">Last Khata Delete Karo</button>
+
+<button class="blue" onclick="deletePagarLast()">Last Pagar Delete Karo</button>
+</div>
+
+<script>
+// ===== PART 2 JAVASCRIPT =====
+let dues = JSON.parse(localStorage.getItem('dues')||'[]');
+
+function makeUPI(){
+let upi = document.getElementById('upiId').value;
+let amt = document.getElementById('upiAmt').value;
+let name = document.getElementById('upiName').value;
+if(!upi || !amt) return alert('UPI ID ane Amount Lakho');
+let link = 'upi://pay?pa='+upi+'&pn='+encodeURIComponent(name)+'&am='+amt+'&cu=INR';
+document.getElementById('upiLinkShow').innerText = link;
+window.myUPILink = link;
+alert('UPI Link Banigayo! Copy Kari ne Customer ne Mokli Do');
+}
+function copyUPI(){
+if(!window.myUPILink) return alert('Pela Generate Karo');
+navigator.clipboard.writeText(window.myUPILink);
+alert('UPI Link Copy Thai Gayo!');
+}
+function addDue(){
+let n = document.getElementById('dueName').value;
+let a = document.getElementById('dueAmt').value;
+let d = document.getElementById('dueDate').value;
+if(!n || !a || !d) return alert('Badhu Lakho');
+dues.push({n,a,d});
+localStorage.setItem('dues', JSON.stringify(dues));
+showDues();
+document.getElementById('dueName').value='';
+document.getElementById('dueAmt').value='';
+}
+function showDues(){
+let h='';
+dues.forEach((x,i)=>{
+h+='<div class=item><span>⏰ '+x.n+' - Date: '+x.d+'</span><b style=color:red>Rs.'+x.a+' <button style="width:auto;padding:4px 8px;background:#25D366;font-size:12px" onclick="remindDue('+i+')">WhatsApp</button> <button style="width:auto;padding:4px 8px;background:#e74c3c;font-size:12px" onclick="deleteDue('+i+')">X</button></b></div>';
+});
+document.getElementById('dueList').innerHTML = h || '<p style=text-align:center;color:#999>No Due Reminder</p>';
+}
+function remindDue(i){
+let x = dues[i];
+let msg = 'Hello '+x.n+', Reminder: Your Due Rs.'+x.a+' is pending on Date '+x.d+'. Please Pay Soon - MY SHOP PRO';
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function deleteDue(i){ dues.splice(i,1); localStorage.setItem('dues', JSON.stringify(dues)); showDues(); }
+function searchHistory(){
+let q = document.getElementById('histSearch').value.toLowerCase();
+let allKhata = JSON.parse(localStorage.getItem('khata')||'[]');
+let allAvak = JSON.parse(localStorage.getItem('avak')||'[]');
+let h='';
+allKhata.forEach(x=>{ if(x.n.toLowerCase().includes(q)) h+='<div class=item><span>📒 Khata - '+x.n+'</span><b>Rs.'+x.a+'</b></div>'; });
+allAvak.forEach(x=>{ if(x.d.toLowerCase().includes(q)) h+='<div class=item><span>💰 Hisab - '+x.d+'</span><b>Rs.'+x.a+'</b></div>'; });
+document.getElementById('histList').innerHTML = h || '<p style=text-align:center;color:#999>Customer Lakho etle History Dekhase</p>';
+}
+function toggleDark(){
+document.body.style.background = document.body.style.background=='black' ? '#eef2f7' : 'black';
+document.body.style.color = document.body.style.color=='white' ? '#222' : 'white';
+alert('Dark Mode Change Thai Gayu!');
+}
+function paySalary(id){
+  var x = null;
+  for(var i=0;i<staff.length;i++){ if(staff[i].id==id) x=staff[i]; }
+  // 👇 AA 1 LINE NAVA - UMAVO
+  if(x.month !== getCurrentMonth()){ alert("Aa juno mahino chhe! Navo round chalu karo."); return; }
+  var amt = parseFloat(prompt("Ketlo Pagar aapvo? Baki: " + x.baki));
+  if(!amt || amt<=0 || amt > x.baki){ alert("Baki karta vadhu nahi!"); return; }
+  x.paid = (x.paid||0) + amt;
+  x.baki = x.pagar - x.paid;
+  localStorage.setItem("staff", JSON.stringify(staff));
+  showStaff();
+}
+function showStaff(){
+  var curMonth = getCurrentMonth();
+  var filterEl = document.getElementById("staff_month");
+  var filterMonth = filterEl ? filterEl.value : "all";
+  var h = "";
+  for(var j=0;j<staff.length;j++){
+    var item = staff[j];
+    if(filterMonth !== "all" && item.month !== filterMonth) continue;
+    var monthLabel = getMonthName(item.month);
+    var status = (item.baki||0) <= 0 ? "✅ Puru" : "⏳ Baki Rs." + (item.baki||0);
+    h += '<div class=item><span>👨‍💼 ' + item.n + ' <small>📅 ' + monthLabel + ' | 1 ' + monthLabel + ' thi chalu | Pagar Rs.' + item.pagar + ' | Aapyu Rs.' + (item.paid||0) + ' | ' + status + '</small></span></div>';
+    
+  }
+  var list = document.getElementById("staff_list");
+  if(list) list.innerHTML = h || "<p>Koi staff nathi.</p>";
+}
+
+
+// 👇 AA 3 NAVA FUNCTION - BAHAR MUKO
+function getCurrentMonth(){
+  var d = new Date();
+  var m = d.getMonth() + 1;
+  if(m < 10) m = "0" + m;
+  return d.getFullYear() + "-" + m;
+}
+function getMonthName(monthStr){
+  if(!monthStr) return "";
+  var parts = monthStr.split("-");
+  var m = parseInt(parts[1]);
+  var names = ["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return names[m] + " " + parts[0];
+}
+function startNewMonthForStaff(id){
+  var old = null;
+  for(var i=0;i<staff.length;i++){ if(staff[i].id==id) old=staff[i]; }
+  var curMonth = getCurrentMonth();
+  staff.push({id:Date.now(), n:old.n, pagar:old.pagar, paid:0, baki:old.pagar, month:curMonth, date: new Date().toLocaleDateString()});
+  localStorage.setItem("staff", JSON.stringify(staff));
+  showStaff();
+  alert("✅ " + old.n + " no " + getMonthName(curMonth) + " no navo round 1 tarikh thi chalu!");
+}
+function deleteKhataLast(){
+let k = JSON.parse(localStorage.getItem('khata')||'[]');
+k.pop(); localStorage.setItem('khata', JSON.stringify(k)); show(); alert('Last Khata Delete Thai Gayu');
+}
+
+showDues();
+searchHistory();
 </script>
-</body>
+<!-- ===== PART 2 END ===== -->
+<!-- ===== PART 3 START - DIRECT SMS + PHOTO + BARCODE + ATTENDANCE ===== -->
+<div class="box">
+    <h2>📩 14. Direct SMS - WhatsApp Jevu j, Pan SMS Ma Jashe</h2>
+    <p style="font-size:14px;color:#555">Customer ne SMS mokalva mate - Number + Message lakho, SMS Button dabavo, Mobile no SMS App khulse, Send dabavo etle Direct SMS jashe!</p>
+    <input id="smsName" placeholder="Customer Name - Ex: Ramesh Bhai">
+    <input id="smsPhone" placeholder="Mobile Number - Ex: 9876543210">
+    <input id="smsAmt" type="number" placeholder="Baki Amount - Ex: 1000">
+    <select id="smsType">
+    <option value="udhar">Udhar Reminder SMS</option>
+    <option value="bill">Bill SMS</option>
+    <option value="payment">Payment Received SMS</option>
+    <option value="thankyou">Thank You SMS</option>
+    <option value="offer">Offer SMS</option>
+    </select>
+    <textarea id="smsMsg" placeholder="SMS Message Aya Auto Avse..."></textarea>
+    <button class="blue" onclick="makeSMS()">SMS Message Banavo</button>
+    <button class="wgreen" onclick="sendDirectSMS()">📩 DIRECT SMS MOKLO</button>
+    <button class="teal" onclick="sendDirectWhatsApp2()">📲 WhatsApp Par Pan Moklo</button>
+    <p style="font-size:12px;color:#999">Note: SMS Button dabso etle tamara Phone no SMS App khulse, tya Send dabvu padse. Aa j Direct SMS ni Rit che.</p>
+    </div>
+    
+    <div class="box">
+    <h2>📸 15. Photo Bill - Bill No Photo Leva / Moklva</h2>
+    <input id="photoCust" placeholder="Customer Name For Photo Bill">
+    <button class="orange" onclick="takePhotoBill()">📸 Photo Bill Banavo</button>
+    <div id="photoBillArea" class="bill">
+    <b id="photoShopName">MY SHOP PRO</b><br>
+    <span>------------------------------</span><br>
+    <span id="photoCustShow">Customer: -</span><br>
+    <span id="photoDateShow">Date: -</span><br>
+    <span>------------------------------</span><br>
+    <div id="photoItems">Items Aya Dekhase</div>
+    <span>------------------------------</span><br>
+    <b id="photoTotal">Total: Rs.0</b><br>
+    <span>Thank You - Visit Again!</span><br>
+    <span>------------------------------</span>
+    </div>
+    <div class="row"><button onclick="window.print()">🖨️ Print / Photo Save</button><button class="wgreen" onclick="sharePhotoBill()">📲 Photo Bill WhatsApp</button></div>
+    </div>
+    
+    <div class="box">
+    <h2>📊 16. Barcode - Maal No Barcode</h2>
+    <input id="barcodeProduct" placeholder="Product Name - Ex: Rice">
+    <input id="barcodePrice" type="number" placeholder="Price - Ex: 55">
+    <button class="black" onclick="makeBarcode()">Barcode Banavo</button>
+    <div id="barcodeArea" style="text-align:center;padding:16px;background:white;border:2px solid #000;border-radius:10px">
+    <p id="barcodeName">Product: -</p>
+    <p style="font-size:32px;letter-spacing:2px">|||| |||| || |||| ||||</p>
+    <p style="font-size:28px;letter-spacing:4px;font-weight:bold" id="barcodeCode">123456789</p>
+    <p id="barcodePriceShow">Price: Rs.0</p>
+    </div>
+    <button class="grey" onclick="printBarcode()">Print Barcode</button>
+    </div>
+    
+    
+    
+    <div class="box">
+    <h2>📞 18. Direct Call + SMS + WhatsApp - 1 Click Ma Badhu</h2>
+    <input id="quickPhone" placeholder="Number - Ex: 9876543210">
+    <input id="quickName" placeholder="Name - Ex: Ramesh Bhai">
+    <div class="row">
+    <button class="blue" onclick="directCall()">📞 Direct Call</button>
+    <button class="teal" onclick="directSMSQuick()">📩 Direct SMS</button>
+    </div>
+    <button class="wgreen" onclick="directWhatsAppQuick()">📲 Direct WhatsApp</button>
+    </div>
+    
+    <script>
+    // ===== PART 3 JAVASCRIPT - DIRECT SMS =====
+    let attendance = JSON.parse(localStorage.getItem('attendance')||'[]');
+    
+    function makeSMS(){
+    let name = document.getElementById('smsName').value || 'Customer';
+    let amt = document.getElementById('smsAmt').value || '0';
+    let type = document.getElementById('smsType').value;
+    let msg = '';
+    if(type=='udhar') msg = 'Hello '+name+', MY SHOP PRO ma Tamara Rs.'+amt+' Baki Che. Krupa Kari Ne Jaldi Chukvi Do. Thank You!';
+    if(type=='bill') msg = 'Hello '+name+', Tamaro Bill Rs.'+amt+' Che. MY SHOP PRO - Thank You Visit Again!';
+    if(type=='payment') msg = 'Hello '+name+', Tamara Rs.'+amt+' Malya Che. Thank You! - MY SHOP PRO';
+    if(type=='thankyou') msg = 'Hello '+name+', MY SHOP PRO ma Thi Kharidi Karva Badal Dhanyavad! Fari Jarur Aavjo!';
+    if(type=='offer') msg = 'Hello '+name+', MY SHOP PRO ma Navi Offer Che! Aaje j Mulakat Lo. Thank You!';
+    document.getElementById('smsMsg').value = msg;
+    }
+    function sendDirectSMS(){
+    let phone = document.getElementById('smsPhone').value;
+    let msg = document.getElementById('smsMsg').value;
+    if(!phone) return alert('Pela Phone Number Lakho');
+    if(!msg){ makeSMS(); msg = document.getElementById('smsMsg').value; }
+    // DIRECT SMS - Mobile no SMS App khulse
+    let smsLink = 'sms:+91'+phone+'?body='+encodeURIComponent(msg);
+    window.location.href = smsLink;
+    alert('SMS App Khuli Gayu! Tya SEND Dabavo Etle Direct SMS Jase!');
+    }
+    function sendDirectWhatsApp2(){
+    let phone = document.getElementById('smsPhone').value;
+    let msg = document.getElementById('smsMsg').value;
+    if(!msg){ makeSMS(); msg = document.getElementById('smsMsg').value; }
+    let url = phone ? 'https://wa.me/91'+phone+'?text='+encodeURIComponent(msg) : 'https://wa.me/?text='+encodeURIComponent(msg);
+    window.open(url,'_blank');
+    }
+    
+   // ===== PART 2 - JAVASCRIPT - BILL - GST VAGAR - JPEG SATE =====
+function getEl2(id){ return document.getElementById(id); }
+
+function saveShopSetting(){
+  var s = { name: '', phone: '', addr: '', upi: '' };
+  if(getEl2('shopName') && getEl2('shopName').value) s.name = getEl2('shopName').value;
+  if(getEl2('shopPhone') && getEl2('shopPhone').value) s.phone = getEl2('shopPhone').value;
+  if(getEl2('shopAddress') && getEl2('shopAddress').value) s.addr = getEl2('shopAddress').value;
+  if(getEl2('shopUpi') && getEl2('shopUpi').value) s.upi = getEl2('shopUpi').value;
+  localStorage.setItem('SHOP_BILL_SETTING', JSON.stringify(s));
+  alert('Shop Setting Save Thai Gayu! ✅');
+  takePhotoBill();
+}
+
+function loadShopSetting(){
+  try{
+    var s = JSON.parse(localStorage.getItem('SHOP_BILL_SETTING') || '{}');
+    if(getEl2('shopName') && s.name) getEl2('shopName').value = s.name;
+    if(getEl2('shopPhone') && s.phone) getEl2('shopPhone').value = s.phone;
+    if(getEl2('shopAddress') && s.addr) getEl2('shopAddress').value = s.addr;
+    if(getEl2('shopUpi') && s.upi) getEl2('shopUpi').value = s.upi;
+    return s;
+  }catch(e){ return {}; }
+}
+setTimeout(loadShopSetting, 500);
+
+function addBillItem(){
+  var nameEl = getEl2('billItemName');
+  var qtyEl = getEl2('billItemQty');
+  var priceEl = getEl2('billItemPrice');
+  var name = nameEl ? nameEl.value.trim() : '';
+  var qty = qtyEl ? (parseInt(qtyEl.value) || 1) : 1;
+  var price = priceEl ? (parseInt(priceEl.value) || 0) : 0;
+  if(!name){ alert('Item Naam Lakho!'); return; }
+  if(!price){ alert('Price Lakho!'); return; }
+  var total = qty * price;
+  var li = document.createElement('li');
+  li.style.cssText = 'display:flex; justify-content:space-between; background:white; padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:6px;';
+  li.innerHTML = '<span>' + name + ' x ' + qty + '</span><span>Rs.' + total + ' <button type="button" onclick="this.parentElement.parentElement.remove(); updateBillTotal();" style="background:#d32f2f; color:white; border:none; border-radius:6px; padding:4px 8px;">❌</button></span>';
+  var list = getEl2('bill_list');
+  if(list) list.appendChild(li);
+  if(nameEl) nameEl.value = '';
+  if(priceEl) priceEl.value = '';
+  if(qtyEl) qtyEl.value = '1';
+  updateBillTotal();
+  updateAdvanceShow();
+}
+
+function updateBillTotal(){
+  var total = 0;
+  var items = document.querySelectorAll('#bill_list li');
+  items.forEach(function(it){
+    var m = it.innerText.match(/(\d+)\s*$/);
+    if(m) total += parseInt(m[1]);
+  });
+  if(getEl2('bill_total')) getEl2('bill_total').innerText = 'Rs.' + total;
+}
+
+function updateAdvanceShow(){
+  var totalEl = getEl2('bill_total');
+  var total = totalEl ? (parseInt(totalEl.innerText.replace(/[^0-9]/g,'')) || 0) : 0;
+  var adv = getEl2('billAdvance') ? (parseInt(getEl2('billAdvance').value) || 0) : 0;
+  var baki = total - adv;
+  if(baki < 0) baki = 0;
+  if(getEl2('advanceShow')) getEl2('advanceShow').innerText = 'Advance: Rs.' + adv + ' | Baki: Rs.' + baki + (baki===0 ? ' ✅ Full Paid' : '');
+}
+
+function setAdvance(amt){
+  var el = getEl2('billAdvance');
+  if(!el) return;
+  var cur = parseInt(el.value) || 0;
+  el.value = cur + amt;
+  updateAdvanceShow();
+}
+
+function setAdvanceFull(){
+  var totalEl = getEl2('bill_total');
+  var total = totalEl ? (parseInt(totalEl.innerText.replace(/[^0-9]/g,'')) || 0) : 0;
+  var el = getEl2('billAdvance');
+  if(el) el.value = total;
+  updateAdvanceShow();
+}
+
+function takePhotoBill(e){
+  if(e && e.preventDefault) e.preventDefault();
+  var s = loadShopSetting();
+  var c = (getEl2('photoCust') && getEl2('photoCust').value) ? getEl2('photoCust').value : 'Customer';
+  var cPhone = (getEl2('photoCustPhone') && getEl2('photoCustPhone').value) ? getEl2('photoCustPhone').value : '';
+  var items = document.querySelectorAll('#bill_list li');
+  if(!items || items.length == 0){ alert('Pehla Item Add Karo Bhai!'); return; }
+
+  var html = '<table style="width:100%; border-collapse:collapse;">';
+  html += '<tr><th style="text-align:left; border-bottom:1px solid black; padding:6px 0;">Item</th><th style="text-align:right;">Price</th></tr>';
+  var subTotal = 0; var itemArr = [];
+  items.forEach(function(it){
+    var text = it.innerText.replace('❌','').replace('Delete','').replace('✕','').trim();
+    var priceMatch = text.match(/(\d+)\s*$/);
+    var price = priceMatch ? parseInt(priceMatch[1]) : 0;
+    subTotal += price; itemArr.push({text:text, price:price});
+    html += '<tr><td style="padding:6px 0; border-bottom:1px dashed #ddd;">'+text+'</td><td style="text-align:right;">Rs.'+price+'</td></tr>';
+  });
+  html += '</table>';
+
+  var totalEl = getEl2('bill_total');
+  var totalNum = subTotal;
+  if(totalEl){ var t = parseInt(totalEl.innerText.replace(/[^0-9]/g,'')) || 0; if(t>0) totalNum = t; }
+
+  var discPer = 5;
+  if(getEl2('billDiscPer') && getEl2('billDiscPer').value) discPer = parseInt(getEl2('billDiscPer').value);
+  var discOn = getEl2('billDiscOn') ? getEl2('billDiscOn').checked : true;
+  var discount = discOn ? Math.round(totalNum * discPer / 100) : 0;
+  var finalTotal = totalNum - discount;
+
+  var adv = getEl2('billAdvance') ? (parseInt(getEl2('billAdvance').value) || 0) : 0;
+  var baki = finalTotal - adv;
+  if(baki < 0) baki = 0;
+  var payMode = getEl2('billPayMode') ? getEl2('billPayMode').value : 'Cash';
+
+  var billNoNum = parseInt(localStorage.getItem('BILL_NO') || '0') + 1;
+  localStorage.setItem('BILL_NO', billNoNum);
+  var billNo = "BILL-" + String(billNoNum).padStart(4,'0');
+
+  window.lastBill = { shop:s, customer:c, custPhone:cPhone, items:itemArr, subTotal:totalNum, discount:discount, total:finalTotal, advance:adv, baki:baki, payMode:payMode, billNo:billNo, date: new Date().toLocaleString('en-IN'), discPer:discPer };
+
+  if(getEl2('photoShopName')) getEl2('photoShopName').innerText = s.name || 'MY SHOP PRO';
+  if(getEl2('photoShopAddr')) getEl2('photoShopAddr').innerText = s.addr || '';
+  if(getEl2('photoShopPhone')) getEl2('photoShopPhone').innerText = s.phone ? '📞 ' + s.phone : '';
+  if(getEl2('photoBillNo')) getEl2('photoBillNo').innerText = billNo + ' | ' + new Date().toLocaleDateString('en-IN');
+  if(getEl2('photoCustShow')) getEl2('photoCustShow').innerText = 'Consumer: ' + c;
+  if(getEl2('photoCustPhoneShow')) getEl2('photoCustPhoneShow').innerText = cPhone ? '📞 Consumer Phone: ' + cPhone : '';
+  if(getEl2('photoDateShow')) getEl2('photoDateShow').innerText = 'Date: ' + new Date().toLocaleDateString('en-IN') + ' | Time: ' + new Date().toLocaleTimeString('en-IN');
+  if(getEl2('photoItems')) getEl2('photoItems').innerHTML = html;
+  if(getEl2('photoSubTotal')) getEl2('photoSubTotal').innerText = 'Sub Total: Rs.' + totalNum;
+  if(getEl2('photoDiscount')) getEl2('photoDiscount').innerText = 'Discount ('+discPer+'%): - Rs.' + discount;
+  if(getEl2('photoTotal')) getEl2('photoTotal').innerText = 'TOTAL: Rs.' + finalTotal;
+  if(getEl2('photoAdvanceShow')) getEl2('photoAdvanceShow').innerText = 'Advance Paid: Rs.' + adv;
+  if(getEl2('photoBakiShow')) getEl2('photoBakiShow').innerText = baki > 0 ? 'Baki Leva Na: Rs.' + baki : '✅ Full Paid - Baki: Rs.0';
+  if(getEl2('photoPayModeShow')) getEl2('photoPayModeShow').innerText = 'Payment: ' + payMode;
+  if(getEl2('photoUpiShow')) getEl2('photoUpiShow').innerText = s.upi ? 'UPI: ' + s.upi + ' | Pay Rs.' + baki : 'Baki: Rs.' + baki;
+
+  var box = getEl2('photoBillBox');
+  if(box){ box.style.display='block'; box.scrollIntoView({behavior:'smooth'}); }
+
+  try{
+    var hist = JSON.parse(localStorage.getItem('billHistory') || '[]');
+    hist.unshift(window.lastBill); localStorage.setItem('billHistory', JSON.stringify(hist.slice(0,100)));
+    if(baki > 0){
+      var udh = JSON.parse(localStorage.getItem('udhaar') || '[]');
+      udh.unshift({name:c, customer:c, phone:cPhone, amount:baki, billNo:billNo, date: new Date().toLocaleDateString('en-IN')});
+      localStorage.setItem('udhaar', JSON.stringify(udh));
+    }
+  }catch(err){}
+  alert('Bill Taiyar Che! ✅ Consumer: ' + c + ' | Baki: Rs.' + baki);
+}
+
+function makeBillJpeg(){
+  if(!window.lastBill){ alert('Pehla Photo Bill Banavo!'); return null; }
+  var b = window.lastBill;
+  var canvas = document.getElementById('billCanvas');
+  var ctx = canvas.getContext('2d');
+  canvas.width = 720;
+  canvas.height = 480 + b.items.length * 52;
+  ctx.fillStyle = 'white'; ctx.fillRect(0,0,canvas.width, canvas.height);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center';
+  ctx.font = 'bold 32px sans-serif'; ctx.fillText(b.shop.name || 'MY SHOP PRO', 360, 50);
+  ctx.font = '18px sans-serif'; ctx.fillStyle = '#555';
+  ctx.fillText(b.shop.addr || '', 360, 78);
+  ctx.fillText(b.shop.phone ? '📞 ' + b.shop.phone : '', 360, 104);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#111'; ctx.font = 'bold 20px sans-serif';
+  ctx.fillText(b.billNo + ' | ' + b.date, 30, 145);
+  ctx.fillText('Consumer: ' + b.customer, 30, 175);
+  ctx.font = '18px sans-serif';
+  if(b.custPhone) ctx.fillText('Phone: ' + b.custPhone, 30, 202);
+  ctx.fillRect(30, 220, 660, 2);
+  ctx.font = '20px sans-serif'; var y = 255;
+  ctx.fillText('Item', 30, y); ctx.fillText('Price', 580, y); y += 30;
+  b.items.forEach(function(it){
+    ctx.fillText(it.text.slice(0,32), 30, y);
+    ctx.fillText('Rs.' + it.price, 580, y); y += 52;
+  });
+  ctx.fillRect(30, y, 660, 2); y += 35;
+  ctx.fillText('Sub Total: Rs.' + b.subTotal, 30, y); y += 35;
+  ctx.fillText('Discount ('+b.discPer+'%): - Rs.' + b.discount, 30, y); y += 40;
+  ctx.font = 'bold 28px sans-serif'; ctx.fillText('TOTAL: Rs.' + b.total, 30, y); y += 45;
+  ctx.font = 'bold 22px sans-serif'; ctx.fillStyle = '#2e7d32';
+  ctx.fillText('Advance Paid: Rs.' + b.advance, 30, y); y += 40;
+  ctx.fillStyle = '#d32f2f';
+  if(b.baki > 0) ctx.fillText('Baki Leva Na: Rs.' + b.baki, 30, y);
+  else ctx.fillText('✅ Full Paid - Baki: Rs.0', 30, y);
+  y += 40;
+  ctx.fillStyle = '#111'; ctx.font = '18px sans-serif';
+  ctx.fillText('Payment: ' + b.payMode, 30, y); y += 40;
+  ctx.textAlign = 'center';
+  if(b.shop.upi) ctx.fillText('UPI: ' + b.shop.upi, 360, y); y += 35;
+  ctx.fillText('Thank You! Visit Again! 🙏', 360, y);
+  return canvas.toDataURL('image/jpeg', 0.92);
+}
+
+function downloadBillJpeg(e){
+  if(e && e.preventDefault) e.preventDefault();
+  var url = makeBillJpeg(); if(!url) return;
+  var a = document.createElement('a'); a.href = url; a.download = (window.lastBill.billNo || 'Bill') + '.jpg'; a.click();
+  alert('JPEG Bill Download Thai Gayu! ✅');
+}
+
+async function shareBillAsJpeg(e){
+  if(e && e.preventDefault) e.preventDefault();
+  var url = makeBillJpeg(); if(!url) return;
+  var a = document.createElement('a'); a.href = url; a.download = (window.lastBill.billNo || 'Bill') + '.jpg'; a.click();
+  try{
+    var blob = await (await fetch(url)).blob();
+    var file = new File([blob], (window.lastBill.billNo || 'Bill') + '.jpg', {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({ files:[file], title:'Bill', text:'Hello ' + window.lastBill.customer + ' 🙏 Bill - ' + window.lastBill.billNo + ' | Baki: Rs.' + window.lastBill.baki });
+      return;
+    }
+  }catch(err){}
+  alert('JPEG Download Thai Gayu! ✅ Have - WhatsApp Khulse - Tya - Gallery Mathi - Bill Photo - Select Kari Ne - Mokli Do!');
+  var msg = 'Hello ' + window.lastBill.customer + ' 🙏\n' + (window.lastBill.shop.name || 'MY SHOP PRO') + ' - Bill ' + window.lastBill.billNo + '\nTOTAL: Rs.' + window.lastBill.total + '\nAdvance: Rs.' + window.lastBill.advance + '\nBaki: Rs.' + window.lastBill.baki + '\nBill Photo - Niche - Moklu Che 👇';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function printOnlyBill(e){
+  if(e && e.preventDefault) e.preventDefault();
+  var box = document.getElementById('photoBillBox');
+  if(!box || box.style.display === 'none'){ alert('Pehla Photo Bill Banavo!'); return; }
+  var w = window.open('', '_blank');
+  w.document.write('<html><head><title>Bill</title></head><body style="font-family:sans-serif; padding:20px;">' + box.innerHTML + '</body></html>');
+  w.document.close(); setTimeout(function(){ w.print(); }, 500);
+}
+    // ✅ SACHU LOGOUT - Khali Button Dabse Tyare j Chalse!
+// ✅ FINAL LOGOUT - 100% Kam Karse - Koi Confirm Nahi - Sidhu Login Par!
+function doLogout(){
+  console.log("Logout Click Thayvu!");
+  try{ localStorage.removeItem("raj_user"); }catch(e){}
+  try{ localStorage.removeItem("raj_last"); }catch(e){}
+  try{ sessionStorage.clear(); }catch(e){}
+  // Thodi Vaar Ruko - Pachi Login Par Moklo - Pakku Jase!
+  setTimeout(()=>{
+    window.location.replace("app.html?v=" + Date.now());
+  }, 300);
+}
+
+// Jo Button ID Thi Malto Hoi To Pan Bandhi Do - Double Safety!
+let lb = document.getElementById("logoutBtn");
+if(lb){
+  lb.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    doLogout();
+  });
+  if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+}
+window.addEventListener("load", function(){
+  var allBox = document.querySelectorAll(".box");
+  for(var i=0;i<allBox.length;i++){ allBox[i].classList.add("hidden"); }
+  var first = document.getElementById("tabHisab");
+  if(first) first.classList.remove("hidden");
+  if(typeof showStock === "function") showStock();
+});
+// 
+// </script>
+<script>
+    // ===== FORCE FIX - CHHELLE MUKYO ETLE JUNO CODE HARSE =====
+    function getStaffName2(s){ return s.name || s.n || s.staffName || ""; }
+    function getRealStaff2(){
+      var keys=[]; try{ keys.push(getUserKey('pagar_staff')); }catch(e){}
+      keys.push('pagar_staff','staff');
+      for(var k=0;k<keys.length;k++){ try{ var a=JSON.parse(localStorage.getItem(keys[k])||'[]'); if(a&&a.length>0) return {list:a,key:keys[k]}; }catch(e){} }
+      for(var i=0;i<localStorage.length;i++){ try{ var kk=localStorage.key(i); var a2=JSON.parse(localStorage.getItem(kk)||'[]'); if(a2&&a2.length>0&&a2[0]&&(a2[0].name||a2[0].n)) return {list:a2,key:kk}; }catch(e){} }
+      return {list:[],key:keys[0]};
+    }
+    
+    // 👇 1. SUGGESTION - 1 NAAM 1 VAKHAT - BANE MATE
+    function staffSearchSuggest(){
+      var q=document.getElementById('staffSearch').value.trim().toLowerCase();
+      var box=document.getElementById('staffSuggestBox');
+      var staff=getRealStaff2().list;
+      if(!q){ box.style.display='none'; return; }
+      var seen={}; var match=staff.filter(function(s){ var nm=(getStaffName2(s)||"").toLowerCase(); if(!nm.includes(q)) return false; if(seen[nm]) return false; seen[nm]=true; return true; });
+      if(!match.length){ box.style.display='none'; return; }
+      var h=''; match.forEach(function(s){ h+='<div onclick="pickStaffName(\''+getStaffName2(s).replace(/'/g,"")+'\')" style="padding:10px;border-bottom:1px solid #eee;cursor:pointer;">👷 <b>'+getStaffName2(s)+'</b> <small>- Salary Rs.'+(s.salary||s.pagar)+'</small></div>'; });
+      box.innerHTML=h; box.style.display='block';
+    }
+    function staffRemoveSuggest(){
+      var q=document.getElementById('staff_action_name').value.trim().toLowerCase();
+      var box=document.getElementById('staffRemoveSuggestBox');
+      var staff=getRealStaff2().list;
+      if(!q){ box.style.display='none'; return; }
+      var seen={}; var match=staff.filter(function(s){ var nm=(getStaffName2(s)||"").toLowerCase(); if(!nm.includes(q)) return false; if(seen[nm]) return false; seen[nm]=true; return true; });
+      if(!match.length){ box.style.display='none'; return; }
+      var h=''; match.forEach(function(s){ h+='<div onclick="pickRemoveName(\''+getStaffName2(s).replace(/'/g,"")+'\')" style="padding:10px;border-bottom:1px solid #eee;cursor:pointer;">👷 <b>'+getStaffName2(s)+'</b> <small>- Salary Rs.'+(s.salary||s.pagar)+'</small></div>'; });
+      box.innerHTML=h; box.style.display='block';
+    }
+    function pickRemoveName(nm){ document.getElementById('staff_action_name').value=nm; document.getElementById('staffRemoveSuggestBox').style.display='none'; }
+    
+    // 👇 2. NAVE SAR THI - BADHA DUPLICATE NE RESET + RELOAD
+    function startNewMonthByName(){
+      var name=document.getElementById('staff_action_name').value.trim().toLowerCase();
+      if(!name){ alert("Pehla naam lakho!"); return; }
+      var d=getRealStaff2();
+      var found=d.list.filter(function(s){ return getStaffName2(s).toLowerCase().includes(name); });
+      if(!found.length){ alert("❌ '"+name+"' malyo nahi!"); return; }
+      var last=found[found.length-1];
+      if(!confirm(getStaffName2(last)+" no NAVO MAHINO sar thi chalu karvo?\nJuno: Upad Rs."+(last.upad||0)+" | Pagar Aapyo Rs."+(last.paid||last.pagarAapyo||0)+" | Baki Rs."+(last.baki||0)) ) return;
+      var sal=last.salary||last.pagar||6000;
+      var dt=new Date(); var mm=dt.getMonth()+1; if(mm<10) mm="0"+mm; var curMonth=dt.getFullYear()+"-"+mm;
+      // 👇 Badha duplicate ne j 0 karo
+      var newList=[];
+      var seen2={};
+      d.list.forEach(function(s){
+        var nm=getStaffName2(s).toLowerCase().trim();
+        if(nm.includes(name)){
+          if(seen2[nm]) return; // 👇 3 mathi 1 j rakho
+          seen2[nm]=true;
+          s.salary=sal; s.pagar=sal; s.upad=0; s.advance=0; s.paid=0; s.pagarAapyo=0; s.payment=0; s.aapyo=0;
+          s.baki=sal; s.remaining=sal; s.balance=sal;
+          s.present=0; s.absent=0; s.raja=0; s.half=0; s.hajriKat=0; s.kat=0; s.hajri=[]; s.chelliHajri=[];
+          s.month=curMonth; s.date=new Date().toLocaleDateString();
+        }
+        newList.push(s);
+      });
+      localStorage.setItem(d.key, JSON.stringify(newList));
+      // 👇 Biji key ma pan hoy to saaf karo
+      for(var k=0;k<localStorage.length;k++){ var kk=localStorage.key(k); if(kk===d.key) continue; try{ var a2=JSON.parse(localStorage.getItem(kk)||'[]'); if(a2&&a2.length&&a2[0]&&(a2[0].name||a2[0].n)){ var ch=false; a2.forEach(function(s){ if(getStaffName2(s).toLowerCase().includes(name)){ s.upad=0; s.paid=0; s.pagarAapyo=0; s.baki=sal; s.present=0; s.hajri=[]; ch=true; } }); if(ch) localStorage.setItem(kk, JSON.stringify(a2)); } }catch(e){} }
+      alert("✅ Navo Mahino Chalu! Upad 0 | Pagar Aapyo 0 | Baki Rs."+sal+"\nHave reload thase.");
+      location.reload();
+    }
+    
+    // 👇 3. KHOLTA J 3 MATHI 1 KARI DESHE - AUTO SAFAI
+    (function(){
+      try{
+        var d=getRealStaff2(); var seen={}; var clean=[];
+        for(var i=d.list.length-1;i>=0;i--){ var nm=getStaffName2(d.list[i]).toLowerCase().trim(); if(!nm) continue; if(!seen[nm]){ seen[nm]=true; clean.unshift(d.list[i]); } }
+        if(clean.length!==d.list.length){ localStorage.setItem(d.key, JSON.stringify(clean)); }
+      }catch(e){}
+    })();
+    </script>
+    
+      </body>
+
 </html>
