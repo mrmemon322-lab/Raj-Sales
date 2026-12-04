@@ -1579,10 +1579,168 @@ let kTotal=0;h='';khata.forEach(x=>{kTotal+=x.baki||x.a;h+='<div class=item><spa
 if(document.getElementById('khata_total'))document.getElementById('khata_total').innerText='Total Credit: Rs.'+kTotal;
 if(document.getElementById('dUdhar'))document.getElementById('dUdhar').innerText='Rs.'+kTotal;
 h='';pagar.forEach(x=>{h+='<div class=item><span>👷 '+x.n+'<small>Days: '+(x.days||30)+' Leave: '+(x.leave||0)+'</small></span><b>Salary Rs.'+x.p+' - Adv Rs.'+x.adv+' = Balance Rs.'+x.baki+'</b></div>'});if(document.getElementById('pagar_list'))document.getElementById('pagar_list').innerHTML=h;
-h='';let stockCount=0;stock.forEach(x=>{stockCount+=x.q;let alertTxt=x.q<=x.min?'<span class=low> ⚠️ LOW STOCK!</span>':'';h+='<div class=item><span>📦 '+x.n+alertTxt+'<small>Buy Rs.'+x.bp+' Sell Rs.'+x.sp+' Profit Rs.'+(x.sp-x.bp)+'</small></span><b>'+x.q+' Qty</b></div>'});if(document.getElementById('stock_list'))document.getElementById('stock_list').innerHTML=h;
-if(document.getElementById('dStock'))document.getElementById('dStock').innerText=stockCount+' Qty';
-h='';profits.forEach(x=>{h+='<div class=item><span>🧮 '+x.n+'</span><b>Profit Rs.'+x.profit+'</b></div>'});if(document.getElementById('profit_history'))document.getElementById('profit_history').innerHTML=h;
+// ===== STOCK - DUKAN & GODAUN ALAG - FULL JS =====
+let stock = [];
+try{ stock = JSON.parse(localStorage.getItem("stock")||"[]") }catch(e){ stock=[] }
+
+let profits = [];
+try{ profits = JSON.parse(localStorage.getItem("profits")||"[]") }catch(e){ profits=[] }
+
+let editStockId = null;
+
+function saveStock(){
+  localStorage.setItem("stock", JSON.stringify(stock));
+  localStorage.setItem("profits", JSON.stringify(profits));
 }
+
+// ➕ NAVO STOCK ADD / EDIT
+function addStock(){
+  let n = document.getElementById("stock_name").value.trim();
+  let q = parseFloat(document.getElementById("stock_qty").value||0);
+  let bp = parseFloat(document.getElementById("stock_price").value||0);
+  let sp = parseFloat(document.getElementById("stock_sell").value||0);
+  let min = parseFloat(document.getElementById("stock_min").value||5);
+  let loc = document.getElementById("stock_location") ? document.getElementById("stock_location").value : "godaun";
+  if(!n || q<=0){ alert("Pehla Product Name ane Quantity nakho!"); return; }
+
+  if(editStockId !== null){
+    stock = stock.map(x => x.id==editStockId ? {...x, n, bp, sp, min} : x);
+    editStockId = null;
+    alert("✅ Stock Edit Thai Gayu!");
+  } else {
+    let old = stock.find(x=>x.n.toLowerCase()==n.toLowerCase());
+    if(old){
+      old.bp=bp; old.sp=sp; old.min=min;
+      if(loc=="dukan") old.dq = (old.dq||0)+q;
+      else old.gq = (old.gq||0)+q;
+      old.q = (old.dq||0)+(old.gq||0);
+    } else {
+      stock.push({id:Date.now(), n, q, dq: loc=="dukan"?q:0, gq: loc=="godaun"?q:0, bp, sp, min});
+    }
+    alert("✅ Stock Add Thai Gayu!");
+  }
+  ["stock_name","stock_qty","stock_price","stock_sell","stock_min"].forEach(id=>{
+    let el=document.getElementById(id); if(el) el.value="";
+  });
+  showStock();
+}
+
+// 🏭 GODAUN MA MAAL AAVYO
+function godownIn(id){
+  let x = stock.find(s=>s.id==id);
+  let q = parseFloat(prompt("Godaun ma ketlo maal aavyo?"));
+  if(!q||q<=0) return;
+  x.gq = (x.gq||0)+q; x.q = (x.dq||0)+(x.gq||0);
+  saveStock(); showStock();
+  alert("✅ Godaun ma +"+q+" | Have Godaun: "+x.gq);
+}
+
+// 🏪 DUKAN MA MAAL AAVYO
+function dukanIn(id){
+  let x = stock.find(s=>s.id==id);
+  let q = parseFloat(prompt("Dukan ma ketlo maal aavyo?"));
+  if(!q||q<=0) return;
+  x.dq = (x.dq||0)+q; x.q = (x.dq||0)+(x.gq||0);
+  saveStock(); showStock();
+  alert("✅ Dukan ma +"+q);
+}
+
+// 🔄 GODAUN -> DUKAN TRANSFER
+function transferToDukan(id){
+  let x = stock.find(s=>s.id==id);
+  let q = parseFloat(prompt("Godaun thi Dukan ma ketlo mokalvo? Godaun ma chhe: "+(x.gq||0)));
+  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo maal nathi!"); return; }
+  x.gq-=q; x.dq=(x.dq||0)+q; x.q=x.dq+x.gq;
+  saveStock(); showStock();
+  alert("✅ Transfer thai gayu! Dukan: "+x.dq+" | Godaun: "+x.gq);
+}
+
+// ↩️ DUKAN -> GODAUN PAACHO
+function transferToGodaun(id){
+  let x = stock.find(s=>s.id==id);
+  let q = parseFloat(prompt("Dukan thi Godaun ma ketlo paacho mokalvo? Dukan ma chhe: "+(x.dq||0)));
+  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo maal nathi!"); return; }
+  x.dq-=q; x.gq=(x.gq||0)+q; x.q=x.dq+x.gq;
+  saveStock(); showStock();
+  alert("✅ Paacho Godaun ma mukai gayo!");
+}
+
+// 📉 STOCK OCHU KARVO - DUKAN / GODAUN
+function stockOut(id, loc){
+  let x = stock.find(s=>s.id==id);
+  let have = loc=="dukan" ? (x.dq||0) : (x.gq||0);
+  let q = parseFloat(prompt("Ketlu ochu karvu? "+(loc=="dukan"?"Dukan":"Godaun")+" ma chhe: "+have));
+  if(!q||q<=0||q>have){ alert("Quantity khoti chhe!"); return; }
+  if(loc=="dukan") x.dq-=q; else x.gq-=q;
+  x.q = (x.dq||0)+(x.gq||0);
+  // Profit record - Vechan hoy to
+  let p = q * (x.sp - x.bp);
+  profits.unshift({n:x.n, profit:p, qty:q, date:new Date().toLocaleDateString()});
+  saveStock(); showStock();
+  alert("✅ "+q+" ochu thayu! Have Total: "+x.q);
+}
+
+// ✏️ EDIT
+function editStock(id){
+  let x = stock.find(s=>s.id==id);
+  document.getElementById("stock_name").value=x.n;
+  document.getElementById("stock_price").value=x.bp;
+  document.getElementById("stock_sell").value=x.sp;
+  document.getElementById("stock_min").value=x.min;
+  document.getElementById("stock_qty").value="";
+  editStockId=id;
+  window.scrollTo({top:0, behavior:"smooth"});
+  alert("Have Buy/Sell/Min edit kari ne Add dabavo");
+}
+
+// ✕ DELETE
+function deleteStock(id){
+  if(!confirm("Aa product delete karvo?")) return;
+  stock = stock.filter(s=>s.id!=id);
+  saveStock(); showStock();
+}
+
+// 👁️ SHOW STOCK - TAMARA J CODE NE CLEAN KARI NE
+function showStock(){
+  // Purana data ne navo format aapo (juna code mate fix)
+  stock.forEach(x=>{
+    if(x.dq===undefined && x.gq===undefined){ x.gq=x.q||0; x.dq=0; }
+    x.q = (x.dq||0)+(x.gq||0);
+  });
+
+  let h='';
+  let stockCount=0;
+  let dQty=0, gQty=0;
+
+  stock.forEach(x=>{
+    stockCount+=x.q; dQty+=(x.dq||0); gQty+=(x.gq||0);
+    let alertTxt = x.q<=x.min ? '<span class=low> ⚠️ LOW STOCK!</span>' : '';
+    h+='<div class=item><span>📦 '+x.n+alertTxt+'<small>🏪 Dukan: '+(x.dq||0)+' | 🏭 Godaun: '+(x.gq||0)+' | Buy Rs.'+x.bp+' Sell Rs.'+x.sp+'</small></span><b>'+x.q+' Qty</b>'+
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
+    '<button onclick="godownIn('+x.id+')">🏭 Godaun +</button>'+
+    '<button onclick="dukanIn('+x.id+')">🏪 Dukan +</button>'+
+    '<button onclick="transferToDukan('+x.id+')">🔄 Godaun → Dukan</button>'+
+    '<button onclick="transferToGodaun('+x.id+')">↩️ Dukan → Godaun</button>'+
+    '<button onclick="stockOut('+x.id+',\'dukan\')">📉 Dukan -</button>'+
+    '<button onclick="stockOut('+x.id+',\'godaun\')">📉 Godaun -</button>'+
+    '<button onclick="editStock('+x.id+')">✏️ Edit</button>'+
+    '<button onclick="deleteStock('+x.id+')">✕ Delete</button>'+
+    '</div></div>';
+  });
+
+  if(document.getElementById('stock_list')) document.getElementById('stock_list').innerHTML = h || '<p>Koi stock nathi.</p>';
+  if(document.getElementById('dStock')) document.getElementById('dStock').innerText = stockCount+' Qty';
+
+  // Dukan / Godaun alag total - jo id hoy to
+  if(document.getElementById('dukanTotalQty')) document.getElementById('dukanTotalQty').innerText = dQty+' Qty';
+  if(document.getElementById('godaunTotalQty')) document.getElementById('godaunTotalQty').innerText = gQty+' Qty';
+
+  h='';
+  profits.forEach(x=>{ h+='<div class=item><span>🧮 '+x.n+' <small>'+(x.qty||'')+' Qty - '+(x.date||'')+'</small></span><b>Profit Rs.'+x.profit+'</b></div>' });
+  if(document.getElementById('profit_history')) document.getElementById('profit_history').innerHTML = h || '<p>Koi profit nathi.</p>';
+}
+
+document.addEventListener("DOMContentLoaded", showStock);
 
 // ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
 function addUdhaar(){
