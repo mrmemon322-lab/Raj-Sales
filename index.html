@@ -455,16 +455,51 @@ button:active{opacity:0.8}
     <div id="att_list"></div>
     
     <p style="font-size:13px;color:#555">Formula: Monthly / 30 = 1 Divas no Pagar. Absent/Raja = 1 Divas Kat, Half = 0.5 Divas Kat, Upad = Pagar mathi Kat.</p>
-    </div><!-- ========== STOCK TAB ========== -->
-<div id="tabStock" class="box hidden">
-<h2>📦 5. Stock Management - Maal No Stock</h2>
+    </div><!-- ========== STOCK TAB =<div id="tabStock" class="box hidden">
+<h2>📦 5. Stock - Dukan & Godaun Alag</h2>
+
+<div class="row">
+<input id="stock_search" placeholder="🔍 Search Product..." oninput="showStock()">
+<select id="stock_filter" onchange="showStock()">
+<option value="all">Badhu</option>
+<option value="dukan">🏪 Fakta Dukan</option>
+<option value="godaun">🏭 Fakta Godaun</option>
+<option value="low">⚠️ Low Stock</option>
+<option value="out">🚨 Khali</option>
+</select>
+</div>
+
+<div class="grid3">
+<div class="statCard blue"><small>🏪 DUKAN STOCK</small><b id="dukanTotalQty">0 Qty</b><span id="dukanTotalVal">Rs.0</span></div>
+<div class="statCard yellow"><small>🏭 GODAUN STOCK</small><b id="godaunTotalQty">0 Qty</b><span id="godaunTotalVal">Rs.0</span></div>
+<div class="statCard green"><small>📦 TOTAL STOCK</small><b id="stockTotalQty">0 Qty</b><span id="stockTotalValue">Rs.0</span></div>
+</div>
+
+<h3>➕ Navo Product Umervo</h3>
 <input id="stock_name" placeholder="Product Name - Ex: Rice">
+<div class="row">
 <input id="stock_qty" type="number" placeholder="Quantity - Ex: 50">
 <input id="stock_price" type="number" placeholder="Buy Price - Ex: 40">
 <input id="stock_sell" type="number" placeholder="Sell Price - Ex: 55">
-<input id="stock_min" type="number" placeholder="Minimum Stock Alert - Ex: 5">
-<button class="orange" onclick="addStock()">Add To Stock</button>
+</div>
+<div class="row">
+<input id="stock_min" type="number" placeholder="Min Alert - Ex: 5">
+<select id="stock_location">
+<option value="godaun">🏭 Godaun ma Umervo</option>
+<option value="dukan">🏪 Dukan ma Umervo</option>
+</select>
+</div>
+<button class="orange" onclick="addStock()">➕ Stock Ma Add Karo</button>
+
 <div id="stock_list"></div>
+
+<h3>📜 Stock History - Kyaare Su Thayiu</h3>
+<div id="stock_history"></div>
+<button class="btn grayBtn" onclick="clearStockHistory()">🗑️ History Clear</button>
+
+<h3>📊 Report</h3>
+<button class="btn blueBtn" onclick="shareStock()">🟢 WhatsApp Par Stock Moklo</button>
+<button class="btn grayBtn" onclick="exportStockCSV()">📥 Stock CSV</button>
 </div>
 
 <!-- ========== PROFIT TAB ========== -->
