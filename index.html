@@ -329,6 +329,181 @@ button:active{opacity:0.8}
   <input id="hisab_date" type="date">
 
   <div class="row">
+    <button type="button" id="todayBtn" class="-radius:10px; font-weight:bold;">➕ Item Add Karo</button>
+  
+  <ul id="bill_list" style="list-style:none; padding:0; margin:10px 0;"></ul>
+  <h3 id="bill_total" style="text-align:right;">Rs.0</h3>
+  
+  <div style="background:#fff8e1; border:1px solid #ffcc02; border-radius:12px; padding:12px; margin-top:10px; box-sizing:border-box;">
+    <b>💰 Advance / Jama - Feature:</b>
+    <input id="billAdvance" type="number" placeholder="Advance - Ketla Apya? - Jem - 500" value="0" oninput="updateAdvanceShow()" style="width:100%; padding:11px; margin-top:8px; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;">
+    <p id="advanceShow" style="margin:8px 0 0 0; font-size:14px; font-weight:bold; color:#2e7d32;">Advance: Rs.0 | Baki: Rs.0</p>
+    <div style="display:flex; gap:6px; margin-top:8px;">
+      <button type="button" onclick="setAdvance(100)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+100</button>
+      <button type="button" onclick="setAdvance(500)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+500</button>
+      <button type="button" onclick="setAdvance(1000)" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:8px; background:white; font-weight:bold;">+1000</button>
+      <button type="button" onclick="setAdvanceFull()" style="flex:1; padding:8px; border:none; border-radius:8px; background:#2e7d32; color:white; font-weight:bold;">Full Paid</button>
+    </div>
+    <select id="billPayMode" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box;">
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Udhar">📒 Udhar / Baki</option>
+      <option value="Card">💳 Card</option>
+    </select>
+  </div>
+  
+  <div style="background:#f8f9ff; border:1px solid #ddd; border-radius:12px; padding:12px; margin-top:14px; box-sizing:border-box;">
+    <b>🏪 Shop Setting:</b>
+    <input id="shopName" placeholder="Shop Name - Jem - Raj Sales" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopPhone" placeholder="Shop Mobile" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopAddress" placeholder="Shop Address - Jem - Palanpur" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <input id="shopUpi" placeholder="UPI ID" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; display:block;">
+    <label style="display:block; background:white; padding:8px; border-radius:8px; text-align:center; font-size:13px; margin-top:8px;"><input type="checkbox" id="billDiscOn" checked onchange="takePhotoBill()"> Discount ON</label>
+    <input id="billDiscPer" type="number" value="5" placeholder="Discount % - 5" style="width:100%; padding:9px; margin-top:6px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box;">
+    <button type="button" onclick="saveShopSetting()" style="width:100%; margin-top:8px; background:#2e7d32; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold;">💾 Shop Setting Save Karo</button>
+  </div>
+  
+  <button type="button" onclick="takePhotoBill(event)" style="background:#1565c0; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:10px;">📸 Photo Bill Banavo</button>
+  <button type="button" onclick="shareBillAsJpeg(event)" style="background:#25D366; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">🟢 WhatsApp - JPEG Photo Moklo</button>
+  <button type="button" onclick="downloadBillJpeg(event)" style="background:#ef6c00; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">⬇️ Bill JPEG Download Karo</button>
+  <button type="button" onclick="printOnlyBill(event)" style="background:#333; color:white; padding:12px; border:none; border-radius:10px; width:100%; font-weight:bold; margin-top:8px;">🖨️ Bill Print / PDF Karo</button>
+  
+  <div id="photoBillBox" style="display:none; background:white; border:2px dashed #333; border-radius:12px; padding:14px; margin-top:12px;">
+    <h2 id="photoShopName" style="text-align:center; margin:0;">MY SHOP PRO</h2>
+    <p id="photoShopAddr" style="text-align:center; font-size:12px; color:#555; margin:4px 0;"></p>
+    <p id="photoShopPhone" style="text-align:center; font-size:12px; margin:2px 0;"></p>
+    <hr>
+    <p id="photoBillNo" style="font-size:13px; font-weight:bold;"></p>
+    <h3 id="photoCustShow" style="margin:0;">Consumer: </h3>
+    <p id="photoCustPhoneShow" style="font-size:13px; margin:2px 0;"></p>
+    <p id="photoDateShow" style="font-size:13px; color:#555;"></p>
+    <hr>
+    <div id="photoItems"></div>
+    <hr>
+    <p id="photoSubTotal"></p>
+    <p id="photoDiscount"></p>
+    <h3 id="photoTotal" style="text-align:right;"></h3>
+    <p id="photoAdvanceShow" style="font-weight:bold; color:#2e7d32;"></p>
+    <p id="photoBakiShow" style="font-weight:bold; color:#d32f2f; font-size:17px;"></p>
+    <p id="photoPayModeShow" style="font-size:13px;"></p>
+    <p id="photoUpiShow" style="text-align:center; font-size:13px; background:#f0f7ff; padding:8px; border-radius:8px;"></p>
+    <p style="text-align:center; font-size:12px;">Thank You! Visit Again! 🙏</p>
+  </div>
+  <canvas id="billCanvas" style="display:none;"></canvas>
+  </div></div>
+<!-- Customer History Vala Box Ne Pan - Bill Tab Ni Andar j Rakhvo Hoi To - Upar Vala </div> Ni Pela Mukko -->
+<!-- Nahi To E Pan Badha Tab Ma Dekhase! -->
+<div class="box">
+    <h2>📜 11. Customer Full History</h2>
+    <input id="histSearch" oninput="searchHistory()" placeholder="Customer Name Lakho - Ex: Ramesh">
+    <div id="histList"></div>
+  </div>
+<!-- ========== HISAB TAB ========== -->
+<!-- Hisab Tab Ma - Upar - <h2> Ni Niche Mukko -->
+  
+  <div id="tabHisab" class="box hidden">
+  <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
+
+  <div class="flex3">
+    <div class="card green"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop">Rs.0</b></div>
+    <div class="card red"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div>
+    <div class="card yellow"><small>💰 AAJ NO BAKI</small><br><b id="todayBakiTop">Rs.0</b></div>
+  </div>
+
+  <div class="flex3">
+    <div class="card blue"><small>📅 AA ATHVADIYA NO BAKI</small><br><b id="weekTotal">Rs.0</b></div>
+    <div class="card purple"><small>📆 AA MAHINA NO BAKI</small><br><b id="monthTotalTop">Rs.0</b></div>
+  </div>
+
+  <div class="row">
+    <select id="hisab_year" class="flex1">
+      <option value="2025">📅 2025</option>
+      <option value="2026" selected>📅 2026</option>
+      <option value="2027">📅 2027</option>
+      <option value="2028">📅 2028</option>
+      <option value="2029">📅 2029</option>
+      <option value="2030">📅 2030</option>
+    </select>
+    <select id="month" class="flex2">
+      <option value="2026-01">January</option>
+      <option value="2026-02">February</option>
+      <option value="2026-03">March</option>
+      <option value="2026-04">April</option>
+      <option value="2026-05">May</option>
+      <option value="2026-06">June</option>
+      <option value="2026-07">July</option>
+      <option value="2026-08">August</option>
+      <option value="2026-09">September</option>
+      <option value="2026-10">October</option>
+      <option value="2026-11">November</option>
+      <option value="2026-12" selected>December</option>
+    </select>
+  </div>
+
+  <select id="type">
+    <option value="income">🟢 Income (Avak)</option>
+    <option value="expense">🔴 Expense (Javak)</option>
+  </select>
+
+  <input id="avak_amount" type="number" placeholder="💵 Amount - Ex: 500" inputmode="numeric">
+
+  
+  <div class="row">
+    <input id="avak_date" type="date">
+    <input id="avak_time" type="time">
+  </div>
+
+  <div class="row">
+    <select id="avak_category">
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar / Kam</option>
+      <option value="Ghar">🏠 Ghar Kharch</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol / Travel</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="avak_payment">
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
+  </div>
+
+  <input id="avak_note" type="text" placeholder="📝 Note - Ex: Dukan ni avak / Kirana">
+
+  <button type="button" id="addBtn">➕ Add Entry</button>
+
+  <div class="row">
+    <input id="hisab_search" type="text" placeholder="🔍 Search Note / Category..." class="flex2">
+    <select id="hisab_filter" class="flex1">
+      <option value="all">Badhu</option>
+      <option value="income">Fakta Avak</option>
+      <option value="expense">Fakta Javak</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <select id="catFilter" class="flex1">
+      <option value="all">Badhi Category</option>
+      <option value="Dukan">🏪 Dukan</option>
+      <option value="Pagar">💼 Pagar</option>
+      <option value="Ghar">🏠 Ghar</option>
+      <option value="Khavanu">🍔 Khavanu</option>
+      <option value="Petrol">⛽ Petrol</option>
+      <option value="Biju">📌 Biju</option>
+    </select>
+    <select id="payFilter" class="flex1">
+      <option value="all">Badhu Payment</option>
+      <option value="Cash">💵 Cash</option>
+      <option value="UPI">📱 UPI</option>
+      <option value="Bank">🏦 Bank</option>
+    </select>
+  </div>
+
+  <p><b>👉 Hisab Jova Mate Tarikh:</b></p>
+  <input id="hisab_date" type="date">
+
+  <div class="row">
     <button type="button" id="todayBtn" class="btn-green">📅 Aaj no Hisab Jovo</button>
     <button type="button" id="csvBtn" class="btn-blue">📥 CSV Download</button>
   </div>
