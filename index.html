@@ -488,7 +488,12 @@ button:active{opacity:0.8}
 
   <div id="tabStock" class="box hidden">
   <h2>📦 5. Stock - Dukan & Godaun</h2>
-  
+  <!-- GOOGLE JEVU SUGGESTION -->
+ 
+ <div style="position:relative">
+  <input id="stock_name" placeholder="Product Name - Ex: Rice" oninput="showStockSuggest()" autocomplete="off">
+  <div id="stock_suggest" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;z-index:99;display:none;max-height:150px;overflow:auto"></div> 
+
   <div class="row">
   <input id="stock_search" placeholder="🔍 Search Product..." oninput="showStock()">
   <select id="stock_filter" onchange="showStock()">
@@ -504,11 +509,6 @@ button:active{opacity:0.8}
   <div class="card yellow"><small>🏭 GODAUN</small><br><b id="godaunTotalQty">0</b></div>
   <div class="card green"><small>📦 TOTAL</small><br><b id="dStock">0</b></div>
   </div>
-  
-  <!-- GOOGLE JEVU SUGGESTION -->
-  <div style="position:relative">
-  <input id="stock_name" placeholder="Product Name - Ex: Rice" oninput="showStockSuggest()" autocomplete="off">
-  <div id="stock_suggest" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;z-index:99;display:none;max-height:150px;overflow:auto"></div>
   </div>
   
   <div class="row">
@@ -516,7 +516,7 @@ button:active{opacity:0.8}
   <select id="stock_unit">
   <option value="Bori">Bori</option>
   <option value="Katta">Katta</option>
-  <option value="Kg">Kg</option>
+  <option value="Katun">Katun</option>
   <option value="Piece">Piece / Nag</option>
   </select>
   <input id="stock_price" type="number" placeholder="Buy Price - 1 Bori / Katta na Rs." oninput="calcAmount()">
