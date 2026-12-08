@@ -519,6 +519,7 @@ button:active{opacity:0.8}
 <div class="row">
   <input id="stock_code" placeholder="Stock Code - Ex: R101 / ST-01">
   <input id="stock_name" placeholder="Product Name - Ex: Rice">
+<b onclick="openHistory('${x.id}')" style="cursor:pointer">${x.name} 👆</b>
 </div>
 
 <!-- MINUS MODAL - FAKTA MINUS MATE -->
@@ -1917,20 +1918,28 @@ function addHistory(code, name, type, qty, loc, by, toWhom){
   });
   localStorage.setItem('stock_history', JSON.stringify(h));
 }
+function showStock(){
+  var list = document.getElementById('stock_list');
+  var s = document.getElementById('stock_search').value.toLowerCase() || '';
+  var html = '';
 
-// HISTORY JOVA - HTML NATHI TO PAN CHALSE
-function openHistory(code){
-  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
-  var f = h.filter(function(x){ return String(x.code) === String(code); });
-  var txt = '📦 Code: ' + code + '\n\n';
-  if(f.length===0) txt += 'Koi history nathi';
-  else f.forEach(function(x){
-    txt += x.type + ' - ' + x.qty + ' | ' + x.loc + '\n';
-    if(x.toWhom) txt += 'Kone Maal Apyo: ' + x.toWhom + '\nKone Apyo: ' + x.by + '\n';
-    else txt += 'Kon Lavyo: ' + x.by + '\n';
-    txt += x.date + ' ' + x.time + '\n\n';
-  });
-  alert(txt);
+  for(var i=0;i<stock.length;i++){
+    var x = stock[i];
+    if(s && x.name.toLowerCase().indexOf(s)===-1) continue;
+
+    html += `
+    <div style="border:1px solid #ddd;padding:8px;border-radius:8px;margin-bottom:6px">
+      <b onclick="openHistory('${x.id}')" style="cursor:pointer">[${x.id}] ${x.name} 👆</b>
+      <br>Dukan: ${x.dq||0} | Godaun: ${x.gq||0} | Total: ${x.q||0}
+      <br>
+      <button class="small-btn btn-green" onclick="godownPlus('${x.id}')">🏭 G+</button>
+      <button class="small-btn btn-red" onclick="godownMinus('${x.id}')">🏭 G-</button>
+      <button class="small-btn btn-green" onclick="dukanPlus('${x.id}')">🏪 D+</button>
+      <button class="small-btn btn-red" onclick="dukanMinus('${x.id}')">🏪 D-</button>
+      <button class="small-btn btn-blue" onclick="openHistory('${x.id}')">📜 History</button>
+    </div>`;
+  }
+  list.innerHTML = html || '<p>Stock khali che</p>';
 }
 
 function godownPlus(id){
