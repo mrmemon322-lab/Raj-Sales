@@ -108,6 +108,9 @@ button:active{opacity:0.8}
 }
 .remove-btn:active{ transform:scale(0.95); }
 .empty{ text-align:center; color:#9ca3af; padding:12px; }
+.small-btn{padding:4px 8px !important;font-size:12px !important;border-radius:6px !important;margin:2px !important;width:auto !important;display:inline-block}
+.btn-red{background:#e53935;color:#fff}.btn-blue{background:#1e88e5;color:#fff}.btn-green{background:#43a047;color:#fff}.btn-orange{background:#fb8c00;color:#fff}
+
 /* ========== DESIGN END ========== */
 </style>
 
@@ -510,6 +513,41 @@ button:active{opacity:0.8}
   <div class="card green"><small>📦 TOTAL</small><br><b id="dStock">0</b></div>
   </div>
   </div>
+
+// navo code 
+<!-- STOCK ADD - CODE SATHE -->
+<div class="row">
+  <input id="stock_code" placeholder="Stock Code - Ex: R101 / ST-01">
+  <input id="stock_name" placeholder="Product Name - Ex: Rice">
+</div>
+
+<!-- MINUS MODAL - FAKTA MINUS MATE -->
+<div id="minusModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center">
+  <div style="background:#fff;width:92%;max-width:400px;border-radius:12px;padding:15px">
+    <h3 id="minusTitle">➖ Maal Apyo</h3>
+    <input id="minus_qty" type="number" placeholder="Ketlo Apyo? Qty">
+    <!-- AA FIELD FAKTA MINUS MA J CHE -->
+    <input id="minus_to" placeholder="👤 Kone Maal Apyo? - Ex: Ramesh">
+    <input id="minus_by" placeholder="👤 Kone Apyo? - Ex: Rehan">
+    <select id="minus_reason">
+      <option value="Vechyu">🛒 Vechyu</option>
+      <option value="Ghar Mate">🏠 Ghar Mate</option>
+      <option value="Bagai">⚠️ Bagai Gayu</option>
+      <option value="Biju">📝 Biju</option>
+    </select>
+    <button class="small-btn btn-red" onclick="confirmMinus()">✔️ Confirm</button>
+    <button class="small-btn" onclick="closeMinus()">✖ Cancel</button>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div id="historyModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center">
+  <div style="background:#fff;width:92%;max-width:450px;max-height:85vh;overflow:auto;border-radius:12px;padding:15px">
+    <h3 id="historyTitle">📦 History</h3>
+    <div id="historyList"></div>
+    <button class="orange" onclick="closeHistory()">✖ Bandh</button>
+  </div>
+</div>
   
   <div class="row">
     <input id="stock_qty" type="number" placeholder="Qty - Ex: 50" oninput="calcAmount()">
@@ -1867,26 +1905,72 @@ function addStock(){
   if(getStockEl("stock_suggest")) getStockEl("stock_suggest").style.display="none";
   saveStock(); showStock(); alert("✅ Stock Add Thai Gayu!");
 }
-
-function godownPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Godaun ma ketlo + karvo?")); if(!q||q<=0) return; x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
-function godownMinus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Godaun mathi ketlo - karvo? Godaun ma chhe: "+(x.gq||0))); if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; } x.gq-=q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
-function dukanPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Dukan ma ketlo + karvo?")); if(!q||q<=0) return; x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); x.amount=x.q*x.bp; saveStock(); showStock(); }
-function dukanMinus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Dukan mathi ketlo - karvo? Dukan ma chhe: "+(x.dq||0))); if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; } x.dq-=q; x.q=x.dq+x.gq; x.amount=x.q*x.bp; saveStock(); showStock(); }
-
-function transferToDukan(id){
-  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Godaun thi Dukan ma ketlo lavvo? Godaun ma chhe: "+(x.gq||0)+" "+(x.unit||"")));
-  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; }
-  x.gq-=q; x.dq=(x.dq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
-  saveStock(); showStock(); alert("✅ Godaun thi Dukan ma aavi gayu! Dukan Stock ma entry padi gai.");
+// HISTORY - DATE/TIME APOAAP, MODAL PAN JS J BANAVSE
+function addHistory(code, name, type, qty, loc, by, toWhom){
+  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
+  var now = new Date();
+  h.unshift({
+    code: code || '', name: name, type: type, qty: qty, loc: loc,
+    by: by || 'Khbar Nahi', toWhom: toWhom || '',
+    date: now.toLocaleDateString('en-IN', {day:'2-digit', month:'2-digit', year:'numeric'}),
+    time: now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'})
+  });
+  localStorage.setItem('stock_history', JSON.stringify(h));
 }
-function transferToGodaun(id){
+
+// HISTORY JOVA - HTML NATHI TO PAN CHALSE
+function openHistory(code){
+  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
+  var f = h.filter(function(x){ return String(x.code) === String(code); });
+  var txt = '📦 Code: ' + code + '\n\n';
+  if(f.length===0) txt += 'Koi history nathi';
+  else f.forEach(function(x){
+    txt += x.type + ' - ' + x.qty + ' | ' + x.loc + '\n';
+    if(x.toWhom) txt += 'Kone Maal Apyo: ' + x.toWhom + '\nKone Apyo: ' + x.by + '\n';
+    else txt += 'Kon Lavyo: ' + x.by + '\n';
+    txt += x.date + ' ' + x.time + '\n\n';
+  });
+  alert(txt);
+}
+
+function godownPlus(id){
   var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Dukan thi Godaun ma ketlo paacho? Dukan ma chhe: "+(x.dq||0)));
-  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; }
-  x.dq-=q; x.gq=(x.gq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
+  var q=parseFloat(prompt("Godaun ma ketlo + karvo?")); if(!q||q<=0) return;
+  var by = prompt("Kon Lavyo?") || 'Khbar Nahi';
+  x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp;
+  addHistory(x.id, x.name, '➕ PLUS', q, 'GODAUN', by, '');
   saveStock(); showStock();
 }
+function godownMinus(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Godaun mathi ketlo - karvo? Godaun ma chhe: "+(x.gq||0)));
+  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; }
+  var toWhom = prompt("👤 Kone Maal Apyo?"); if(!toWhom) return;
+  var by = prompt("👤 Kone Apyo?") || 'Khbar Nahi';
+  x.gq-=q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp;
+  addHistory(x.id, x.name, '➖ MINUS', q, 'GODAUN', by, toWhom);
+  saveStock(); showStock();
+}
+function dukanPlus(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Dukan ma ketlo + karvo?")); if(!q||q<=0) return;
+  var by = prompt("Kon Lavyo?") || 'Khbar Nahi';
+  x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); x.amount=x.q*x.bp;
+  addHistory(x.id, x.name, '➕ PLUS', q, 'DUKAN', by, '');
+  saveStock(); showStock();
+}
+function dukanMinus(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Dukan mathi ketlo - karvo? Dukan ma chhe: "+(x.dq||0)));
+  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; }
+  var toWhom = prompt("👤 Kone Maal Apyo?"); if(!toWhom) return;
+  var by = prompt("👤 Kone Apyo?") || 'Khbar Nahi';
+  x.dq-=q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
+  addHistory(x.id, x.name, '➖ MINUS', q, 'DUKAN', by, toWhom);
+  saveStock(); showStock();
+}
+
+
 
 function editStock(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } getStockEl("stock_name").value=x.n; getStockEl("stock_price").value=x.bp; getStockEl("stock_unit").value=x.unit||"Bori"; getStockEl("stock_min").value=x.min; getStockEl("stock_qty").value=""; editStockId=id; alert("Have edit kari ne Add dabavo. Qty change karvi hoy to + / - vapro."); }
 function deleteStock(id){ if(!confirm("Delete karvo?")) return; var newStock=[]; for(var i=0;i<stock.length;i++){ if(stock[i].id!=id) newStock.push(stock[i]); } stock=newStock; saveStock(); showStock(); }
