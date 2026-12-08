@@ -542,7 +542,9 @@ button:active{opacity:0.8}
 </div>
 
 <!-- HISTORY MODAL -->
-<div id="historyModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center">
+<div id="historyModal"
+<button class="small-btn btn-blue" onclick="openHistory('${x.id}')">📜 History</button>
+<b onclick="openHistory('${x.id}')" style="cursor:pointer">${x.name} 👆</b> style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center">
   <div style="background:#fff;width:92%;max-width:450px;max-height:85vh;overflow:auto;border-radius:12px;padding:15px">
     <h3 id="historyTitle">📦 History</h3>
     <div id="historyList"></div>
