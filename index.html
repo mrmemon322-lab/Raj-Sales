@@ -1936,43 +1936,77 @@ function showStock(){
 <b onclick="openHistory('${x.id}')" style="cursor:pointer">${x.name} 👆</b>
     </div>`;
   }
-  list.innerHTML = html || '<p>Stock khali che</p>';
+  html += `<div style="border-bottom:1px solid #eee;padding:6px">
+  <b>${y.type}</b> - ${y.qty} ${y.loc} <br>
+  <small>${y.date} ${y.time} | By: ${y.by}</small><br>
+  ${y.toWhom ? '<b style="color:#d32f2f">👉 Kone Apyu: '+y.toWhom+'</b>' : ''}
+</div>`;
+}
+
+function dukanMinus(id){
+  var q = parseFloat(prompt("Ketlo maal ochho karvo che?") || 0);
+  if(!q) return;
+  var toWhom = prompt("1) KONE Maal Apyu? (Customer nu naam)") || '';
+  var deliveredBy = prompt("2) KON Apva Gayo? (Tamara manas nu naam)") || '';
+  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
+  
+  for(var i=0;i<stock.length;i++){
+    if(stock[i].id == id){
+      stock[i].dq = (stock[i].dq||0) - q;
+      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
+      stock[i].amount = stock[i].q * stock[i].bp;
+      addHistory(stock[i].id, stock[i].n, 'DUKAN -', q, 'Dukan', by, toWhom, deliveredBy);
+    }
+  }
+  saveStock(); showStock(); alert("✅ Minus Thai Gayu!");
+}
+
+function godownMinus(id){
+  var q = parseFloat(prompt("Ketlo maal ochho karvo che?") || 0);
+  if(!q) return;
+  var toWhom = prompt("1) KONE Maal Apyu / Kya Mokalyo?") || '';
+  var deliveredBy = prompt("2) KON Apva Gayo?") || '';
+  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
+  
+  for(var i=0;i<stock.length;i++){
+    if(stock[i].id == id){
+      stock[i].gq = (stock[i].gq||0) - q;
+      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
+      stock[i].amount = stock[i].q * stock[i].bp;
+      addHistory(stock[i].id, stock[i].n, 'GODAUN -', q, 'Godaun', by, toWhom, deliveredBy);
+    }
+  }
+  saveStock(); showStock(); alert("✅ Minus Thai Gayu!");
+}
+
+// Plus ma pan Date/Time apoaap jase - bas addHistory call karo
+function dukanPlus(id){
+  var q = parseFloat(prompt("Ketlo maal vadharvo che?") || 0);
+  if(!q) return;
+  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
+  for(var i=0;i<stock.length;i++){
+    if(stock[i].id == id){
+      stock[i].dq = (stock[i].dq||0) + q;
+      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
+      stock[i].amount = stock[i].q * stock[i].bp;
+      addHistory(stock[i].id, stock[i].n, 'DUKAN +', q, 'Dukan', by, '', '');
+    }
+  }
+  saveStock(); showStock();
 }
 
 function godownPlus(id){
-  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Godaun ma ketlo + karvo?")); if(!q||q<=0) return;
-  var by = prompt("Kon Lavyo?") || 'Khbar Nahi';
-  x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp;
-  addHistory(x.id, x.name, '➕ PLUS', q, 'GODAUN', by, '');
-  saveStock(); showStock();
-}
-function godownMinus(id){
-  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Godaun mathi ketlo - karvo? Godaun ma chhe: "+(x.gq||0)));
-  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; }
-  var toWhom = prompt("👤 Kone Maal Apyo?"); if(!toWhom) return;
-  var by = prompt("👤 Kone Apyo?") || 'Khbar Nahi';
-  x.gq-=q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp;
-  addHistory(x.id, x.name, '➖ MINUS', q, 'GODAUN', by, toWhom);
-  saveStock(); showStock();
-}
-function dukanPlus(id){
-  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Dukan ma ketlo + karvo?")); if(!q||q<=0) return;
-  var by = prompt("Kon Lavyo?") || 'Khbar Nahi';
-  x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); x.amount=x.q*x.bp;
-  addHistory(x.id, x.name, '➕ PLUS', q, 'DUKAN', by, '');
-  saveStock(); showStock();
-}
-function dukanMinus(id){
-  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
-  var q=parseFloat(prompt("Dukan mathi ketlo - karvo? Dukan ma chhe: "+(x.dq||0)));
-  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; }
-  var toWhom = prompt("👤 Kone Maal Apyo?"); if(!toWhom) return;
-  var by = prompt("👤 Kone Apyo?") || 'Khbar Nahi';
-  x.dq-=q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
-  addHistory(x.id, x.name, '➖ MINUS', q, 'DUKAN', by, toWhom);
+  var q = parseFloat(prompt("Ketlo maal vadharvo che?") || 0);
+  if(!q) return;
+  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
+  for(var i=0;i<stock.length;i++){
+    if(stock[i].id == id){
+      stock[i].gq = (stock[i].gq||0) + q;
+      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
+      stock[i].amount = stock[i].q * stock[i].bp;
+      addHistory(stock[i].id, stock[i].n, 'GODAUN +', q, 'Godaun', by, '', '');
+    }
+  }
   saveStock(); showStock();
 }
 
@@ -2001,7 +2035,26 @@ function showStock(){
   if(getStockEl('dStock')) getStockEl('dStock').innerText=stockCount;
   if(getStockEl('dukanTotalQty')) getStockEl('dukanTotalQty').innerText=dQty;
   if(getStockEl('godaunTotalQty')) getStockEl('godaunTotalQty').innerText=gQty;
-}// ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
+}function addHistory(code, name, type, qty, loc, by, toWhom, deliveredBy){
+  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
+  var now = new Date();
+  h.unshift({
+    code: code || '', 
+    name: name, 
+    type: type, 
+    qty: qty, 
+    loc: loc,
+    by: by || 'Khbar Nahi', 
+    toWhom: toWhom || '',
+    deliveredBy: deliveredBy || '',
+    // Date Time Apoaap
+    date: now.toLocaleDateString('en-IN', {day:'2-digit', month:'2-digit', year:'numeric'}),
+    time: now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'})
+  });
+  localStorage.setItem('stock_history', JSON.stringify(h));
+}
+
+// ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
 function addUdhaar(){
   var name = document.getElementById('u_name').value.trim();
   var item = document.getElementById('u_item').value.trim();
