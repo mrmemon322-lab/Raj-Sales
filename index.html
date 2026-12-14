@@ -136,10 +136,10 @@ button:active{opacity:0.85;transform:scale(0.98)}
 </head>
 <body>
   <!-- // suggetion mate -->
-  <div id="googleSuggestBox" style="display:none; position:fixed; z-index:99999; background:white; border:1px solid #ccc; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); max-height:180px; overflow-y:auto; min-width:220px;"></div>
+  <div id="googleSuggestBox" style="display:none; position:fixed; z-index:99999; background:black; border:1px solid #ccc; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); max-height:180px; overflow-y:auto; min-width:220px;"></div>
  <!-- ✅ SACHU BUTTON - AA J MUKO -->
 <!-- ✅ SACHU - type="button" Jaruri Che! Nahi To Form Reload Thase! -->
-<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:10%;font-weight:bold;cursor:pointer">🚪 Logout</button>
+<button type="button" id="logoutBtn" onclick="doLogout()" style="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;width:30%;font-weight:bold;cursor:pointer">🚪 Logout</button>
 <!-- ========== DASHBOARD ========== -->
 <div class="dashboard">
 <div class="card green"><small>Today Income</small><b id="dInc">Rs.0</b></div>
@@ -374,37 +374,37 @@ button:active{opacity:0.85;transform:scale(0.98)}
     <button type="button" id="restoreBtn" class="btn-gray">📂 Restore</button>
     <input type="file" id="restoreFile" accept=".json" class="hidden">
   </div>
-  <div class="flex3" style="display:flex;gap:10px;margin:12px 0">
-    <div class="card yellow" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#2A220F,#1A1505);border:1.5px solid #854D0E;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
-      <small style="font-size:10.5px;font-weight:800;color:#FDE68A;line-height:1.3;display:block">⏮️ GAI KAL NO BAKI</small>
-      <b id="yesterday_total" style="font-size:17px;font-weight:900;color:#FBBF24;display:block;margin:6px 0">Rs.0</b>
-      <small style="font-size:11px;color:#94A3B8;display:block">Carry Forward</small>
-    </div>
-    <div class="card green" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F2A1D,#0A1F14);border:1.5px solid #14532D;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
-      <small style="font-size:10.5px;font-weight:800;color:#A7F3D0;line-height:1.3;display:block">📅 AAJ NO TOTAL</small>
-      <b id="today_total" style="font-size:17px;font-weight:900;color:#4ADE80;display:block;margin:6px 0">Rs.0</b>
-      <small id="today_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
-    </div>
-    <div class="card blue" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F1E3A,#0A1528);border:1.5px solid #1E40AF;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
-      <small style="font-size:10.5px;font-weight:800;color:#BFDBFE;line-height:1.3;display:block">📆 AAKHA MAHINA NO</small>
-      <b id="month_total" style="font-size:17px;font-weight:900;color:#60A5FA;display:block;margin:6px 0">Rs.0</b>
-      <small id="month_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
-    </div>
+<div class="flex3" style="display:flex;gap:10px;margin:12px 0">
+  <div class="card yellow" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#2A220F,#1A1505);border:1.5px solid #854D0E;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+    <small style="font-size:10.5px;font-weight:800;color:#FDE68A;line-height:1.3;display:block">⏮️ GAI KAL NO BAKI</small>
+    <b id="yesterday_total" style="font-size:17px;font-weight:900;color:#FBBF24;display:block;margin:6px 0">Rs.0</b>
+    <small style="font-size:11px;color:#94A3B8;display:block">Carry Forward</small>
   </div>
-  
-  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">🏷️ Category Wise - Aa Mahina</h3>
-  <div id="catWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
-  
-  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">💳 Payment Wise - Aa Mahina</h3>
-  <div id="payWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
-  
-  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">📊 Day By Day Hisab (Carry Forward)</h3>
-  <div id="daywise_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
-  
-  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px;line-height:1.4">📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
-  <div id="avak_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
-  
+  <div class="card green" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F2A1D,#0A1F14);border:1.5px solid #14532D;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+    <small style="font-size:10.5px;font-weight:800;color:#A7F3D0;line-height:1.3;display:block">📅 AAJ NO TOTAL</small>
+    <b id="today_total" style="font-size:17px;font-weight:900;color:#4ADE80;display:block;margin:6px 0">Rs.0</b>
+    <small id="today_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
   </div>
+  <div class="card blue" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F1E3A,#0A1528);border:1.5px solid #1E40AF;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+    <small style="font-size:10.5px;font-weight:800;color:#BFDBFE;line-height:1.3;display:block">📆 AAKHA MAHINA NO</small>
+    <b id="month_total" style="font-size:17px;font-weight:900;color:#60A5FA;display:block;margin:6px 0">Rs.0</b>
+    <small id="month_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
+  </div>
+</div>
+
+<h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">🏷️ Category Wise - Aa Mahina</h3>
+<div id="catWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+
+<h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">💳 Payment Wise - Aa Mahina</h3>
+<div id="payWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+
+<h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">📊 Day By Day Hisab (Carry Forward)</h3>
+<div id="daywise_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+
+<h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px;line-height:1.4">📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
+<div id="avak_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+
+</div>
   <!-- COPY-1 START
 <hr>
 <h2>💳 Udhaar / Khata</h2>
@@ -449,7 +449,7 @@ button:active{opacity:0.85;transform:scale(0.98)}
 
 <div style="position:relative;">
   <input id="staffSearch" type="text" placeholder="Staff Nu Naam Lakho - Jevu Ke Su... - Niche Naam Avse" oninput="staffSearchSuggest()" onfocus="staffSearchSuggest()" autocomplete="off">
-  <div id="staffSuggestBox" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:8px; z-index:99; max-height:180px; overflow:auto; box-shadow:0 4px 16px rgba(0,0,0,0.15);"></div>
+  <div id="staffSuggestBox" style="display:none; position:absolute; top:100%; left:0; right:0; background:black; border:1px solid black; border-radius:8px; z-index:99; max-height:180px; overflow:auto; box-shadow:0 4px 16px rgba(0,0,0,0.15);"></div>
 </div>
 
 <button type="button" id="staffSearchBtn" onclick="showStaffHistory(document.getElementById('staffSearch').value)" style="background:#7c3aed;">👤 Full History Juo</button>    <!-- 👇 AA BUTTON HTML MA MUKO - HAMESHA DEKHASE -->
@@ -2834,11 +2834,12 @@ function showStaffHistory(name){
   upad.forEach(function(x){ if(x.name_l===nl){ if(x.type==='upad') totalUpad+=Number(x.amt); else totalPaid+=Number(x.amt); } });
   var baki = s.salary - cut - totalUpad - totalPaid;
   var last10 = myAtt.slice(-10).reverse();
-  var h = '<div style="background:#fff; padding:12px; border-radius:12px; border:1px solid #ddd;"><b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
-  +'<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
-  +'<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
-  +'<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b><br>'
-  +'<small><b>Chelli 10 Hajri:</b><br>'+(last10.length? last10.map(function(x){ return x.date+' '+x.time+' - '+x.status; }).join('<br>') : 'Koi Hajri Nathi')+'</small></div>';
+  var h = '<div style="background:linear-gradient(180deg,#1C233F,#151A2E); padding:15px; border-radius:20px; border:1.5px solid #2E365A; box-shadow:0 6px 18px rgba(0,0,0,0.40); margin-bottom:10px;">'
+  +'<b style="color:#fff;font-size:15.5px;">👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
+  +'<small style="color:#CBD5E1;line-height:1.6;display:block;margin-top:6px;">✅ Present: <b style="color:#4ADE80">'+present+'</b> | ❌ Absent: <b style="color:#F87171">'+absent+'</b> | 🏖️ Raja: <b style="color:#FBBF24">'+raja+'</b> | 🌓 Half: <b style="color:#C4B5FD">'+half+'</b></small><br>'
+  +'<small style="color:#94A3B8;line-height:1.6;display:block;">1 Divas: <b style="color:#fff">Rs.'+Math.round(perDay)+'</b> | Hajri Kat: <b style="color:#F87171">Rs.'+Math.round(cut)+'</b> | Upad: <b style="color:#FBBF24">Rs.'+totalUpad+'</b> | Pagar Aapyo: <b style="color:#4ADE80">Rs.'+totalPaid+'</b></small><br>'
+  +'<div style="margin-top:9px;padding:10px 12px;border-radius:13px;background:'+(baki>0?'#2A1718':'#12291D')+';border:1px solid '+(baki>0?'#7F1D1D':'#14532D')+';"><b style="color:'+(baki>0?'#F87171':'#4ADE80')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b></div><br>'
+  +'<small style="color:#CBD5E1;line-height:1.6;display:block;"><b style="color:#fff">Chelli 10 Hajri:</b><br><span style="color:#94A3B8">'+(last10.length? last10.map(function(x){ return x.date+' '+x.time+' - '+x.status; }).join('<br>') : 'Koi Hajri Nathi')+'</span></small></div>';
   box.innerHTML = h;
 }
 function showStaff(){ showPagar(); }
