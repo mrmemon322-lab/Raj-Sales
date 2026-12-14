@@ -22,98 +22,117 @@ input{ font-size: 17px !important; } /* Zoom Nahi Thay */
 <title>MY SHOP PRO - 5000 Line Full App</title>
 <style>
 /* ========== 1. DESIGN START ========== */
+
+/* ========== 1. DESIGN START - LATEST DARK ========== */
 *{box-sizing:border-box;margin:0;padding:0}
-.tabs{display:flex;gap:6px;background:#f1f5f9;padding:5px;border-radius:12px;margin-bottom:12px}
-.tabs button{flex:1;padding:11px;border:none;border-radius:9px;font-weight:700;cursor:pointer;background:transparent;color:#64748b}
-.tabs button.active{background:#2563eb;color:#fff}
-.passBox{display:flex;gap:6px}
+:root{
+  --primary:#8B5CF6;
+  --primary2:#3B82F6;
+  --bg:#0B0F1E;
+  --card:#151A2E;
+  --card2:#1C233F;
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+  --green:#22C55E;
+  --red:#F87171;
+  --orange:#FB923C;
+  --gold:#F59E0B;
+}
+body{background:#0B0F1E;font-family:'Segoe UI',Arial,sans-serif;padding:12px;color:var(--text)}
+h1{color:#fff;text-align:center;font-size:30px;font-weight:900;margin:12px 0;letter-spacing:-0.5px}
+h1 span{color:var(--primary)}
+h2{font-size:20px;margin-bottom:12px;font-weight:800;color:#fff}
+h3{font-size:17px;margin:8px 0;font-weight:800;color:#fff}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:14px;font-size:14px}
+
+.topbar{background:linear-gradient(135deg,#6D28D9,#2563EB,#06B6D4);color:white;padding:16px 18px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;box-shadow:0 10px 30px rgba(109,40,217,0.45);border:1px solid #ffffff22}
+.topbar b{font-size:19px;font-weight:900}
+.topbar span{font-size:12px;background:#ffffff22;padding:7px 12px;border-radius:20px;font-weight:700;backdrop-filter:blur(5px);border:1px solid #ffffff33}
+
+.dashboard{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.card{background:var(--card);padding:16px;border-radius:20px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.4);border:1px solid #232A4D}
+.card small{color:var(--muted);font-size:12px;font-weight:600}
+.card b{font-size:22px;display:block;margin-top:5px;font-weight:900;color:#fff}
+.card.green b{color:#4ADE80}.card.red b{color:#F87171}.card.blue b{color:#60A5FA}.card.orange b{color:#FBBF24}
+.card.green{background:#12291D} .card.red{background:#2A1718}
+.card.yellow{background:#2A220F} .card.blue{background:#12203A}
+
+.box{background:var(--card);padding:20px;border-radius:22px;margin:14px 0;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,0.35);border:1px solid #232A4D}
+input,select,textarea{width:100%;padding:13px 14px;margin:7px 0;border:1.5px solid #2E365A;border-radius:13px;font-size:15.5px;background:#0F1428;color:#fff;outline:none}
+input::placeholder,textarea::placeholder{color:#64748B}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);background:#141A33;box-shadow:0 0 0 3px #6D28D933}
+button{width:100%;padding:14px;background:linear-gradient(135deg,#22C55E,#059669);color:white;border:none;border-radius:13px;font-size:16.5px;font-weight:800;margin-top:7px;cursor:pointer;box-shadow:0 6px 16px rgba(34,197,94,0.30)}
+button:active{opacity:0.85;transform:scale(0.98)}
+
+.tabs{display:flex;gap:7px;background:#151A2E;padding:6px;border-radius:16px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,0.3);overflow:auto;border:1px solid #232A4D}
+.tabs button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:transparent;color:var(--muted);white-space:nowrap;font-size:14px;box-shadow:none;margin:0}
+.tabs button.active{background:linear-gradient(135deg,#8B5CF6,#2563EB);color:#fff;box-shadow:0 5px 14px rgba(139,92,246,0.45)}
+
+.passBox{display:flex;gap:7px}
 .passBox input{flex:1}
-.eye{width:52px;padding:11px 0;text-align:center;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;cursor:pointer}
-.btn{width:100%;padding:14px;border:none;border-radius:11px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;margin-top:8px}
+.eye{width:54px;padding:12px 0;text-align:center;background:#1C233F;border:1.5px solid #2E365A;border-radius:13px;cursor:pointer;font-size:16px;color:#fff}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:16px;color:#fff;cursor:pointer;margin-top:9px}
 .btn:active{transform:scale(.98)}
-.green{background:#16a34a}.blue{background:#2563eb}.orange{background:#f59e0b}
-.msg{text-align:center;font-weight:700;min-height:22px;margin:8px 0;font-size:14px}
-.small{font-size:13px;color:#64748b;text-align:center}
-.small b{color:#2563eb;cursor:pointer}
+.green{background:linear-gradient(135deg,#22C55E,#16A34A)}.blue{background:linear-gradient(135deg,#3B82F6,#2563EB)}.orange{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#111 !important}
+.msg{text-align:center;font-weight:800;min-height:22px;margin:9px 0;font-size:14px;color:#fff}
+.small{font-size:13px;color:var(--muted);text-align:center}
+.small b{color:#A78BFA;cursor:pointer}
+
 .hide{display:none !important}
-.bar{height:6px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:4px 0}
-.bar div{height:100%;width:0%;transition:.3s}
-.row{font-size:13px;display:flex;justify-content:space-between;align-items:center;margin:6px 0}
-body{background:#eef2f7;font-family:Arial, sans-serif;padding:10px;color:#222}
-h1{color:#1a5c2a;text-align:center;font-size:28px;margin:10px 0}
-h2{font-size:19px;margin-bottom:10px}
-h3{font-size:16px;margin:8px 0}
-.subtitle{text-align:center;color:#555;margin-bottom:12px}
-.topbar{background:#1a5c2a;color:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.topbar b{font-size:18px}
-.topbar span{font-size:13px;background:#ffffff22;padding:6px 10px;border-radius:20px}
-.dashboard{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:white;padding:14px;border-radius:14px;text-align:center;box-shadow:0 2px 8px #00000011}
-.card small{color:#777}
-.card b{font-size:20px;display:block;margin-top:4px}
-.card.green b{color:green}.card.red b{color:red}.card.blue b{color:#2980b9}.card.orange b{color:#e67e22}
-.box{background:white;padding:18px;border-radius:14px;margin:12px 0;text-align:left;box-shadow:0 2px 8px #00000011}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
-button{width:100%;padding:13px;background:green;color:white;border:none;border-radius:9px;font-size:17px;font-weight:bold;margin-top:6px;cursor:pointer}
-button:active{opacity:0.8}
-.red{background:#e74c3c}.blue{background:#2980b9}.orange{background:#e67e22}.purple{background:#8e44ad}.teal{background:#009688}.wgreen{background:#25D366}.black{background:#222}.grey{background:#777}
-.row{display:flex;gap:8px}.row button{flex:1}
-.item{background:#f9f9f9;padding:11px;border-radius:9px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item small{color:#777;display:block}
-.total{font-size:19px;font-weight:bold;color:green;text-align:center;margin:8px 0}
-.bar{height:24px;border-radius:7px;margin:6px 0;color:white;padding:4px 8px;font-size:13px;font-weight:bold}
-.bill{border:2px dashed #000;padding:14px;background:#fffbe6;border-radius:10px}
-.badge{background:#ffeb3b;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.low{color:red;font-weight:bold}
-.searchbar{position:sticky;top:0;z-index:5;background:#eef2f7;padding:6px 0}
+.bar{height:7px;background:#232A4D;border-radius:10px;overflow:hidden;margin:5px 0}
+.bar div{height:100%;width:0%;transition:.3s;background:linear-gradient(90deg,#8B5CF6,#3B82F6)}
+.row{font-size:13.5px;display:flex;justify-content:space-between;align-items:center;margin:7px 0;gap:8px;color:#E2E8F0}
+.red{background:linear-gradient(135deg,#EF4444,#DC2626)}.purple{background:linear-gradient(135deg,#A855F7,#7C3AED)}.teal{background:linear-gradient(135deg,#14B8A6,#0D9488)}.wgreen{background:linear-gradient(135deg,#25D366,#16A34A)}.black{background:#0F172A}.grey{background:#475569}
+.row button{flex:1}
+.item{background:#1C233F;padding:12px;border-radius:14px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #232A4D;color:#fff}
+.item small{color:#94A3B8;display:block}
+.total{font-size:20px;font-weight:900;color:#4ADE80;text-align:center;margin:10px 0}
+.bill{border:2px dashed #8B5CF6;padding:15px;background:#1E1B33;border-radius:14px;color:#fff}
+.badge{background:#F59E0B;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;color:#111}
+.low{color:#F87171;font-weight:900}
+.searchbar{position:sticky;top:0;z-index:5;background:#0B0F1E;padding:7px 0}
 .hidden{display:none}
-.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0}
-.tabs button{white-space:nowrap;padding:10px 14px;font-size:14px;background:#ddd;color:#222}
-.tabs button.active{background:#1a5c2a;color:white}
-.footer{text-align:center;color:#999;font-size:12px;padding:16px}
+.footer{text-align:center;color:#64748B;font-size:12px;padding:18px}
 @media(max-width:600px){.dashboard{grid-template-columns:1fr 1fr}}
-.row{display:flex;gap:8px}
 .flex1{flex:1} .flex2{flex:2}
-.flex3{display:flex;gap:8px;margin:10px 0}
-.card{flex:1;padding:12px;border-radius:12px;text-align:center}
-.card.green{background:#dcfce7} .card.red{background:#fee2e2}
-.card.yellow{background:#fef3c7} .card.blue{background:#dbeafe}
-.btn-green{background:#059669} .btn-blue{background:#2563eb}
+.flex3{display:flex;gap:9px;margin:11px 0}
+.btn-green{background:linear-gradient(135deg,#10B981,#059669)} .btn-blue{background:linear-gradient(135deg,#3B82F6,#2563EB)}
+
 /* Rehan - Latest Entry + Remove Button Style */
 .entry-card{
-  display:flex; justify-content:space-between; align-items:center; gap:10px;
-  background:#ffffff; border:1px solid #e5e7eb; border-radius:16px;
-  padding:12px; margin:8px 0;
-  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  display:flex; justify-content:space-between; align-items:center; gap:11px;
+  background:#1C233F; border:1px solid #2E365A; border-radius:20px;
+  padding:14px; margin:9px 0;
+  box-shadow:0 4px 14px rgba(0,0,0,0.35);
 }
 .entry-left{ flex:1; min-width:0; }
-.entry-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:16px; }
-.badge{ font-size:11px; font-weight:bold; padding:3px 8px; border-radius:20px; }
-.entry-cat{ font-size:12px; color:#6b7280; margin-top:4px; }
-.entry-note{ font-size:13px; color:#374151; margin-top:2px; word-break:break-word; }
-.entry-actions{ display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+.entry-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:16.5px; font-weight:700; color:#fff; }
+.badge{ font-size:11px; font-weight:800; padding:4px 10px; border-radius:20px; }
+.entry-cat{ font-size:12.5px; color:#94A3B8; margin-top:4px; }
+.entry-note{ font-size:13.5px; color:#CBD5E1; margin-top:2px; word-break:break-word; }
+.entry-actions{ display:flex; flex-direction:column; gap:7px; flex-shrink:0; }
 .edit-btn{
-  background:#eef2ff !important; color:#1e40af !important;
-  border:1px solid #c7d2fe !important; padding:7px 12px !important;
-  border-radius:10px !important; font-size:13px !important; font-weight:bold !important;
+  background:#1E3A8A !important; color:#BFDBFE !important;
+  border:1px solid #3B82F6 !important; padding:8px 13px !important;
+  border-radius:11px !important; font-size:13px !important; font-weight:800 !important;
+  box-shadow:none !important;
 }
 .remove-btn{
-  background:linear-gradient(135deg,#ef4444,#dc2626) !important;
+  background:linear-gradient(135deg,#F87171,#DC2626) !important;
   color:#fff !important; border:none !important;
-  padding:8px 14px !important; border-radius:10px !important;
-  font-size:13px !important; font-weight:bold !important;
-  box-shadow:0 3px 8px rgba(220,38,38,0.35) !important;
+  padding:9px 15px !important; border-radius:11px !important;
+  font-size:13px !important; font-weight:800 !important;
+  box-shadow:0 4px 12px rgba(220,38,38,0.45) !important;
   cursor:pointer !important; pointer-events:auto !important;
   position:relative !important; z-index:999 !important;
 }
 .remove-btn:active{ transform:scale(0.95); }
-.empty{ text-align:center; color:#9ca3af; padding:12px; }
-.small-btn{padding:4px 8px !important;font-size:12px !important;border-radius:6px !important;margin:2px !important;width:auto !important;display:inline-block}
-.btn-red{background:#e53935;color:#fff}.btn-blue{background:#1e88e5;color:#fff}.btn-green{background:#43a047;color:#fff}.btn-orange{background:#fb8c00;color:#fff}
+.empty{ text-align:center; color:#64748B; padding:14px; }
+.small-btn{padding:5px 9px !important;font-size:12px !important;border-radius:8px !important;margin:2px !important;width:auto !important;display:inline-block}
+.btn-red{background:linear-gradient(135deg,#EF4444,#DC2626);color:#fff}.btn-blue{background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff}.btn-green{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff}.btn-orange{background:linear-gradient(135deg,#FB923C,#F59E0B);color:#fff}
 
 /* ========== DESIGN END ========== */
 </style>
-
 </head>
 <body>
   <!-- // suggetion mate -->
@@ -231,16 +250,30 @@ button:active{opacity:0.8}
   
   <div id="tabHisab" class="box hidden">
   <h2>💰 2. Daily Income / Expense - Avak Javak</h2>
-
-  <div class="flex3">
-    <div class="card green"><small>🟢 AAJ NI AVAK</small><br><b id="todayAvakTop">Rs.0</b></div>
-    <div class="card red"><small>🔴 AAJ NI JAVAK</small><br><b id="todayJavakTop">Rs.0</b></div>
-    <div class="card yellow"><small>💰 AAJ NO BAKI</small><br><b id="todayBakiTop">Rs.0</b></div>
+  <div class="flex3" style="display:flex;gap:10px;margin:10px 0">
+    <div class="card green" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#0F2A1D,#12291D);border:1px solid #14532D;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#A7F3D0;line-height:1.3;display:block">🟢 AAJ NI AVAK</small>
+      <b id="todayAvakTop" style="font-size:17px;font-weight:900;color:#4ADE80;display:block;margin-top:5px">Rs.0</b>
+    </div>
+    <div class="card red" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#2A1414,#2A1718);border:1px solid #7F1D1D;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#FECACA;line-height:1.3;display:block">🔴 AAJ NI JAVAK</small>
+      <b id="todayJavakTop" style="font-size:17px;font-weight:900;color:#F87171;display:block;margin-top:5px">Rs.0</b>
+    </div>
+    <div class="card yellow" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#2A220F,#29210F);border:1px solid #854D0E;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#FDE68A;line-height:1.3;display:block">💰 AAJ NO BAKI</small>
+      <b id="todayBakiTop" style="font-size:17px;font-weight:900;color:#FBBF24;display:block;margin-top:5px">Rs.0</b>
+    </div>
   </div>
-
-  <div class="flex3">
-    <div class="card blue"><small>📅 AA ATHVADIYA NO BAKI</small><br><b id="weekTotal">Rs.0</b></div>
-    <div class="card purple"><small>📆 AA MAHINA NO BAKI</small><br><b id="monthTotalTop">Rs.0</b></div>
+  
+  <div class="flex3" style="display:flex;gap:10px;margin:10px 0">
+    <div class="card blue" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#0F1E3A,#12203A);border:1px solid #1E40AF;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#BFDBFE;line-height:1.3;display:block">📅 AA ATHVADIYA NO BAKI</small>
+      <b id="weekTotal" style="font-size:17px;font-weight:900;color:#60A5FA;display:block;margin-top:5px">Rs.0</b>
+    </div>
+    <div class="card purple" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#241741,#21173A);border:1px solid #6D28D9;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#DDD6FE;line-height:1.3;display:block">📆 AA MAHINA NO BAKI</small>
+      <b id="monthTotalTop" style="font-size:17px;font-weight:900;color:#C4B5FD;display:block;margin-top:5px">Rs.0</b>
+    </div>
   </div>
 
   <div class="row">
@@ -341,27 +374,37 @@ button:active{opacity:0.8}
     <button type="button" id="restoreBtn" class="btn-gray">📂 Restore</button>
     <input type="file" id="restoreFile" accept=".json" class="hidden">
   </div>
-
-  <div class="flex3">
-    <div class="card yellow"><small>⏮️ GAI KAL NO BAKI</small><br><b id="yesterday_total">Rs.0</b><br><small>Carry Forward</small></div>
-    <div class="card green"><small>📅 AAJ NO TOTAL</small><br><b id="today_total">Rs.0</b><br><small id="today_detail"></small></div>
-    <div class="card blue"><small>📆 AAKHA MAHINA NO</small><br><b id="month_total">Rs.0</b><br><small id="month_detail"></small></div>
+  <div class="flex3" style="display:flex;gap:10px;margin:12px 0">
+    <div class="card yellow" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#2A220F,#1A1505);border:1.5px solid #854D0E;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+      <small style="font-size:10.5px;font-weight:800;color:#FDE68A;line-height:1.3;display:block">⏮️ GAI KAL NO BAKI</small>
+      <b id="yesterday_total" style="font-size:17px;font-weight:900;color:#FBBF24;display:block;margin:6px 0">Rs.0</b>
+      <small style="font-size:11px;color:#94A3B8;display:block">Carry Forward</small>
+    </div>
+    <div class="card green" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F2A1D,#0A1F14);border:1.5px solid #14532D;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+      <small style="font-size:10.5px;font-weight:800;color:#A7F3D0;line-height:1.3;display:block">📅 AAJ NO TOTAL</small>
+      <b id="today_total" style="font-size:17px;font-weight:900;color:#4ADE80;display:block;margin:6px 0">Rs.0</b>
+      <small id="today_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
+    </div>
+    <div class="card blue" style="flex:1;padding:15px 6px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#0F1E3A,#0A1528);border:1.5px solid #1E40AF;box-shadow:0 6px 16px rgba(0,0,0,0.40)">
+      <small style="font-size:10.5px;font-weight:800;color:#BFDBFE;line-height:1.3;display:block">📆 AAKHA MAHINA NO</small>
+      <b id="month_total" style="font-size:17px;font-weight:900;color:#60A5FA;display:block;margin:6px 0">Rs.0</b>
+      <small id="month_detail" style="font-size:11px;color:#94A3B8;display:block"></small>
+    </div>
   </div>
-
-  <h3>🏷️ Category Wise - Aa Mahina</h3>
-  <div id="catWise"></div>
-
-  <h3>💳 Payment Wise - Aa Mahina</h3>
-  <div id="payWise"></div>
-
-  <h3>📊 Day By Day Hisab (Carry Forward)</h3>
-  <div id="daywise_list"></div>
-
-  <h3>📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
-  <div id="avak_list"></div>
-
   
-</div>
+  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">🏷️ Category Wise - Aa Mahina</h3>
+  <div id="catWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+  
+  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">💳 Payment Wise - Aa Mahina</h3>
+  <div id="payWise" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+  
+  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px">📊 Day By Day Hisab (Carry Forward)</h3>
+  <div id="daywise_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+  
+  <h3 style="color:#fff;font-size:16.5px;font-weight:900;margin:16px 0 10px 0;display:flex;align-items:center;gap:7px;line-height:1.4">📋 Aa Divas ni Entry - Avak / Javak Delete Karva Mate 🗑️ Dabavo</h3>
+  <div id="avak_list" style="background:#1C233F;border:1px solid #232A4D;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,0.30)"></div>
+  
+  </div>
   <!-- COPY-1 START
 <hr>
 <h2>💳 Udhaar / Khata</h2>
@@ -430,6 +473,7 @@ button:active{opacity:0.8}
         <option value="2027-02">Feb 2027</option>
         </select>
         </div>
+        <div id="staff_history" style="background:#fff; padding:12px; margin:15px; border:1px solid #ddd; border-radius:12px;"></div>
     <!-- 2. DARROJ HAJRI -->
     <h3 style="margin-top:15px">✅ Darroj ni Hajri - Aaj ni</h3>
     <input id="att_staff" placeholder="Staff Naam - Ex: Suresh">
@@ -451,7 +495,7 @@ button:active{opacity:0.8}
     <input id="upad_date" type="date">
     <input id="upad_time" type="time">
     <button onclick="addUpad()" style="background:#e67e22">Upad Aapyo - Pagar mathi Katase</button>
-    
+ 
     <!-- 4. PAGAR AAPYO -->
     <h3 style="margin-top:15px">💸 Pagar Aapyo - Final</h3>
     <input id="pay_name" placeholder="Staff nu Naam - Ex: Suresh">
@@ -459,7 +503,8 @@ button:active{opacity:0.8}
     <input id="pay_date" type="date">
     <input id="pay_time" type="time">
     <button onclick="addPagarPaid()" style="background:#2563eb">Pagar Aapyo</button>
-
+    <input id="upad_name" oninput="showStaffHistory(this.value)" ...>
+    <input id="pay_name" oninput="showStaffHistory(this.value)" ...>
   
     <!-- 👇 NAVU BOX - NAAM LAKHI NE ACTION KARO -->
 <!-- 👇 NAVU BOX - GOOGLE JEVU SUGGESTION -->
@@ -487,16 +532,13 @@ button:active{opacity:0.8}
     <p style="font-size:13px;color:#555">Formula: Monthly / 30 = 1 Divas no Pagar. Absent/Raja = 1 Divas Kat, Half = 0.5 Divas Kat, Upad = Pagar mathi Kat.</p>
     </div>
     <!-- ========== STOCK TAB ========== -->
+    <!-- HISTORY BUTTON -->
+
 <!-- ========== STOCK TAB ========== -->
 
   <div id="tabStock" class="box hidden">
   <h2>📦 5. Stock - Dukan & Godaun</h2>
-  <!-- GOOGLE JEVU SUGGESTION -->
- 
- <div style="position:relative">
-  <input id="stock_name" placeholder="Product Name - Ex: Rice" oninput="showStockSuggest()" autocomplete="off">
-  <div id="stock_suggest" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;z-index:99;display:none;max-height:150px;overflow:auto"></div> 
-
+  
   <div class="row">
   <input id="stock_search" placeholder="🔍 Search Product..." oninput="showStock()">
   <select id="stock_filter" onchange="showStock()">
@@ -506,52 +548,32 @@ button:active{opacity:0.8}
   <option value="low">⚠️ Low Stock</option>
   </select>
   </div>
-  
-  <div class="flex3">
-  <div class="card blue"><small>🏪 DUKAN</small><br><b id="dukanTotalQty">0</b></div>
-  <div class="card yellow"><small>🏭 GODAUN</small><br><b id="godaunTotalQty">0</b></div>
-  <div class="card green"><small>📦 TOTAL</small><br><b id="dStock">0</b></div>
+  <div class="flex3" style="display:flex;gap:10px;margin:10px 0">
+    <div class="card blue" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#0F1E3A,#12203A);border:1px solid #1E40AF;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#BFDBFE;line-height:1.3;display:block">🏪 DUKAN</small>
+      <b id="dukanTotalQty" style="font-size:17px;font-weight:900;color:#60A5FA;display:block;margin-top:5px">0</b>
+    </div>
+    <div class="card yellow" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#2A220F,#29210F);border:1px solid #854D0E;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#FDE68A;line-height:1.3;display:block">🏭 GODAUN</small>
+      <b id="godaunTotalQty" style="font-size:17px;font-weight:900;color:#FBBF24;display:block;margin-top:5px">0</b>
+    </div>
+    <div class="card green" style="flex:1;padding:15px 6px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#0F2A1D,#12291D);border:1px solid #14532D;box-shadow:0 4px 14px rgba(0,0,0,0.35)">
+      <small style="font-size:10.5px;font-weight:800;color:#A7F3D0;line-height:1.3;display:block">📦 TOTAL</small>
+      <b id="dStock" style="font-size:17px;font-weight:900;color:#4ADE80;display:block;margin-top:5px">0</b>
+    </div>
   </div>
+  <!-- GOOGLE JEVU SUGGESTION -->
+  <div style="position:relative">
+  <input id="stock_name" placeholder="Product Name - Ex: Rice" oninput="showStockSuggest()" autocomplete="off">
+  <div id="stock_suggest" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;z-index:99;display:none;max-height:150px;overflow:auto"></div>
   </div>
-
-// navo code 
-<!-- STOCK ADD - CODE SATHE -->
-<div class="row">
-  <input id="stock_code" placeholder="Stock Code - Ex: R101 / ST-01">
-  <input id="stock_name" placeholder="Product Name - Ex: Rice">
-<b onclick="openHistory('${x.id}')" style="cursor:pointer">${x.name} 👆</b>
-</div>
-
-<!-- MINUS MODAL - FAKTA MINUS MATE -->
-<div id="minusModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center">
-  <div style="background:#fff;width:92%;max-width:400px;border-radius:12px;padding:15px">
-    <h3 id="minusTitle">➖ Maal Apyo</h3>
-    <input id="minus_qty" type="number" placeholder="Ketlo Apyo? Qty">
-    <!-- AA FIELD FAKTA MINUS MA J CHE -->
-    <input id="minus_to" placeholder="👤 Kone Maal Apyo? - Ex: Ramesh">
-    <input id="minus_by" placeholder="👤 Kone Apyo? - Ex: Rehan">
-    <select id="minus_reason">
-      <option value="Vechyu">🛒 Vechyu</option>
-      <option value="Ghar Mate">🏠 Ghar Mate</option>
-      <option value="Bagai">⚠️ Bagai Gayu</option>
-      <option value="Biju">📝 Biju</option>
-    </select>
-    <button class="small-btn btn-red" onclick="confirmMinus()">✔️ Confirm</button>
-    <button class="small-btn" onclick="closeMinus()">✖ Cancel</button>
-  </div>
-</div>
-
-<!-- HISTORY MODAL -->
-<div id="historyModal"
-
-  
   
   <div class="row">
     <input id="stock_qty" type="number" placeholder="Qty - Ex: 50" oninput="calcAmount()">
   <select id="stock_unit">
   <option value="Bori">Bori</option>
   <option value="Katta">Katta</option>
-  <option value="Katun">Katun</option>
+  <option value="Kg">Kg</option>
   <option value="Piece">Piece / Nag</option>
   </select>
   <input id="stock_price" type="number" placeholder="Buy Price - 1 Bori / Katta na Rs." oninput="calcAmount()">
@@ -570,8 +592,47 @@ button:active{opacity:0.8}
   </div>
   
   <button type="button" class="orange" onclick="addStock()">➕ Add To Stock</button>
+  <!-- HISTORY BUTTON -->
+<div style="display:flex;gap:8px;margin:10px 0">
+  <button onclick="showStockHistory()" style="flex:1;padding:13px;border:none;border-radius:13px;background:linear-gradient(135deg,#8B5CF6,#2563EB);color:#fff;font-weight:800;font-size:15px">📜 History Juo</button>
+  <input id="historyDate" type="date" style="flex:1;padding:12px;border-radius:13px;border:1px solid #2E365A;background:#0F1428;color:#fff;color-scheme:dark">
+</div>
+
+<!-- HISTORY LIST -->
+<div id="stockHistoryBox" style="display:none;background:#1C233F;border:1px solid #2E365A;border-radius:18px;padding:14px;margin:10px 0">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b id="historyTitle" style="color:#fff;font-size:16px">📜 Aaj no History</b>
+    <button onclick="closeStockHistory()" style="width:auto;padding:7px 13px;border:none;border-radius:10px;background:#EF4444;color:#fff;font-weight:800">✕</button>
+  </div>
+  <div id="stockHistoryList" style="margin-top:10px"></div>
+</div>
   <div id="stock_list"></div>
   </div>
+  
+  <!-- STOCK OUT POPUP -->
+<div id="stockOutPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;padding:15px">
+  <div style="background:#1C233F;width:100%;max-width:380px;border-radius:20px;padding:18px;border:1px solid #2E365A;box-shadow:0 10px 30px rgba(0,0,0,0.5)">
+    <h3 id="stockOutTitle" style="color:#fff;text-align:center;margin-bottom:10px">🏭 Godaun -</h3>
+    <p id="stockOutItemName" style="text-align:center;color:#94A3B8;font-size:13px;margin-bottom:10px"></p>
+
+    <label style="color:#CBD5E1;font-size:13px;font-weight:700">Kone Apyu? *</label>
+    <input id="outTo" placeholder="Ex: Ramesh Bhai / Customer nu naam" style="width:100%;padding:12px;margin:6px 0 10px 0;border-radius:12px;border:1px solid #2E365A;background:#0F1428;color:#fff">
+
+    <label style="color:#CBD5E1;font-size:13px;font-weight:700">Kon Apva Gayo? *</label>
+    <input id="outBy" placeholder="Ex: Hu / Rehan / Chhotu" style="width:100%;padding:12px;margin:6px 0 10px 0;border-radius:12px;border:1px solid #2E365A;background:#0F1428;color:#fff">
+
+    <label style="color:#CBD5E1;font-size:13px;font-weight:700">Ketlo - Karvo?</label>
+    <input id="outQty" type="number" placeholder="Qty" style="width:100%;padding:12px;margin:6px 0 10px 0;border-radius:12px;border:1px solid #2E365A;background:#0F1428;color:#fff">
+
+    <label style="color:#CBD5E1;font-size:13px;font-weight:700">Tarikh + Time (Khali rakho to Live lai lese)</label>
+    <input id="outDateTime" type="datetime-local" style="width:100%;padding:12px;margin:6px 0 12px 0;border-radius:12px;border:1px solid #2E365A;background:#0F1428;color:#fff;color-scheme:dark">
+
+    <div style="display:flex;gap:8px">
+      <button onclick="closeStockOut()" style="flex:1;padding:13px;border:none;border-radius:12px;background:#475569;color:#fff;font-weight:800">Cancel</button>
+      <button onclick="confirmStockOut()" style="flex:1;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#F87171,#DC2626);color:#fff;font-weight:800">✅ Minus Karo</button>
+    </div>
+  </div>
+</div>
 <!-- ========== PROFIT TAB ========== -->
 <div id="tabProfit" class="box hidden">
 <h2>🧮 6. Sell Calculation - Nafa Hisab</h2>
@@ -597,89 +658,88 @@ button:active{opacity:0.8}
 
 
 <!-- ========== SETTINGS TAB ========== -->
-<div id="tabSettings" class="box hidden">
-<h2>⚙️ 8. Settings - Dukan Details</h2>
-<input id="shopName" placeholder="Shop Name - Ex: MY SHOP PRO">
-<input id="ownerName" placeholder="Owner Name">
-<input id="ownerPhone" placeholder="Owner Phone">
-<textarea id="shopAddress" placeholder="Shop Address"></textarea>
-<button onclick="saveSettings()">Save Settings</button>
-<button class="purple" onclick="clearAll()">DELETE ALL DATA (New Month)</button>
-<button class="black" onclick="logout()">Logout</button>
-<p style="font-size:12px;color:#999;margin-top:10px">All Data Saved In Your Phone - Monthly Storage ON</p>
-<!-- ============ PART 1 - HTML - SETTING TAB ============ -->
-<div id="settingTab" style="padding:10px;">
-
-  <!-- 1. COMPANY PROFILE -->
-  <div style="background:#fff; border:2px solid #1565c0; border-radius:12px; padding:12px; margin-bottom:12px;">
-    <h3 style="margin:0 0 10px 0; text-align:center;">🏢 Company Profile</h3>
-    <label>Company Nu Naam:</label>
-    <input id="companyName" value="MY SHOP" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0; font-size:16px;">
-    <label>Malik Nu Naam:</label>
-    <input id="ownerName" placeholder="Jem - Rehan Memon" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0;">
-    <label>Mobile Number:</label>
-    <input id="ownerMobile" placeholder="98765 43210" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin:4px 0 8px 0;">
-    <label>Financial Year:</label>
-    <select id="finYear" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
-      <option>2026-27</option>
-      <option>2025-26</option>
-      <option>2024-25</option>
-    </select>
-    <button onclick="saveCompanyProfile()" style="background:#1565c0; color:white; border:none; padding:11px; border-radius:10px; width:100%; margin-top:10px; font-weight:bold;">💾 Company Save Karo</button>
-  </div>
-
-  <!-- 2. BACKUP / RESTORE -->
-  <div style="background:#e8f5e9; border:2px solid #2e7d32; border-radius:12px; padding:12px; margin-bottom:12px;">
-    <h3 style="margin:0 0 10px 0; text-align:center;">💾 Backup / Restore - Tally Ni Jem</h3>
-    <div style="display:flex; gap:8px;">
-      <button onclick="tallyBackup()" style="flex:1; background:#2e7d32; color:white; border:none; padding:12px; border-radius:10px; font-weight:bold;">💾 BACKUP</button>
-      <button onclick="showTallyRestore()" style="flex:1; background:#1565c0; color:white; border:none; padding:12px; border-radius:10px; font-weight:bold;">📂 RESTORE</button>
+<div id="tabSettings" class="box hidden" style="background:#151A2E;border:1px solid #232A4D;border-radius:22px;padding:16px">
+  <h2 style="color:#fff;text-align:center">⚙️ 8. Settings - Dukan Details</h2>
+  <input id="shopName" placeholder="Shop Name - Ex: MY SHOP PRO" style="background:#0F1428;color:#fff;border:1.5px solid #2E365A">
+  <input id="ownerName" placeholder="Owner Name" style="background:#0F1428;color:#fff;border:1.5px solid #2E365A">
+  <input id="ownerPhone" placeholder="Owner Phone" style="background:#0F1428;color:#fff;border:1.5px solid #2E365A">
+  <textarea id="shopAddress" placeholder="Shop Address" style="background:#0F1428;color:#fff;border:1.5px solid #2E365A"></textarea>
+  <button onclick="saveSettings()" style="background:linear-gradient(135deg,#22C55E,#059669)">Save Settings</button>
+  <button class="purple" onclick="clearAll()" style="background:linear-gradient(135deg,#A855F7,#7C3AED)">DELETE ALL DATA (New Month)</button>
+  <button class="black" onclick="logout()" style="background:#0F172A;border:1px solid #334155">Logout</button>
+  <p style="font-size:12px;color:#94A3B8;margin-top:10px;text-align:center">All Data Saved In Your Phone - Monthly Storage ON</p>
+  
+  <!-- ============ PART 1 - HTML - SETTING TAB ============ -->
+  <div id="settingTab" style="padding:4px 0 0 0;">
+  
+    <!-- 1. COMPANY PROFILE -->
+    <div style="background:linear-gradient(180deg,#1C233F,#151A2E); border:1.5px solid #2563EB; border-radius:20px; padding:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(37,99,235,0.25)">
+      <h3 style="margin:0 0 12px 0; text-align:center; color:#fff;">🏢 Company Profile</h3>
+      <label style="color:#CBD5E1;font-size:13px;font-weight:700">Company Nu Naam:</label>
+      <input id="companyName" value="MY SHOP" style="width:100%; padding:12px; border-radius:13px; border:1.5px solid #2E365A; margin:5px 0 10px 0; font-size:16px; background:#0F1428; color:#fff;">
+      <label style="color:#CBD5E1;font-size:13px;font-weight:700">Malik Nu Naam:</label>
+      <input id="ownerName" placeholder="Jem - Rehan Memon" style="width:100%; padding:12px; border-radius:13px; border:1.5px solid #2E365A; margin:5px 0 10px 0; background:#0F1428; color:#fff;">
+      <label style="color:#CBD5E1;font-size:13px;font-weight:700">Mobile Number:</label>
+      <input id="ownerMobile" placeholder="98765 43210" style="width:100%; padding:12px; border-radius:13px; border:1.5px solid #2E365A; margin:5px 0 10px 0; background:#0F1428; color:#fff;">
+      <label style="color:#CBD5E1;font-size:13px;font-weight:700">Financial Year:</label>
+      <select id="finYear" style="width:100%; padding:12px; border-radius:13px; border:1.5px solid #2E365A; background:#0F1428; color:#fff;">
+        <option>2026-27</option>
+        <option>2025-26</option>
+        <option>2024-25</option>
+      </select>
+      <button onclick="saveCompanyProfile()" style="background:linear-gradient(135deg,#3B82F6,#2563EB); color:white; border:none; padding:13px; border-radius:13px; width:100%; margin-top:12px; font-weight:800;">💾 Company Save Karo</button>
     </div>
-    <div style="display:flex; gap:8px; margin-top:8px;">
-      <button onclick="exportExcelBackup()" style="flex:1; background:#f9a825; color:#000; border:none; padding:10px; border-radius:10px; font-weight:bold;">📊 Excel</button>
-      <button onclick="exportPDFBackup()" style="flex:1; background:#ef6c00; color:white; border:none; padding:10px; border-radius:10px; font-weight:bold;">📄 PDF</button>
-      <button onclick="shareBackupFile()" style="flex:1; background:#6a1b9a; color:white; border:none; padding:10px; border-radius:10px; font-weight:bold;">📤 Share</button>
+  
+    <!-- 2. BACKUP / RESTORE -->
+    <div style="background:linear-gradient(180deg,#12291D,#151A2E); border:1.5px solid #22C55E; border-radius:20px; padding:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(34,197,94,0.20)">
+      <h3 style="margin:0 0 12px 0; text-align:center; color:#fff;">💾 Backup / Restore - Tally Ni Jem</h3>
+      <div style="display:flex; gap:8px;">
+        <button onclick="tallyBackup()" style="flex:1; background:linear-gradient(135deg,#22C55E,#059669); color:white; border:none; padding:13px; border-radius:13px; font-weight:800;">💾 BACKUP</button>
+        <button onclick="showTallyRestore()" style="flex:1; background:linear-gradient(135deg,#3B82F6,#2563EB); color:white; border:none; padding:13px; border-radius:13px; font-weight:800;">📂 RESTORE</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button onclick="exportExcelBackup()" style="flex:1; background:linear-gradient(135deg,#FBBF24,#F59E0B); color:#111; border:none; padding:11px; border-radius:13px; font-weight:800;">📊 Excel</button>
+        <button onclick="exportPDFBackup()" style="flex:1; background:linear-gradient(135deg,#FB923C,#EA580C); color:white; border:none; padding:11px; border-radius:13px; font-weight:800;">📄 PDF</button>
+        <button onclick="shareBackupFile()" style="flex:1; background:linear-gradient(135deg,#A855F7,#7C3AED); color:white; border:none; padding:11px; border-radius:13px; font-weight:800;">📤 Share</button>
+      </div>
+      <label style="display:block; margin-top:12px; color:#E2E8F0; font-size:14px;"><input type="checkbox" id="autoBackupOn" checked> ✅ Auto-Backup ON</label>
+      <label style="display:block; margin-top:6px; color:#E2E8F0; font-size:14px;"><input type="checkbox" id="encryptOn" checked> 🔒 Backup - Password Thi - Lock</label>
+      <div id="tallyRestoreList" style="display:none; margin-top:10px; background:#0F1428; border-radius:12px; padding:10px;"></div>
+      <p id="tallyStatus" style="font-size:13px; text-align:center; color:#94A3B8; margin:10px 0 0 0;">Auto-Backup: ON ✅</p>
+      <p id="storageInfo" style="font-size:13px; text-align:center; color:#94A3B8; margin:4px 0 0 0;"></p>
     </div>
-    <label style="display:block; margin-top:10px;"><input type="checkbox" id="autoBackupOn" checked> ✅ Auto-Backup ON</label>
-    <label style="display:block; margin-top:5px;"><input type="checkbox" id="encryptOn" checked> 🔒 Backup - Password Thi - Lock</label>
-    <div id="tallyRestoreList" style="display:none; margin-top:10px; background:white; border-radius:8px; padding:8px;"></div>
-    <p id="tallyStatus" style="font-size:13px; text-align:center; color:#555; margin:8px 0 0 0;">Auto-Backup: ON ✅</p>
-    <p id="storageInfo" style="font-size:13px; text-align:center; color:#555; margin:4px 0 0 0;"></p>
+    <p id="storageInfo" style="font-size:13px; text-align:center; color:#94A3B8; margin:4px 0 0 0;"></p>
+  
+    <!-- 👉 NAVA FEATURE - AYA THI CHALU - Restore Mode 👈 -->
+    <div style="background:#1C233F; border:1.5px dashed #3B82F6; border-radius:16px; padding:13px; margin-top:10px; color:#E2E8F0;">
+      <b style="color:#fff">Restore Kya Rite Karvu Che?</b><br>
+      <label style="display:block; margin-top:8px;">
+        <input type="radio" name="restoreMode" value="merge" checked> ✅ MERGE - Juno + Navo - Banne Rakhvu
+      </label>
+      <label style="display:block; margin-top:6px;">
+        <input type="radio" name="restoreMode" value="replace"> ❌ REPLACE - Khali Juno - Navo Delete
+      </label>
+    </div>
+    <div id="printOnlyArea" style="display:none;"></div>
+  
   </div>
-  <p id="storageInfo" style="font-size:13px; text-align:center; color:#555; margin:4px 0 0 0;"></p>
-
-  <!-- 👉 NAVA FEATURE - AYA THI CHALU - Restore Mode 👈 -->
-  <div style="background:#fff; border:1px dashed #1565c0; border-radius:10px; padding:10px; margin-top:10px;">
-    <b>Restore Kya Rite Karvu Che?</b><br>
-    <label style="display:block; margin-top:6px;">
-      <input type="radio" name="restoreMode" value="merge" checked> ✅ MERGE - Juno + Navo - Banne Rakhvu
-    </label>
-    <label style="display:block; margin-top:4px;">
-      <input type="radio" name="restoreMode" value="replace"> ❌ REPLACE - Khali Juno - Navo Delete
-    </label>
+    <!-- 3. ADVANCED -->
+    <div style="background:linear-gradient(180deg,#2A220F,#151A2E); border:1.5px solid #F59E0B; border-radius:20px; padding:16px; margin-bottom:12px; margin-top:12px;">
+      <h3 style="margin:0 0 12px 0; text-align:center; color:#fff;">🚀 Advanced Technology</h3>
+      <button onclick="checkDataHealth()" style="background:linear-gradient(135deg,#FB923C,#EA580C); color:white; border:none; padding:13px; border-radius:13px; width:100%; font-weight:800; margin-bottom:8px;">🩺 Data Health Check</button>
+      <button onclick="cleanDuplicateData()" style="background:linear-gradient(135deg,#FBBF24,#F59E0B); color:#111; border:none; padding:13px; border-radius:13px; width:100%; font-weight:800; margin-bottom:8px;">🧹 Duplicate Saaf Karo</button>
+      <button onclick="repairData()" style="background:linear-gradient(135deg,#F97316,#DC2626); color:white; border:none; padding:13px; border-radius:13px; width:100%; font-weight:800;">🛠️ Data Repair</button>
+      <div id="healthResult" style="font-size:13px; margin-top:10px; background:#0F1428; padding:10px; border-radius:12px; display:none; color:#fff;"></div>
+    </div>
+  
+    <!-- 4. DANGER ZONE -->
+    <div style="background:linear-gradient(180deg,#2A1414,#151A2E); border:1.5px solid #EF4444; border-radius:20px; padding:16px;">
+      <h3 style="margin:0 0 12px 0; text-align:center; color:#F87171;">⚠️ Danger Zone</h3>
+      <button onclick="resetAllData()" style="background:linear-gradient(135deg,#F87171,#DC2626); color:white; border:none; padding:13px; border-radius:13px; width:100%; font-weight:800;">🗑️ Badho Data Delete Karo</button>
+      <p style="font-size:12px; text-align:center; color:#94A3B8; margin:8px 0 0 0;">Pela - Backup Lai Lejo!</p>
+    </div>
+  
   </div>
-  <div id="printOnlyArea" style="display:none;"></div>
-  <!-- 👉 NAVA FEATURE - AYA PURI 👈 -->
-
-</div>
-<!-- 3. ADVANCED - Aya Thi -->
-  <!-- 3. ADVANCED -->
-  <div style="background:#fff3e0; border:2px solid #ef6c00; border-radius:12px; padding:12px; margin-bottom:12px;">
-    <h3 style="margin:0 0 10px 0; text-align:center;">🚀 Advanced Technology</h3>
-    <button onclick="checkDataHealth()" style="background:#ef6c00; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold; margin-bottom:8px;">🩺 Data Health Check</button>
-    <button onclick="cleanDuplicateData()" style="background:#ff8f00; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold; margin-bottom:8px;">🧹 Duplicate Saaf Karo</button>
-    <button onclick="repairData()" style="background:#e65100; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold;">🛠️ Data Repair</button>
-    <div id="healthResult" style="font-size:13px; margin-top:8px; background:white; padding:8px; border-radius:8px; display:none;"></div>
-  </div>
-
-  <!-- 4. DANGER ZONE -->
-  <div style="background:#ffebee; border:2px solid #c62828; border-radius:12px; padding:12px;">
-    <h3 style="margin:0 0 10px 0; text-align:center; color:#c62828;">⚠️ Danger Zone</h3>
-    <button onclick="resetAllData()" style="background:#c62828; color:white; border:none; padding:11px; border-radius:10px; width:100%; font-weight:bold;">🗑️ Badho Data Delete Karo</button>
-    <p style="font-size:12px; text-align:center; color:#888; margin:6px 0 0 0;">Pela - Backup Lai Lejo!</p>
-  </div>
-
-</div>
 <!-- ============ HTML - PURU ============ -->
 </div>
 
@@ -1030,9 +1090,7 @@ function addStaff(){
   localStorage.setItem(getUserKey('pagar_staff'),JSON.stringify(all));
   document.getElementById('nokar_name').value=''; document.getElementById('nokar_pagar').value='';
   showPagar(); alert(name+' Add Thai Gayo! Salary Rs.'+sal);
-  staff.push({id:Date.now(), n:n, pagar:p, paid:0, baki:p, month:curMonth, date:curDate});
-  localStorage.setItem("staff", JSON.stringify(staff));
-  showStaff();
+  
 
 }
 function addAttendance(){
@@ -1050,6 +1108,21 @@ function addAttendance(){
   document.getElementById('att_staff').value='';
   showPagar(); alert(name+' - '+st+' - '+date+' '+time);
 }
+// ===== PUSH HISAB - BAHAR - ANDAR NAI =====
+function pushHisabJavak(desc, amt, date, time){
+  try{
+    var key = (typeof getUserKey==='function') ? getUserKey('avak') : 'avak';
+    var all = JSON.parse(localStorage.getItem(key)||'[]');
+    var dup = all.some(function(x){ return x.fromStaff && x.d===desc && x.a===amt && x.date===date; });
+    if(!dup){
+      all.push({m: date.slice(0,7), t:'expense', d:desc, a:amt, note:'Staff Pagar Thi Auto', date:date, time:time, fromStaff:true});
+      localStorage.setItem(key, JSON.stringify(all));
+      try{ localStorage.setItem('avak', JSON.stringify(all)); }catch(e){}
+      if(typeof showAvak==='function') showAvak();
+    }
+  }catch(e){ console.log(e); }
+}
+
 function addUpad(){
   var name=document.getElementById('upad_name').value.trim();
   var amt=Number(document.getElementById('upad_amt').value);
@@ -1064,24 +1137,11 @@ function addUpad(){
   localStorage.setItem(getUserKey('pagar_upad'),JSON.stringify(all));
   pushHisabJavak('👷 Upad - ' + name, amt, date, time);
   document.getElementById('upad_amt').value='';
-  // ===== AUTO JAVAK - UPAD =====
-function pushHisabJavak(desc, amt, date, time){
-  try{
-    var key = (typeof getUserKey==='function') ? getUserKey('avak') : 'avak';
-    var all = JSON.parse(localStorage.getItem(key)||'[]');
-    // Duplicate Rokva
-    var dup = all.some(function(x){ return x.fromStaff && x.d===desc && x.a===amt && x.date===date; });
-    if(!dup){
-      all.push({m: date.slice(0,7), t:'expense', d:desc, a:amt, note:'Staff Pagar Thi Auto', date:date, time:time, fromStaff:true});
-      localStorage.setItem(key, JSON.stringify(all));
-      // Juno key pan hoy to - tya pan update karo - Hisab tab juna key thi chalse to
-      try{ localStorage.setItem('avak', JSON.stringify(all)); }catch(e){}
-      if(typeof showAvak==='function') showAvak();
-    }
-  }catch(e){ console.log(e); }
+  showPagar();
+  showStaffHistory(name); // 👈 NAVU - History tarat dekhase
+  alert(name+' ne Rs.'+amt+' Upad Aapyo! Pagar mathi Katase!');
 }
-  showPagar(); alert(name+' ne Rs.'+amt+' Upad Aapyo! Pagar mathi Katase!');
-}
+
 function addPagarPaid(){
   var name=document.getElementById('pay_name').value.trim();
   var amt=Number(document.getElementById('pay_amt').value);
@@ -1094,8 +1154,13 @@ function addPagarPaid(){
   var all=JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
   all.push({name:name,name_l:name.toLowerCase(),amt:amt,date:date,time:time,type:'paid'});
   localStorage.setItem(getUserKey('pagar_upad'),JSON.stringify(all));
+  pushHisabJavak('👷 Pagar - ' + name, amt, date, time); // 👈 NAVU - Pagar pan Javak ma jase
   document.getElementById('pay_amt').value='';
-  showPagar(); alert(name+' ne Rs.'+amt+' Pagar Aapyo! '+date+' '+time);
+  showPagar();
+  showStaffHistory(name); // 👈 NAVU
+  alert(name+' ne Rs.'+amt+' Pagar Aapyo!');
+
+
 }
 function showPagar(){
   var staff=JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
@@ -1208,17 +1273,7 @@ function pickRemoveName(nm){
   document.getElementById('staff_action_name').value = nm;
   document.getElementById('staffRemoveSuggestBox').style.display = 'none';
 }
-function getStaffByName(){
-  var name = document.getElementById("staff_action_name").value.trim().toLowerCase();
-  if(!name){ alert("Pehla naam lakho! Ex: mujib bhai"); return null; }
-  var list = JSON.parse(localStorage.getItem("staff") || "[]");
-  var found = [];
-  for(var i=0;i<list.length;i++){
-    if(list[i].n && list[i].n.toLowerCase().indexOf(name) !== -1) found.push(list[i]);
-  }
-  if(found.length==0){ alert("❌ '" + name + "' naam no koi staff malyo nahi!"); return null; }
-  return {name:name, list:list, found:found};
-}
+
 
 // 👇 STAFF KYAY PAN HOY TO SHODHI LESE - KEY NI CHINTA NAI
 function getRealStaff(){
@@ -1353,52 +1408,30 @@ function startNewMonthByName(){
 }
 
 // ===== AA FUNCTION J NAHOTO - ETE KAI NAHOTO CHALTO =====
+// ===== STAFF HISTORY - UPAD / PAGAR BADHU DEKHASE =====
 function showStaffHistory(name){
-  try{
-    var box = document.getElementById('staffHistoryBox');
-    if(!box) return;
-    name = (name || document.getElementById('staffSearch').value || '').trim();
-    if(!name){ box.innerHTML = '<p style="color:red;">Pehla Staff nu Naam Lakho!</p>'; alert('Pehla Staff nu Naam Lakho!'); return; }
-    // Naam pan bhari do
-    ['att_staff','upad_name','pay_name'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el && !el.value) el.value = name;
-    });
-    var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff')) || '[]');
-    var s = null;
-    for(var i=0;i<staff.length;i++){ if(staff[i].name.toLowerCase() === name.toLowerCase()){ s = staff[i]; break; } }
-    if(!s){ box.innerHTML = '<p style="color:red;">❌ '+name+' - Staff Malyo Nathi! Pela Staff Add Karo.</p>'; alert(name+' - Staff Malyo Nathi!'); return; }
-    var att = JSON.parse(localStorage.getItem(getUserKey('pagar_att')) || '[]');
-    var upad = JSON.parse(localStorage.getItem(getUserKey('pagar_upad')) || '[]');
-    var myAtt = att.filter(function(x){ return x.name_l === s.name_l; });
-    var present = myAtt.filter(function(x){ return x.status==='Present'; }).length;
-    var absent = myAtt.filter(function(x){ return x.status==='Absent'; }).length;
-    var half = myAtt.filter(function(x){ return x.status==='Half'; }).length;
-    var raja = myAtt.filter(function(x){ return x.status==='Raja'; }).length;
-    var perDay = s.salary / 30;
-    var cut = (absent*perDay) + (raja*perDay) + (half*perDay*0.5);
-    var myUpad = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='upad'; });
-    var myPaid = upad.filter(function(x){ return x.name_l===s.name_l && x.type==='paid'; });
-    var totalUpad = 0, totalPaid = 0;
-    myUpad.forEach(function(x){ totalUpad += Number(x.amt); });
-    myPaid.forEach(function(x){ totalPaid += Number(x.amt); });
-    var baki = s.salary - cut - totalUpad - totalPaid;
-    var attHtml = '';
-    myAtt.slice().sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); }).slice(0,10).forEach(function(x){
-      attHtml += '<div class="item"><span>'+x.status+' - '+x.date+' '+x.time+'</span></div>';
-    });
-    box.innerHTML =
-      '<div class="box" style="background:#f0f9ff;margin:0;">'
-      + '<b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
-      + '<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
-      + '<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
-      + '<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b>'
-      + '<h4 style="margin-top:10px;">📅 Chelli 10 Hajri</h4>' + (attHtml || 'Koi Hajri Nathi')
-      + '</div>';
-    // Suggest box bandh karo
-    var sb = document.getElementById('staffSuggestBox');
-    if(sb) sb.style.display = 'none';
-  }catch(e){ console.log(e); alert("History ma problem: "+e.message); }
+  var box=document.getElementById('staff_history');
+  if(!box) return;
+  if(!name){
+    name=(document.getElementById('upad_name')||{}).value || (document.getElementById('pay_name')||{}).value || "";
+    name=name.trim();
+  }
+  if(!name){ box.innerHTML='<small style="color:#888;">Staff nu naam lakho etle eni history dekhase.</small>'; return; }
+  var all=JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  var list=all.filter(function(x){ return (x.name_l||"")===(name.toLowerCase()) || (x.name||"").toLowerCase()===name.toLowerCase(); });
+  if(!list.length){ box.innerHTML='<b>'+name+'</b> ni koi Upad / Pagar history nathi.'; return; }
+  // Navi pela
+  list=list.slice().reverse();
+  var totalUpad=0, totalPaid=0;
+  var html='<b>📜 '+name+' ni History - Total: '+list.length+'</b><br><br>';
+  list.forEach(function(x){
+    if(x.type==='upad') totalUpad+=Number(x.amt||0); else totalPaid+=Number(x.amt||0);
+    var color=x.type==='upad' ? '#ff9800' : '#4caf50';
+    var label=x.type==='upad' ? '🟠 Upad' : '🟢 Pagar';
+    html+='<div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee;"><span><b style="color:'+color+'">'+label+'</b> - Rs.'+x.amt+'</span><span style="font-size:12px; color:#666;">'+(x.date||'')+' '+(x.time||'')+'</span></div>';
+  });
+  html+='<div style="padding:8px; background:#fff3cd; border-radius:8px; margin-top:8px;"><b>Total Upad: Rs.'+totalUpad+' | Total Pagar: Rs.'+totalPaid+'</b></div>';
+  box.innerHTML=html;
 }
 // ============ SUGGESTION - FIX - 100% CHALSE ============
 
@@ -1820,6 +1853,7 @@ h='';
 
 }
 //        stock    //
+
 // ===== STOCK - FINAL - FAKTA 1 VAR =====
 // ===== STOCK - NAVO - FINAL =====
 var editStockId = null;
@@ -1902,115 +1936,113 @@ function addStock(){
   if(getStockEl("stock_suggest")) getStockEl("stock_suggest").style.display="none";
   saveStock(); showStock(); alert("✅ Stock Add Thai Gayu!");
 }
-// HISTORY - DATE/TIME APOAAP, MODAL PAN JS J BANAVSE
-function addHistory(code, name, type, qty, loc, by, toWhom){
-  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
-  var now = new Date();
-  h.unshift({
-    code: code || '', name: name, type: type, qty: qty, loc: loc,
-    by: by || 'Khbar Nahi', toWhom: toWhom || '',
-    date: now.toLocaleDateString('en-IN', {day:'2-digit', month:'2-digit', year:'numeric'}),
-    time: now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'})
-  });
-  localStorage.setItem('stock_history', JSON.stringify(h));
-}
-function showStock(){
-  var list = document.getElementById('stock_list');
-  var s = document.getElementById('stock_search').value.toLowerCase() || '';
-  var html = '';
 
-  for(var i=0;i<stock.length;i++){
-    var x = stock[i];
-    if(s && x.name.toLowerCase().indexOf(s)===-1) continue;
+function godownPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Godaun ma ketlo + karvo?")); if(!q||q<=0) return; x.gq=(x.gq||0)+q; x.q=(x.dq||0)+x.gq; x.amount=x.q*x.bp; saveStock(); 
+// PLUS History save
+var hist2 = JSON.parse(localStorage.getItem("stockOutHistory")||"[]");
+var d2 = new Date();
+var dt2 = d2.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) + ", " + d2.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+hist2.unshift({item:x.n, qty:q, unit:x.unit||"", from: "Godaun", to:"Stock Ma Aavyu", by:"Hu", dateTime: dt2, type:"Plus", timeStamp: Date.now()});
+localStorage.setItem("stockOutHistory", JSON.stringify(hist2));
+showStock(); }
 
-    html += `
-    <div style="border:1px solid #ddd;padding:8px;border-radius:8px;margin-bottom:6px">
-      <b onclick="openHistory('${x.id}')" style="cursor:pointer">[${x.id}] ${x.name} 👆</b>
-      <br>Dukan: ${x.dq||0} | Godaun: ${x.gq||0} | Total: ${x.q||0}
-      <br>
-      <button class="small-btn btn-green" onclick="godownPlus('${x.id}')">🏭 G+</button>
-      <button class="small-btn btn-red" onclick="godownMinus('${x.id}')">🏭 G-</button>
-      <button class="small-btn btn-green" onclick="dukanPlus('${x.id}')">🏪 D+</button>
-      <button class="small-btn btn-red" onclick="dukanMinus('${x.id}')">🏪 D-</button>
-      <button class="small-btn btn-blue" onclick="openHistory('${x.id}')">📜 History</button>
-<b onclick="openHistory('${x.id}')" style="cursor:pointer">${x.name} 👆</b>
-    </div>`;
-  }
-  html += `<div style="border-bottom:1px solid #eee;padding:6px">
-  <b>${y.type}</b> - ${y.qty} ${y.loc} <br>
-  <small>${y.date} ${y.time} | By: ${y.by}</small><br>
-  ${y.toWhom ? '<b style="color:#d32f2f">👉 Kone Apyu: '+y.toWhom+'</b>' : ''}
-</div>`;
-}
+function dukanPlus(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } var q=parseFloat(prompt("Dukan ma ketlo + karvo?")); if(!q||q<=0) return; x.dq=(x.dq||0)+q; x.q=x.dq+(x.gq||0); x.amount=x.q*x.bp; saveStock(); // PLUS History save
+var hist2 = JSON.parse(localStorage.getItem("stockOutHistory")||"[]");
+var d2 = new Date();
+var dt2 = d2.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) + ", " + d2.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+hist2.unshift({item:x.n, qty:q, unit:x.unit||"", from: "Godaun", to:"Stock Ma Aavyu", by:"Hu", dateTime: dt2, type:"Plus", timeStamp: Date.now()});
+localStorage.setItem("stockOutHistory", JSON.stringify(hist2));
+showStock(); }
 
-function dukanMinus(id){
-  var q = parseFloat(prompt("Ketlo maal ochho karvo che?") || 0);
-  if(!q) return;
-  var toWhom = prompt("1) KONE Maal Apyu? (Customer nu naam)") || '';
-  var deliveredBy = prompt("2) KON Apva Gayo? (Tamara manas nu naam)") || '';
-  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
-  
-  for(var i=0;i<stock.length;i++){
-    if(stock[i].id == id){
-      stock[i].dq = (stock[i].dq||0) - q;
-      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
-      stock[i].amount = stock[i].q * stock[i].bp;
-      addHistory(stock[i].id, stock[i].n, 'DUKAN -', q, 'Dukan', by, toWhom, deliveredBy);
-    }
-  }
-  saveStock(); showStock(); alert("✅ Minus Thai Gayu!");
-}
+// ===== STOCK OUT - KONE APYU / KON GAYO / DATE-TIME =====
+var outType = ""; // "godaun" ke "dukan"
+var outId = null;
 
 function godownMinus(id){
-  var q = parseFloat(prompt("Ketlo maal ochho karvo che?") || 0);
-  if(!q) return;
-  var toWhom = prompt("1) KONE Maal Apyu / Kya Mokalyo?") || '';
-  var deliveredBy = prompt("2) KON Apva Gayo?") || '';
-  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
-  
-  for(var i=0;i<stock.length;i++){
-    if(stock[i].id == id){
-      stock[i].gq = (stock[i].gq||0) - q;
-      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
-      stock[i].amount = stock[i].q * stock[i].bp;
-      addHistory(stock[i].id, stock[i].n, 'GODAUN -', q, 'Godaun', by, toWhom, deliveredBy);
-    }
-  }
-  saveStock(); showStock(); alert("✅ Minus Thai Gayu!");
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  if(!x) return;
+  outType="godaun"; outId=id;
+  document.getElementById("stockOutTitle").innerText="🏭 Godaun -";
+  document.getElementById("stockOutItemName").innerText=x.n+" | Godaun ma chhe: "+(x.gq||0)+" "+(x.unit||"");
+  openStockOut();
+}
+function dukanMinus(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  if(!x) return;
+  outType="dukan"; outId=id;
+  document.getElementById("stockOutTitle").innerText="🏪 Dukan -";
+  document.getElementById("stockOutItemName").innerText=x.n+" | Dukan ma chhe: "+(x.dq||0)+" "+(x.unit||"");
+  openStockOut();
 }
 
-// Plus ma pan Date/Time apoaap jase - bas addHistory call karo
-function dukanPlus(id){
-  var q = parseFloat(prompt("Ketlo maal vadharvo che?") || 0);
-  if(!q) return;
-  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
-  for(var i=0;i<stock.length;i++){
-    if(stock[i].id == id){
-      stock[i].dq = (stock[i].dq||0) + q;
-      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
-      stock[i].amount = stock[i].q * stock[i].bp;
-      addHistory(stock[i].id, stock[i].n, 'DUKAN +', q, 'Dukan', by, '', '');
-    }
-  }
+function openStockOut(){
+  document.getElementById("outTo").value="";
+  document.getElementById("outBy").value="";
+  document.getElementById("outQty").value="";
+  document.getElementById("outDateTime").value="";
+  var p=document.getElementById("stockOutPopup");
+  p.style.display="flex";
+}
+function closeStockOut(){
+  document.getElementById("stockOutPopup").style.display="none";
+}
+
+function confirmStockOut(){
+  var toName=document.getElementById("outTo").value.trim();
+  var byName=document.getElementById("outBy").value.trim();
+  var q=parseFloat(document.getElementById("outQty").value||0);
+  var dtInput=document.getElementById("outDateTime").value;
+
+  if(!toName){ alert("Kone Apyu? e lakho!"); return; }
+  if(!byName){ alert("Kon Apva Gayo? e lakho!"); return; }
+  if(!q||q<=0){ alert("Qty nakho!"); return; }
+
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==outId) x=stock[i]; }
+  if(!x) return;
+
+  // Stock check
+  var have = outType=="godaun" ? (x.gq||0) : (x.dq||0);
+  if(q>have){ alert(outType=="godaun"?"Godaun ma etlo nathi!":"Dukan ma etlo nathi!"); return; }
+
+  // Date-Time : Jo khali hoy to LIVE lai le
+  var finalDateTime = "";
+  var d = dtInput ? new Date(dtInput) : new Date();
+  // Live format: 14 Dec 2026, 03:45 PM
+  finalDateTime = d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) + ", " + d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+  // Minus karo
+  if(outType=="godaun") x.gq-=q; else x.dq-=q;
+  x.q=(x.dq||0)+(x.gq||0); x.amount=x.q*x.bp;
+
+  // History ma save karo - pachhi Hisab ma dekhase
+  var hist = JSON.parse(localStorage.getItem("stockOutHistory")||"[]");
+  hist.unshift({
+    item: x.n, qty: q, unit: x.unit||"",
+    from: outType=="godaun" ? "Godaun" : "Dukan",
+    to: toName, by: byName,
+    dateTime: finalDateTime,
+    timeStamp: Date.now()
+  });
+  localStorage.setItem("stockOutHistory", JSON.stringify(hist));
+
+  saveStock(); showStock(); closeStockOut();
+  alert("✅ Minus Thai Gayu!\n"+x.n+" - "+q+" "+(x.unit||"")+"\nKone: "+toName+"\nApva Gayo: "+byName+"\n"+finalDateTime);
+}
+
+function transferToDukan(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Godaun thi Dukan ma ketlo lavvo? Godaun ma chhe: "+(x.gq||0)+" "+(x.unit||"")));
+  if(!q||q<=0||q>(x.gq||0)){ alert("Godaun ma etlo nathi!"); return; }
+  x.gq-=q; x.dq=(x.dq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
+  saveStock(); showStock(); alert("✅ Godaun thi Dukan ma aavi gayu! Dukan Stock ma entry padi gai.");
+}
+function transferToGodaun(id){
+  var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; }
+  var q=parseFloat(prompt("Dukan thi Godaun ma ketlo paacho? Dukan ma chhe: "+(x.dq||0)));
+  if(!q||q<=0||q>(x.dq||0)){ alert("Dukan ma etlo nathi!"); return; }
+  x.dq-=q; x.gq=(x.gq||0)+q; x.q=x.dq+x.gq; x.amount=x.q*x.bp;
   saveStock(); showStock();
 }
-
-function godownPlus(id){
-  var q = parseFloat(prompt("Ketlo maal vadharvo che?") || 0);
-  if(!q) return;
-  var by = localStorage.getItem('login_user') || 'Khbar Nahi';
-  for(var i=0;i<stock.length;i++){
-    if(stock[i].id == id){
-      stock[i].gq = (stock[i].gq||0) + q;
-      stock[i].q = (stock[i].dq||0) + (stock[i].gq||0);
-      stock[i].amount = stock[i].q * stock[i].bp;
-      addHistory(stock[i].id, stock[i].n, 'GODAUN +', q, 'Godaun', by, '', '');
-    }
-  }
-  saveStock(); showStock();
-}
-
-
 
 function editStock(id){ var x=null; for(var i=0;i<stock.length;i++){ if(stock[i].id==id) x=stock[i]; } getStockEl("stock_name").value=x.n; getStockEl("stock_price").value=x.bp; getStockEl("stock_unit").value=x.unit||"Bori"; getStockEl("stock_min").value=x.min; getStockEl("stock_qty").value=""; editStockId=id; alert("Have edit kari ne Add dabavo. Qty change karvi hoy to + / - vapro."); }
 function deleteStock(id){ if(!confirm("Delete karvo?")) return; var newStock=[]; for(var i=0;i<stock.length;i++){ if(stock[i].id!=id) newStock.push(stock[i]); } stock=newStock; saveStock(); showStock(); }
@@ -2029,30 +2061,73 @@ function showStock(){
     if(stockFilter=="low" && !(item.q<=item.min)) continue;
     var alertTxt=item.q<=item.min?'<span class=low> ⚠️ LOW STOCK!</span>':'';
     h+='<div class=item><span>📦 '+item.n+alertTxt+'<small>🏪 Dukan: '+(item.dq||0)+' '+(item.unit||"")+' | 🏭 Godaun: '+(item.gq||0)+' '+(item.unit||"")+' | Buy Rs.'+item.bp+' / '+(item.unit||"")+' | Amount Rs.'+(item.amount||0)+'</small></span><b>'+item.q+' '+(item.unit||"")+'</b></div>';
-    h+='<div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" onclick="godownPlus('+item.id+')">🏭 Godaun +</button><button type="button" onclick="godownMinus('+item.id+')">🏭 Godaun -</button><button type="button" onclick="dukanPlus('+item.id+')">🏪 Dukan +</button><button type="button" onclick="dukanMinus('+item.id+')">🏪 Dukan -</button><button type="button" onclick="transferToDukan('+item.id+')">🔄 Godaun → Dukan</button><button type="button" onclick="transferToGodaun('+item.id+')">↩️ Dukan → Godaun</button><button type="button" onclick="editStock('+item.id+')">✏️ Edit</button><button type="button" onclick="deleteStock('+item.id+')">✕ Remove</button></div>';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:8px">'
++'<button type="button" onclick="godownPlus('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#22C55E,#059669);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(34,197,94,0.35);line-height:1.2">🏭<br>Godaun +</button>'
++'<button type="button" onclick="godownMinus('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#FB923C,#EA580C);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(251,146,60,0.35);line-height:1.2">🏭<br>Godaun -</button>'
++'<button type="button" onclick="dukanPlus('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(59,130,246,0.35);line-height:1.2">🏪<br>Dukan +</button>'
++'<button type="button" onclick="dukanMinus('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#A855F7,#7C3AED);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(168,85,247,0.35);line-height:1.2">🏪<br>Dukan -</button>'
++'<button type="button" onclick="transferToDukan('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:#1C233F;color:#fff;font-size:12px;font-weight:800;cursor:pointer;border:1px solid #14B8A6;box-shadow:0 3px 8px rgba(0,0,0,0.3);line-height:1.2">🔄<br>G → D</button>'
++'<button type="button" onclick="transferToGodaun('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:#1C233F;color:#fff;font-size:12px;font-weight:800;cursor:pointer;border:1px solid #F59E0B;box-shadow:0 3px 8px rgba(0,0,0,0.3);line-height:1.2">↩️<br>D → G</button>'
++'<button type="button" onclick="editStock('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#111;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(251,191,36,0.35);line-height:1.2">✏️<br>Edit</button>'
++'<button type="button" onclick="deleteStock('+item.id+')" style="padding:11px 2px;border:none;border-radius:13px;background:linear-gradient(135deg,#F87171,#DC2626);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(220,38,38,0.35);line-height:1.2">✕<br>Remove</button>'
++'</div>';
   }
   if(getStockEl('stock_list')) getStockEl('stock_list').innerHTML=h||'<p>Koi stock nathi.</p>';
   if(getStockEl('dStock')) getStockEl('dStock').innerText=stockCount;
   if(getStockEl('dukanTotalQty')) getStockEl('dukanTotalQty').innerText=dQty;
   if(getStockEl('godaunTotalQty')) getStockEl('godaunTotalQty').innerText=gQty;
-}function addHistory(code, name, type, qty, loc, by, toWhom, deliveredBy){
-  var h = JSON.parse(localStorage.getItem('stock_history') || '[]');
-  var now = new Date();
-  h.unshift({
-    code: code || '', 
-    name: name, 
-    type: type, 
-    qty: qty, 
-    loc: loc,
-    by: by || 'Khbar Nahi', 
-    toWhom: toWhom || '',
-    deliveredBy: deliveredBy || '',
-    // Date Time Apoaap
-    date: now.toLocaleDateString('en-IN', {day:'2-digit', month:'2-digit', year:'numeric'}),
-    time: now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'})
-  });
-  localStorage.setItem('stock_history', JSON.stringify(h));
 }
+// ===== HISTORY - DATE WISE =====
+function showStockHistory(){
+  var dateInput = document.getElementById("historyDate").value;
+  var selDate;
+  if(dateInput){
+    selDate = new Date(dateInput);
+  } else {
+    selDate = new Date(); // Khali hoy to AAJ ni tarikh
+    // Aaj ni tarikh input ma pan bharvi do
+    var y=selDate.getFullYear(), m=("0"+(selDate.getMonth()+1)).slice(-2), d=("0"+selDate.getDate()).slice(-2);
+    document.getElementById("historyDate").value = y+"-"+m+"-"+d;
+  }
+  var selStr = selDate.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+
+  document.getElementById("stockHistoryBox").style.display="block";
+  document.getElementById("historyTitle").innerText="📜 History - "+selStr;
+
+  var hist = JSON.parse(localStorage.getItem("stockOutHistory")||"[]");
+  var h="";
+  var found=0;
+  for(var i=0;i<hist.length;i++){
+    var item=hist[i];
+    // item.dateTime = "14 Dec 2026, 03:45 PM" - emathi tarikh kadho
+    if(item.dateTime.indexOf(selStr)===-1) continue;
+    found++;
+    var isPlus = item.type=="Plus";
+    var bg = isPlus ? "#12291D" : "#2A1718";
+    var border = isPlus ? "#14532D" : "#7F1D1D";
+    var badge = isPlus ? "🟢 PLUS" : "🔴 MINUS";
+    var badgeColor = isPlus ? "#4ADE80" : "#F87171";
+
+    h+='<div style="background:'+bg+';border:1px solid '+border+';border-radius:14px;padding:11px;margin-bottom:8px">'
+    +'<div style="display:flex;justify-content:space-between"><b style="color:#fff;font-size:14px">📦 '+item.item+'</b><b style="color:'+badgeColor+';font-size:12px">'+badge+' '+item.qty+' '+(item.unit||"")+'</b></div>'
+    +'<div style="color:#CBD5E1;font-size:13px;margin-top:5px;line-height:1.5">'
+    +'🏪 Thi: <b style="color:#fff">'+(item.from||"")+'</b><br>'
+    +'<span>'+(isPlus?"Kya thi Aavyu?":"Kone Apyu?")+'</span> <b style="color:#fff">'+(item.to||"")+'</b><br>'
+    +'👦 Kon Apva Gayo? <b style="color:#fff">'+(item.by||"")+'</b><br>'
+    +'🕒 '+item.dateTime
+    +'</div></div>';
+  }
+  if(found==0){
+    h='<p style="color:#94A3B8;text-align:center;padding:12px">Aa tarikhe koi Minus / Plus nathi.</p>';
+  }
+  document.getElementById("stockHistoryList").innerHTML=h;
+  document.getElementById("stockHistoryBox").scrollIntoView({behavior:'smooth'});
+}
+function closeStockHistory(){
+  document.getElementById("stockHistoryBox").style.display="none";
+}
+// Tarikh badlo etle aapoaap History badlai jay
+document.getElementById("historyDate").addEventListener("change", showStockHistory);
 
 // ===== ✅ AHYA J - TE J JAGYA E - AVAK NI PACHI J UDHHAAR - BEEJI JAGYA E NAI =====
 function addUdhaar(){
@@ -2694,8 +2769,96 @@ window.addEventListener("load", function(){
         if(clean.length!==d.list.length){ localStorage.setItem(d.key, JSON.stringify(clean)); }
       }catch(e){}
     })();
-    </script>
-    
-      </body>
-
+    function getStaffByName(){
+  var name = document.getElementById("staff_action_name").value.trim().toLowerCase();
+  return name;
+}
+function showStaffSuggestions(){
+  var q = document.getElementById('staff_action_name').value.trim().toLowerCase();
+  var box = document.getElementById('staff_suggestions');
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  if(!q){ box.style.display='none'; return; }
+  var match = staff.filter(function(s){ return s.name.toLowerCase().includes(q); });
+  if(match.length==0){ box.style.display='none'; return; }
+  var h='';
+  match.forEach(function(s){
+    h += '<div onclick="pickActionName(\''+s.name.replace(/'/g,"")+'\')" style="padding:10px; border-bottom:1px solid #eee; cursor:pointer;">👷 <b>'+s.name+'</b></div>';
+  });
+  box.innerHTML = h; box.style.display='block';
+}
+function pickActionName(n){
+  document.getElementById('staff_action_name').value = n;
+  document.getElementById('staff_suggestions').style.display='none';
+  showStaffHistory(n);
+}
+function removeStaffByName(){
+  var name = getStaffByName();
+  if(!name){ alert('Naam Lakho!'); return; }
+  if(!confirm(name+' ne Remove Karvo Che?')) return;
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  staff = staff.filter(function(x){ return x.name_l!==name; });
+  localStorage.setItem(getUserKey('pagar_staff'),JSON.stringify(staff));
+  showPagar(); alert(name+' Remove Thai Gayo!');
+}
+function startNewMonthByName(){
+  var name = getStaffByName();
+  if(!name){ alert('Naam Lakho!'); return; }
+  if(!confirm(name+' ne Nave Sar Thi Chalu Karvu Che? Upad/Pagar/Hajri badhu 0 thase!')) return;
+  var att = JSON.parse(localStorage.getItem(getUserKey('pagar_att'))||'[]');
+  att = att.filter(function(x){ return x.name_l!==name; });
+  localStorage.setItem(getUserKey('pagar_att'),JSON.stringify(att));
+  var upad = JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  upad = upad.filter(function(x){ return x.name_l!==name; });
+  localStorage.setItem(getUserKey('pagar_upad'),JSON.stringify(upad));
+  showPagar(); showStaffHistory(name);
+  alert(name+' Nave Sar Thi Chalu Thai Gayo! ✅');
+}
+function showStaffHistory(name){
+  if(!name) return;
+  var box = document.getElementById('staffHistoryBox');
+  if(!box) return;
+  var nl = name.toLowerCase();
+  var staff = JSON.parse(localStorage.getItem(getUserKey('pagar_staff'))||'[]');
+  var s = staff.find(function(x){ return x.name_l===nl; });
+  if(!s){ box.innerHTML=''; return; }
+  var att = JSON.parse(localStorage.getItem(getUserKey('pagar_att'))||'[]');
+  var upad = JSON.parse(localStorage.getItem(getUserKey('pagar_upad'))||'[]');
+  var myAtt = att.filter(function(x){ return x.name_l===nl; });
+  var present = myAtt.filter(function(x){ return x.status==='Present'; }).length;
+  var absent = myAtt.filter(function(x){ return x.status==='Absent'; }).length;
+  var half = myAtt.filter(function(x){ return x.status==='Half'; }).length;
+  var raja = myAtt.filter(function(x){ return x.status==='Raja'; }).length;
+  var perDay = s.salary/30;
+  var cut = (absent*perDay)+(raja*perDay)+(half*perDay*0.5);
+  var totalUpad=0, totalPaid=0;
+  upad.forEach(function(x){ if(x.name_l===nl){ if(x.type==='upad') totalUpad+=Number(x.amt); else totalPaid+=Number(x.amt); } });
+  var baki = s.salary - cut - totalUpad - totalPaid;
+  var last10 = myAtt.slice(-10).reverse();
+  var h = '<div style="background:#fff; padding:12px; border-radius:12px; border:1px solid #ddd;"><b>👷 '+s.name+' - Salary Rs.'+s.salary+'</b><br>'
+  +'<small>✅ Present: '+present+' | ❌ Absent: '+absent+' | 🏖️ Raja: '+raja+' | 🌓 Half: '+half+'</small><br>'
+  +'<small>1 Divas: Rs.'+Math.round(perDay)+' | Hajri Kat: Rs.'+Math.round(cut)+' | Upad: Rs.'+totalUpad+' | Pagar Aapyo: Rs.'+totalPaid+'</small><br>'
+  +'<b style="color:'+(baki>0?'red':'green')+'">🔴 BAKI AAPVANO: Rs.'+Math.round(baki)+'</b><br>'
+  +'<small><b>Chelli 10 Hajri:</b><br>'+(last10.length? last10.map(function(x){ return x.date+' '+x.time+' - '+x.status; }).join('<br>') : 'Koi Hajri Nathi')+'</small></div>';
+  box.innerHTML = h;
+}
+function showStaff(){ showPagar(); }
+function showTab(id,btn){
+  document.querySelectorAll('.box').forEach(function(b){ b.classList.add('hidden'); });
+  var el=document.getElementById(id); if(el) el.classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+}
+function doLogout(){ localStorage.removeItem('currentUser'); location.reload(); }
+function logout(){ doLogout(); }
+// 👇 Tarikh / Time auto bharo
+(function(){
+  var d=new Date();
+  var ds=d.toISOString().split('T')[0];
+  var ts=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  ['att_date','upad_date','pay_date','u_date','p_date','avak_date'].forEach(function(id){ var e=document.getElementById(id); if(e && !e.value) e.value=ds; });
+  ['att_time','upad_time','pay_time','u_time','p_time','avak_time'].forEach(function(id){ var e=document.getElementById(id); if(e && !e.value) e.value=ts; });
+})();
+showPagar();
+</script>
+</body>
 </html>
